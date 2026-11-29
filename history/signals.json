@@ -3,19 +3,20 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 2,
+   "score": 3,
    "of": 5,
    "green": [
+    "Flush over",
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "BTC|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "ETH|buy": {
    "score": 2,
@@ -24,13 +25,13 @@
     "Flush over",
     "Leverage steady"
    ],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "SOL|buy": {
    "score": 3,
@@ -40,7 +41,7 @@
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "SOL|sell": {
    "score": 1,
@@ -48,7 +49,7 @@
    "green": [
     "Structure breaks"
    ],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "BNB|buy": {
    "score": 3,
@@ -58,13 +59,13 @@
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-11-29T01:14:32.243Z"
+   "at": "2026-11-29T01:26:31.064Z"
   }
  },
  "log": [
@@ -730,6 +731,24 @@
    ],
    "price": 70.7,
    "candle": "2026-11-28T12:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-11-29T01:26:31.064Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 59373.34,
+   "candle": "2026-11-28T20:00 UTC",
    "kind": "up"
   }
  ],
