@@ -3158,6 +3158,19 @@
    },
    "logged_at": "2026-11-22 05:22 UTC",
    "live": false
+  },
+  {
+   "key": "bottom|2026-11-14|fast|d10",
+   "swing": "bottom|2026-11-14",
+   "kind": "bottom",
+   "layer": "fast",
+   "sign": "d10",
+   "day": "2026-11-29",
+   "usdtd": 555.1,
+   "btc": 60013,
+   "btc_chg": 1.8,
+   "logged_at": "2026-11-30 01:21 UTC",
+   "live": true
   }
  ]
 }
