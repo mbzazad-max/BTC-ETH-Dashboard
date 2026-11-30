@@ -185,7 +185,11 @@ function fomcRow(p, histCsv) {
     change: [`now ${rangeTxt(p.current_range)}`, nx && `${dayTxt(ms[1].meeting_date)}: ${rangeTxt(nx[0])} most likely (${nx[1].toFixed(0)}%)`, prev].filter(Boolean).join(' · '),
     note: 'Market-implied odds (SoSoValue, from Fed funds futures). A move that is almost fully priced in rarely moves BTC by itself; a surprise against these odds is what does. Context only, not backtested.' };
 }
-function treasuryRow(p, nowDay) {
+// Buying hint (owner, 30 Nov 2026): pace vs the long-run normal, trend, breadth, and price-vs-buying divergence.
+// Checked on daily states Apr 2025 - Oct 2026 (local hint.py): "picking up" fired twice (Apr 2025: BTC +13% in 30 days;
+// Apr 2026: -3%); "heavy and broad" came late in moves (BTC up 30 days later 18% of 28 days); divergence and dry: no edge.
+// Too few episodes for a score: the hint is context (score 0).
+function treasuryRow(p, nowDay, btcCloses) {
   const C = p.companies || {}, buys = [];
   let held = 0, n = 0;
   for (const [t, c] of Object.entries(C)) {
@@ -197,9 +201,29 @@ function treasuryRow(p, nowDay) {
   const ago = (d) => (Date.parse(nowDay) - Date.parse(d)) / 864e5, b30 = buys.filter((x) => ago(x.d) <= 30), b7 = buys.filter((x) => ago(x.d) <= 7);
   const sum = (a) => a.reduce((s, x) => s + x.btc, 0), fmt = (v) => Math.round(v).toLocaleString('en-US');
   const prev30 = sum(buys.filter((x) => ago(x.d) > 30 && ago(x.d) <= 60)), last = buys.sort((a, b) => (a.d < b.d ? -1 : 1))[buys.length - 1];
+  // hint inputs
+  const span = ago(buys[0].d), normal = span >= 90 ? sum(buys.filter((x) => ago(x.d) >= 0)) / span * 28 : null;
+  const win = (a, b) => buys.filter((x) => ago(x.d) >= a && ago(x.d) < b);
+  const s28 = sum(win(0, 28)), p28 = sum(win(28, 56)), s14 = sum(win(0, 14));
+  const n30 = new Set(win(0, 30).map((x) => x.t)).size, np30 = new Set(win(30, 60).map((x) => x.t)).size;
+  const top = Object.entries(win(0, 30).reduce((m, x) => (m[x.name] = (m[x.name] || 0) + x.btc, m), {})).sort((a, b) => b[1] - a[1])[0];
+  const topShare = top && s28 > 0 ? top[1] / sum(win(0, 30)) : null;
+  const cl = (btcCloses || []).filter((v) => v > 0), c0 = cl.length ? cl[cl.length - 1] : null, hi60 = cl.length >= 60 ? Math.max(...cl.slice(-60)) : null;
+  const nearHigh = c0 != null && hi60 != null && c0 >= 0.97 * hi60;
+  let hint = '', tag = '';
+  if (normal) {
+    const r28 = s28 / normal, x = (v) => v.toFixed(1) + 'x';
+    const pace = `Last 28 days ${fmt(s28)} BTC = ${x(r28)} the normal pace (${fmt(normal)} per 28 days since Jan 2025); ${n30} companies vs ${np30} in the 30 days before` +
+      (topShare != null && topShare >= 0.6 ? `; ${Math.round(topShare * 100)}% from ${String(top[0]).replace(/\.+$/, '')}` : '') + '.';
+    if (nearHigh && r28 <= 0.6) { tag = 'Hint: price up, buying fading'; hint = `${pace} BTC is near its 60-day high while company buying is light: the Oct 2025 top had this shape (new high on fading buying). In the check since Apr 2025 this state alone had no edge, so treat it as a warning to confirm, not a sell signal.`; }
+    else if (r28 >= 1.5 && n30 >= 12) { tag = 'Hint: heavy, broad buying'; hint = `${pace} Heavy buying by many companies. In 2025-26 this came late in moves (BTC was higher 30 days later only 18% of the time, few episodes): companies buy after strength, so it confirms a trend more than it starts one.`; }
+    else if (s14 * 2 >= normal && s14 * 2 > 1.25 * p28 && n30 > np30) { tag = 'Early hint: buying picking up'; hint = `${pace} The last 14 days run at ${x(s14 * 2 / normal)} the normal pace, faster than the 28 days before, and more companies are buying. This is the early sign to watch: it fired in Apr 2025 before the run from 85K to 111K (and in Apr 2026, when BTC did not follow). Confirm with ETF inflows and stablecoin dominance turning down.`; }
+    else if (r28 <= 0.3) { tag = 'Hint: buying dried up'; hint = `${pace} Company buying has dried up, so it gives the price no support. Watch for the "picking up" hint: the last 14 days at or above the normal pace with more companies joining.`; }
+    else { tag = 'No hint'; hint = `${pace} Buying ${r28 >= 1.2 ? 'above' : r28 < 0.8 ? 'below' : 'near'} its normal pace${r28 >= 1.5 ? ', but from few companies (narrow), so not the broad buying of the 2025 rallies' : ''}.`; }
+  }
   return { id: 'treasuries', metric: 'Companies buying BTC (treasuries)', value: `${fmt(sum(b30))} BTC in 30 days (${new Set(b30.map((x) => x.t)).size} companies)`, num: sum(b30),
-    change: [`7d ${fmt(sum(b7))} BTC`, `prior 30d ${fmt(prev30)} BTC`, `latest ${last.name} +${fmt(last.btc)} (${dayTxt(last.d)})`].join(' · '),
-    note: `${n} listed companies hold about ${fmt(held)} BTC (SoSoValue). Purchases are dated when announced. Backtest since Jan 2025: heavy buying weeks were followed by BTC up 55% of the time after 14 days vs 50% normally, no clear edge. Context only.` };
+    change: [tag, `7d ${fmt(sum(b7))} BTC`, `prior 30d ${fmt(prev30)} BTC`, `latest ${last.name} +${fmt(last.btc)} (${dayTxt(last.d)})`].filter(Boolean).join(' · '),
+    note: `${hint ? hint + ' ' : ''}${n} listed companies hold about ${fmt(held)} BTC (SoSoValue). Purchases are dated when announced, so buying shows up after it happened, and it tends to follow price (correlation with BTC's prior 4 weeks +0.24, next 4 weeks -0.08). Backtest since Jan 2025: heavy buying weeks were followed by BTC up 55% of the time after 14 days vs 50% normally, no clear edge. Context only (score 0).` };
 }
 function reading(id) { const f = path.join(MD, 'data', 'snap', id.split('/')[1] + '.json'); return fs.existsSync(f) ? rd(f) : null; }
 
@@ -266,7 +290,7 @@ for (const [doc, s] of Object.entries(cfg.readings)) {
     docs['snap/' + doc] = s.use === 'cmc' ? cmcDoc(r.payload, r.fetched_at) : r.payload;
     if (s.flows) { const fr = reading(s.flows); try { if (fr) { const bc = Object.keys(docs).filter((k) => /^snap\/btc_daily-\d+$/.test(k)).sort((x, y) => Number(x.split('-')[1]) - Number(y.split('-')[1])).flatMap((k) => docs[k].rows.map((r) => r[4])); docs['snap/' + doc].rows.push(...flowRows(fr.payload, bc)); } else kept.push({ id: s.flows, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.flows, why: String(e.message || e) }); } }
     if (s.fomc) { const fr = reading(s.fomc); try { if (fr) { const hf = path.join(MD, 'data', 'history', 'fomc_odds.csv'); const row = fomcRow(fr.payload, fs.existsSync(hf) ? fs.readFileSync(hf, 'utf8') : null); if (row) docs['snap/' + doc].rows.push(row); } else kept.push({ id: s.fomc, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.fomc, why: String(e.message || e) }); } }
-    if (s.treasuries) { const tr = reading(s.treasuries); try { if (tr) { const row = treasuryRow(tr.payload, AT.slice(0, 10)); if (row) docs['snap/' + doc].rows.push(row); } else kept.push({ id: s.treasuries, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.treasuries, why: String(e.message || e) }); } }
+    if (s.treasuries) { const tr = reading(s.treasuries); try { if (tr) { const bc = Object.keys(docs).filter((k) => /^snap\/btc_daily-\d+$/.test(k)).sort((x, y) => Number(x.split('-')[1]) - Number(y.split('-')[1])).flatMap((k) => docs[k].rows.map((r) => r[4])); const row = treasuryRow(tr.payload, AT.slice(0, 10), bc); if (row) docs['snap/' + doc].rows.push(row); } else kept.push({ id: s.treasuries, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.treasuries, why: String(e.message || e) }); } }
     if (s.quotes) { const q = reading(s.quotes); try { if (q) docs['snap/' + doc].rows.push(...quoteRows(q.payload)); else kept.push({ id: s.quotes, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.quotes, why: String(e.message || e) }); } }
   } catch (e) { kept.push({ id: doc, why: String(e.message || e) }); if (prevSnap.docs['snap/' + doc]) docs['snap/' + doc] = prevSnap.docs['snap/' + doc]; }
 }
