@@ -3,35 +3,35 @@
  "level": 3,
  "last": {
   "BTC|buy": {
+   "score": 3,
+   "of": 5,
+   "green": [
+    "Flush over",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "at": "2026-12-01T12:19:15.067Z"
+  },
+  "BTC|sell": {
+   "score": 0,
+   "of": 5,
+   "green": [],
+   "at": "2026-12-01T12:19:15.067Z"
+  },
+  "ETH|buy": {
    "score": 2,
    "of": 5,
    "green": [
     "Flush over",
     "Price confirms"
    ],
-   "at": "2026-12-01T09:46:50.129Z"
-  },
-  "BTC|sell": {
-   "score": 1,
-   "of": 5,
-   "green": [
-    "Structure breaks"
-   ],
-   "at": "2026-12-01T09:46:50.129Z"
-  },
-  "ETH|buy": {
-   "score": 1,
-   "of": 5,
-   "green": [
-    "Flush over"
-   ],
-   "at": "2026-12-01T09:46:50.129Z"
+   "at": "2026-12-01T12:19:15.067Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-01T09:46:50.129Z"
+   "at": "2026-12-01T12:19:15.067Z"
   },
   "SOL|buy": {
    "score": 2,
@@ -40,13 +40,13 @@
     "Flush over",
     "Price confirms"
    ],
-   "at": "2026-12-01T09:46:50.129Z"
+   "at": "2026-12-01T12:19:15.067Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-01T09:46:50.129Z"
+   "at": "2026-12-01T12:19:15.067Z"
   },
   "BNB|buy": {
    "score": 3,
@@ -56,13 +56,13 @@
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-01T09:46:50.129Z"
+   "at": "2026-12-01T12:19:15.067Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-01T09:46:50.129Z"
+   "at": "2026-12-01T12:19:15.067Z"
   }
  },
  "log": [
@@ -885,6 +885,24 @@
    "price": 73.93,
    "candle": "2026-12-01T00:00 UTC",
    "kind": "end"
+  },
+  {
+   "at": "2026-12-01T12:19:15.067Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Starter buy at the MSS entry (half size: 1D trend down)",
+   "green": [
+    "Flush over",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "price": 61222.53,
+   "candle": "2026-12-01T08:00 UTC",
+   "kind": "up"
   }
  ],
  "from": "2026-11-13"
