@@ -2624,6 +2624,45 @@
    "btc_chg": 1.6,
    "logged_at": "2026-11-28 01:37 UTC",
    "live": true
+  },
+  {
+   "key": "bottom|2026-11-19|fast|d20",
+   "swing": "bottom|2026-11-19",
+   "kind": "bottom",
+   "layer": "fast",
+   "sign": "d20",
+   "day": "2026-12-01",
+   "usdtd": 7404.2,
+   "btc": null,
+   "btc_chg": null,
+   "logged_at": "2026-12-02 00:18 UTC",
+   "live": true
+  },
+  {
+   "key": "bottom|2026-11-19|slow|d20",
+   "swing": "bottom|2026-11-19",
+   "kind": "bottom",
+   "layer": "slow",
+   "sign": "d20",
+   "day": "2026-12-01",
+   "usdtd": 7404.2,
+   "btc": null,
+   "btc_chg": null,
+   "logged_at": "2026-12-02 00:18 UTC",
+   "live": true
+  },
+  {
+   "key": "bottom|2026-11-19|slow|d200",
+   "swing": "bottom|2026-11-19",
+   "kind": "bottom",
+   "layer": "slow",
+   "sign": "d200",
+   "day": "2026-12-01",
+   "usdtd": 7404.2,
+   "btc": null,
+   "btc_chg": null,
+   "logged_at": "2026-12-02 00:18 UTC",
+   "live": true
   }
  ]
 }
