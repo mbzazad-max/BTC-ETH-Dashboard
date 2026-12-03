@@ -99,7 +99,9 @@
   }
 
   function chart(name, A) {
-    const W = 800, H = 300, L = 8, R = 64, Tp = 10, B = 22;
+    // drawn at the screen's own width (min 360, max 800) so text and tags stay readable on a phone
+    const cw = (document.getElementById('trend-root') || {}).clientWidth || 800;
+    const W = Math.max(360, Math.min(800, cw - 34)), H = W < 600 ? 260 : 300, L = 8, R = 86, Tp = 10, B = 22;
     const C = A.chart, n = C.length + A.ext;
     let lo = Math.min(...C.map((r) => r[3])), hi = Math.max(...C.map((r) => r[2]));
     for (const ln of A.live) for (const p of ln.pts) { lo = Math.min(lo, Math.max(p[1], lo * 0.85)); hi = Math.max(hi, Math.min(p[1], hi * 1.15)); }
@@ -107,10 +109,18 @@
     const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => Tp + (1 - (v - lo) / (hi - lo)) * (H - Tp - B);
     const id = 'clip' + Math.random().toString(36).slice(2, 7);
     let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${name} ${A.tf} closes with live trend lines" style="display:block;font:11px var(--mono,monospace)"><defs><clipPath id="${id}"><rect x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}"/></clipPath></defs>`;
-    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".08"/><text x="${W - R + 4}" y="${y(v) + 4}" fill="currentColor" fill-opacity=".55">${ax(v)}</text>`; }
+    // value tags (owner, 3 Dec 2026): the current close next to the dot, and each line's value where the line ends (right edge)
+    const lc0 = C[C.length - 1], tags = [{ v: lc0[1], y: y(lc0[1]), c: 'var(--ink,#111)', fg: 'var(--bg,#fff)', main: true }];
+    for (const ln of A.live) { const q = ln.pts[1]; if (q[1] >= lo && q[1] <= hi) tags.push({ v: ln.now, y: y(q[1]), c: ln.kind === 'support' ? 'var(--up,#1a7f37)' : 'var(--down,#c0392b)', fg: '#fff' }); }
+    tags.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 15) tags[i].y = tags[i - 1].y + 15;   // keep them apart
+    const maxY = H - 9; if (tags.length && tags[tags.length - 1].y > maxY) { tags[tags.length - 1].y = maxY; for (let i = tags.length - 2; i >= 0; i--) tags[i].y = Math.min(tags[i].y, tags[i + 1].y - 15); }
+    const minY = 9; if (tags.length && tags[0].y < minY) { tags[0].y = minY; for (let i = 1; i < tags.length; i++) tags[i].y = Math.max(tags[i].y, tags[i - 1].y + 15); }
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, gy = y(v), near = tags.some((t) => Math.abs(t.y - gy) < 13);
+      s += `<line x1="${L}" x2="${W - R}" y1="${gy}" y2="${gy}" stroke="currentColor" stroke-opacity=".08"/>` + (near ? '' : `<text x="${W - R + 6}" y="${gy + 4}" fill="currentColor" fill-opacity=".45">${ax(v)}</text>`); }
     const marks = []; let lastM = '';
     C.forEach((r, i) => {
-      if (A.tf === 'h4') { const dm = +r[0].slice(8, 10), k = r[0].slice(0, 10); if (k !== lastM && i > 0 && (dm === 1 || dm === 11 || dm === 21)) marks.push([i, dm + ' ' + MON[+r[0].slice(5, 7) - 1]]); lastM = k; return; }
+      if (A.tf === 'h4') { const dm = +r[0].slice(8, 10), k = r[0].slice(0, 10); if (k !== lastM && i > 0 && (W < 600 ? dm === 1 || dm === 16 : dm === 1 || dm === 11 || dm === 21)) marks.push([i, dm + ' ' + MON[+r[0].slice(5, 7) - 1]]); lastM = k; return; }
       const m = r[0].slice(0, A.tf === 'daily' ? 7 : 4); if (m !== lastM && i > 0 && (A.tf === 'daily' ? +r[0].slice(5, 7) % 3 === 1 : true)) marks.push([i, A.tf === 'daily' ? MON[+r[0].slice(5, 7) - 1] + ' ' + r[0].slice(2, 4) : r[0].slice(0, 4)]); lastM = m; });
     marks.forEach(([i, t]) => { s += `<text x="${x(i)}" y="${H - 6}" fill="currentColor" fill-opacity=".55" text-anchor="middle">${t}</text>`; });
     s += `<g clip-path="url(#${id})">`;
@@ -122,7 +132,11 @@
     }
     s += `<polyline fill="none" stroke="currentColor" stroke-width="1.3" points="${C.map((r, i) => `${x(i).toFixed(1)},${y(r[1]).toFixed(1)}`).join(' ')}"/>`;
     const lc = C[C.length - 1]; s += `<circle cx="${x(C.length - 1)}" cy="${y(lc[1])}" r="3" fill="currentColor"/>`;
-    s += '</g></svg>';
+    s += '</g>';
+    // a dotted lead from the dot to its tag, then the tags in the gutter
+    s += `<line x1="${x(C.length - 1) + 4}" x2="${W - R + 2}" y1="${y(lc[1])}" y2="${tags.find((t) => t.main).y}" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 3"/>`;
+    for (const t of tags) s += `<rect x="${W - R + 2}" y="${t.y - 8}" width="${R - 4}" height="16" rx="3" fill="${t.c}"/><text x="${W - R + 6}" y="${t.y + 4}" fill="${t.fg}" style="font-weight:${t.main ? 700 : 500}">${ax(t.v)}</text>`;
+    s += '</svg>';
     return s;
   }
 
