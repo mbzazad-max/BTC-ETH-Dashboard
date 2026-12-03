@@ -41,18 +41,18 @@
     return { k: 'flat', txt: 'About chance' };
   }
   // "Use it as" wording; for USDT.D (inverse) the line events read the other way for crypto
-  const EV = (inv) => [
+  const EV = (inv, NM = 'USDT.D') => [
     ['support_hold', 'Price touches a support line', 'it bounced {m} before closing below the line', inv
-      ? { good: 'USDT.D support held: crypto usually dipped (trim zone for coins).', flat: 'About chance.', bad: 'USDT.D support touches were no signal.', few: '' }
+      ? { good: `${NM} support held: crypto usually dipped (trim zone for coins).`, flat: 'About chance.', bad: `${NM} support touches were no signal.`, few: '' }
       : { good: 'A real buy zone.', flat: 'No better than any bar: not a buy signal on its own.', bad: 'Bounces were rarer than on an ordinary bar: do not buy just because it touches.', few: '' }],
     ['resistance_hold', 'Price touches a resistance line', 'it fell {m} before closing above the line', inv
-      ? { good: 'USDT.D resistance held: crypto usually bounced (buy area for coins).', flat: 'About chance.', bad: 'Not a turning point.', few: '' }
+      ? { good: `${NM} resistance held: crypto usually bounced (buy area for coins).`, flat: 'About chance.', bad: 'Not a turning point.', few: '' }
       : { good: 'A real sell / trim zone.', flat: 'About chance: a soft sell zone at best.', bad: 'Not a sell zone.', few: '' }],
     ['support_break', 'Close below a support line', 'it fell another {m} before closing back above', inv
-      ? { good: 'A USDT.D support break tended to run: crypto risk-on.', flat: 'About chance.', bad: 'Breaks below support often reversed.', few: '' }
+      ? { good: `A ${NM} support break tended to run: crypto risk-on.`, flat: 'About chance.', bad: 'Breaks below support often reversed.', few: '' }
       : { good: 'A real warning: a broken support line tends to keep falling.', flat: 'About chance.', bad: 'Breaks below support often reversed.', few: '' }],
     ['resistance_break', 'Close above a resistance line', 'it rose another {m} before closing back below', inv
-      ? { good: 'A USDT.D breakout tended to run: crypto risk-off.', flat: 'About chance.', bad: 'USDT.D breakouts mostly failed.', few: '' }
+      ? { good: `A ${NM} breakout tended to run: crypto risk-off.`, flat: 'About chance.', bad: `${NM} breakouts mostly failed.`, few: '' }
       : { good: 'Breakouts followed through: worth acting on.', flat: 'About chance.', bad: 'Breakouts mostly failed: do not chase them.', few: '' }],
     ['bull_flag', 'Bull flag breakout', 'it reached the flag target (pole height) before the flag low', { good: 'Worth acting on.', flat: 'About chance.', bad: 'Failed more than chance.', few: 'Too rare to judge here.' }],
     ['bear_flag', 'Bear flag breakdown', 'it reached the flag target before the flag high', { good: 'Worth acting on.', flat: 'About chance.', bad: 'Failed more than chance.', few: 'Too rare to judge here.' }],
@@ -64,7 +64,7 @@
     const c = card(`D Trend Line <span style="font-weight:400;color:var(--muted);font-size:13px">(what has worked on ${name})</span>`);
     c.append(el('p', 'note', `Every trend line here is drawn by fixed rules at the time (no hindsight) and every event is compared with <b>chance</b>: how often an ordinary bar with the same target and stop would have worked. Daily data ${dd(T.first)} to ${dd(T.last_day)} (halves split ${dd(T.half)})${T.h4 ? `; 4H from ${dd(T.h4.first)} (halves split ${dd(T.h4.half)})` : ''}. Each half is checked separately.`));
     const rows = [], cols = tfs(T);
-    for (const [key, label, what, use] of EV(T.inverse)) {
+    for (const [key, label, what, use] of EV(T.inverse, T.name)) {
       const cell = (tf) => { const R = T[tf].record[key], v = verdict(R), a = R.all;
         return `${a.n ? `${a.rate}% <span class="note">vs ${a.base}%</span>` : '—'}<br><span style="color:${col(v.k)};font-weight:500">${v.txt}</span><br><span class="note">${a.n} cases · halves ${R.early.edge != null ? (R.early.edge > 0 ? '+' : '') + R.early.edge : '—'}/${R.late.edge != null ? (R.late.edge > 0 ? '+' : '') + R.late.edge : '—'}</span>`; };
       const ks = cols.map(([tf]) => verdict(T[tf].record[key]).k);
@@ -83,10 +83,10 @@
     const out = [];
     const sbG = where('support_break', 'good'), rbB = where('resistance_break', 'bad'), rbG = where('resistance_break', 'good'), shG = where('support_hold', 'good'), shB = where('support_hold', 'bad'), rhG = where('resistance_hold', 'good');
     if (T.inverse) {
-      out.push('<b>USDT.D reads the other way for crypto:</b> USDT.D up = money parked in stablecoins (crypto down).');
-      if (sbG.length) out.push(`A close below a USDT.D support line ran further (${sbG.join(', ')}): a risk-on sign for coins.`);
-      if (rbG.length) out.push(`A close above a USDT.D resistance line ran further (${rbG.join(', ')}): a risk-off sign for coins.`);
-      if (!sbG.length && !rbG.length) out.push('No USDT.D line event beat chance in a robust way: use its lines as context, not as a signal.');
+      out.push(`<b>${T.name} reads the other way for crypto:</b> ${T.name} up = money parked in stablecoins (crypto down).`);
+      if (sbG.length) out.push(`A close below a ${T.name} support line ran further (${sbG.join(', ')}): a risk-on sign for coins.`);
+      if (rbG.length) out.push(`A close above a ${T.name} resistance line ran further (${rbG.join(', ')}): a risk-off sign for coins.`);
+      if (!sbG.length && !rbG.length) out.push(`No ${T.name} line event beat chance in a robust way: use its lines as context, not as a signal.`);
       return out.join(' ');
     }
     if (sbG.length) out.push(`<b>Most useful:</b> a close below a support line was a real warning on ${name} (${sbG.join(', ')}).`);
@@ -146,8 +146,8 @@
     const V = (k) => verdict(A.record[k]), rec = A.record;
     const sup = A.live.filter((l) => l.kind === 'support')[0], res = A.live.filter((l) => l.kind === 'resistance')[0];
     const inv = T.inverse, z = [];
-    const sName = inv ? '<b>USDT.D support</b> (a crypto trim zone if it holds)' : '<b>Buy zone</b> (nearest support)';
-    const rName = inv ? '<b>USDT.D resistance</b> (a crypto buy area if it holds)' : '<b>Sell / trim zone</b> (nearest resistance)';
+    const sName = inv ? `<b>${T.name} support</b> (a crypto trim zone if it holds)` : '<b>Buy zone</b> (nearest support)';
+    const rName = inv ? `<b>${T.name} resistance</b> (a crypto buy area if it holds)` : '<b>Sell / trim zone</b> (nearest resistance)';
     if (sup) z.push([sName, `<b>${f(sup.zone[0])} – ${f(sup.zone[1])}</b>`, sp(sup.pct), `Touches held ${rec.support_hold.all.rate}% vs ${rec.support_hold.all.base}% chance: ${V('support_hold').txt.toLowerCase()}. A <b>close below ${f(sup.zone[0])}</b> breaks it: ${V('support_break').k === 'good' ? 'historically a real ' + (inv ? 'risk-on sign for crypto' : 'warning') : V('support_break').txt.toLowerCase()}.`]);
     if (res) z.push([rName, `<b>${f(res.zone[0])} – ${f(res.zone[1])}</b>`, sp(res.pct), `Touches turned price down ${rec.resistance_hold.all.rate}% vs ${rec.resistance_hold.all.base}% chance: ${V('resistance_hold').txt.toLowerCase()}. A <b>close above ${f(res.zone[1])}</b> breaks it: ${V('resistance_break').k === 'bad' ? 'historically these breakouts mostly failed' : V('resistance_break').k === 'good' ? 'historically these breakouts ' + (inv ? 'ran on (risk-off for crypto)' : 'followed through') : V('resistance_break').txt.toLowerCase()}.`]);
     if (!sup) z.push([sName, '—', '—', `No live support line within ${Math.round(A.params.near)}% below the price right now.`]);
@@ -175,7 +175,7 @@
   function methodCard(T) {
     const c = card('How the lines are drawn');
     const p = T.daily.params, w = T.weekly.params, h = T.h4 ? T.h4.params : null, pc = (v) => +(v * 100).toFixed(2) + '%';
-    c.append(el('p', 'note', `Same rules as the Stocks dashboard's D Trend Line tab, plus a 4H chart. Pivot lows / highs = the lowest low / highest high of ${h ? h.k + ' bars (4H), ' : ''}${p.k} days or ${w.k} weeks on each side, known only that many bars later. A line joins two pivots and counts once a <b>third pivot</b> lands on it (within ${h ? pc(h.tol) + ' on 4H, ' : ''}${pc(p.tol)} daily, ${pc(w.tol)} weekly) with no close through it in between. It stays live until a close beyond it by more than that margin, or it is ${h ? Math.round(h.live / (T.bpd || 6)) + ' days (4H), ' : ''}${p.live} days or ${w.live} weeks old. <b>Touch</b> = the low (high) comes within the margin and the close stays on its side; it <b>worked</b> if price then moved ${h ? pc(h.move) + ' (4H, within ' + Math.round(h.horizon / (T.bpd || 6)) + ' days), ' : ''}${pc(p.move)} (daily, within ${p.horizon} days) or ${pc(w.move)} (weekly, within ${w.horizon} weeks) away before closing through the line. <b>Break</b> worked if price moved the same again before closing back across. <b>Chance</b> = the same target and stop from every bar of the history. A verdict only stands if it keeps its direction when the record is re-run with other settings (${T.robust}); otherwise it shows as “about chance (not robust)”. Sizes are scaled to ${T.name}'s weekly volatility (${T.wvol}% vs CBA's ${T.cba_wvol}%, so ×${T.scale} CBA's; 4H uses CBA's daily sizes ×0.4 before scaling).${T.inverse ? ' USDT.D is the mirror of crypto: its support holding = crypto dipping, its breakout = crypto risk-off.' : ''} Data: ${T.src}. FOMC: a break on an FOMC decision day or the day after is flagged.${T.events_next && (T.events_next.fomc || T.events_next.cpi) ? ` Next: ${[T.events_next.fomc ? 'FOMC ' + dd(T.events_next.fomc.date) : '', T.events_next.cpi ? 'CPI ' + dd(T.events_next.cpi.date) : ''].filter(Boolean).join(', ')}.` : ''} Closed bars only; past record, not a forecast; not financial advice.`));
+    c.append(el('p', 'note', `Same rules as the Stocks dashboard's D Trend Line tab, plus a 4H chart. Pivot lows / highs = the lowest low / highest high of ${h ? h.k + ' bars (4H), ' : ''}${p.k} days or ${w.k} weeks on each side, known only that many bars later. A line joins two pivots and counts once a <b>third pivot</b> lands on it (within ${h ? pc(h.tol) + ' on 4H, ' : ''}${pc(p.tol)} daily, ${pc(w.tol)} weekly) with no close through it in between. It stays live until a close beyond it by more than that margin, or it is ${h ? Math.round(h.live / (T.bpd || 6)) + ' days (4H), ' : ''}${p.live} days or ${w.live} weeks old. <b>Touch</b> = the low (high) comes within the margin and the close stays on its side; it <b>worked</b> if price then moved ${h ? pc(h.move) + ' (4H, within ' + Math.round(h.horizon / (T.bpd || 6)) + ' days), ' : ''}${pc(p.move)} (daily, within ${p.horizon} days) or ${pc(w.move)} (weekly, within ${w.horizon} weeks) away before closing through the line. <b>Break</b> worked if price moved the same again before closing back across. <b>Chance</b> = the same target and stop from every bar of the history. A verdict only stands if it keeps its direction when the record is re-run with other settings (${T.robust}); otherwise it shows as “about chance (not robust)”. Sizes are scaled to ${T.name}'s weekly volatility (${T.wvol}% vs CBA's ${T.cba_wvol}%, so ×${T.scale} CBA's; 4H uses CBA's daily sizes ×0.4 before scaling).${T.inverse ? ` ${T.name} is the mirror of crypto: its support holding = crypto dipping, its breakout = crypto risk-off.` : ''} Data: ${T.src}. FOMC: a break on an FOMC decision day or the day after is flagged.${T.events_next && (T.events_next.fomc || T.events_next.cpi) ? ` Next: ${[T.events_next.fomc ? 'FOMC ' + dd(T.events_next.fomc.date) : '', T.events_next.cpi ? 'CPI ' + dd(T.events_next.cpi.date) : ''].filter(Boolean).join(', ')}.` : ''} Closed bars only; past record, not a forecast; not financial advice.`));
     return c;
   }
 

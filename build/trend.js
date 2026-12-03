@@ -1,5 +1,5 @@
 /* "D Trend Line" tab (owner, 3 Dec 2026): 3-touch trend lines, buy / sell zones and bull / bear flags on 4H, 1D and 1W for
-   every asset on the dashboard (BTC, ETH, SOL, BNB, the 7 alts, USDT.D, TOTAL2ES, S&P 500), with each event's record
+   every asset on the dashboard (BTC, ETH, SOL, BNB, the 7 alts, USDT.D, USDT.D+USDC.D, TOTAL2ES, S&P 500), with each event's record
    against chance and the robustness check. Engine: build/trendlines.js (the Stocks dashboard's engine, same rules, plus 4H).
    Rules: claude/stocks/D Trend Line - Asset Template.md (project doc), Parts B and C.
 
@@ -52,9 +52,31 @@ const ASSETS = [
     return { id: c.toLowerCase(), name: c, group: 'Alts', D: () => (A.before ? after(load(A.before).filter((r) => r.t < load(A.series)[0].t), load(A.series)) : load(A.series)), H: () => load('binance/' + sym + '/4H'),
       src: A.before ? `Bitstamp ${c}USD daily before Binance, then Binance ${sym}; 4H Binance ${sym}` : `Binance ${sym}` }; }),
   { id: 'usdtd', name: 'USDT.D', group: 'Market', unit: '%', inverse: true, D: () => { const d1 = load('tv/CRYPTOCAP_USDT.D/1D'); return d1.concat(daysFrom4h(load('tv/CRYPTOCAP_USDT.D/4H'), d1[d1.length - 1].t)); }, H: () => load('tv/CRYPTOCAP_USDT.D/4H'), src: 'TradingView CRYPTOCAP:USDT.D (4H from Jan 2024)' },
+  // USDT.D + USDC.D (owner, 3 Dec 2026): stablecoin dominance, the sum the dashboard's own gauge shows; read in reverse like USDT.D
+  { id: 'stabled', name: 'USDT.D+USDC.D', group: 'Market', unit: '%', inverse: true, D: () => stableDays(), H: () => stable4h(), src: 'TradingView CRYPTOCAP:USDT.D + CRYPTOCAP:USDC.D summed per bar (USDC.D daily from Dec 2018, 0 before USDC existed; 4H from Jan 2026, when the USDC.D 4H history starts). Highs and lows are the sums of the two highs / lows' },
   { id: 'total2es', name: 'TOTAL2ES', group: 'Market', unit: 'cap', D: () => { const d1 = csv(path.join(ROOT, 'history', 'total2es_1d.csv')); return d1.concat(daysFrom4h(load('tv/CRYPTOCAP_TOTAL2ES/4H'), d1[d1.length - 1].t)); }, H: () => load('tv/CRYPTOCAP_TOTAL2ES/4H'), src: 'TradingView CRYPTOCAP:TOTAL2ES (4H from Jul 2024)' },
   { id: 'spx', name: 'S&P 500', group: 'Market', unit: 'pts', session: true, D: () => load('tv/SP_SPX/1D'), H: () => load('tv/SP_SPX/4H'), src: 'TradingView SP:SPX (4H = session bars)' },
 ];
+
+// stablecoin dominance: USDT.D + USDC.D per day / per 4H bar. Before USDC.D's first day (Dec 2018) USDC counts 0 (launched Oct 2018,
+// tiny); a missing USDC day or a near-zero TradingView print (four in early 2019, e.g. 0.00002) uses USDC's previous close.
+function sumBars(A, B, fillBefore) {
+  const m = new Map(B.map((r) => [r.t, r])), b0 = B.length ? B[0].t : Infinity, out = []; let prev = null;
+  for (const a of A) {
+    let b = m.get(a.t);
+    if (b && b.c < 0.001) b = prev ? { o: prev.c, h: prev.c, l: prev.c, c: prev.c } : null;
+    if (!b) { if (a.t < b0) { if (!fillBefore) continue; b = { o: 0, h: 0, l: 0, c: 0 }; } else if (prev) b = { o: prev.c, h: prev.c, l: prev.c, c: prev.c }; else continue; }
+    else prev = b;
+    out.push({ t: a.t, o: a.o + b.o, h: a.h + b.h, l: a.l + b.l, c: a.c + b.c });
+  }
+  return out;
+}
+function stableDays() {
+  const t1 = load('tv/CRYPTOCAP_USDT.D/1D'), c1 = load('tv/CRYPTOCAP_USDC.D/1D');
+  const T = t1.concat(daysFrom4h(load('tv/CRYPTOCAP_USDT.D/4H'), t1[t1.length - 1].t)), C = c1.concat(daysFrom4h(load('tv/CRYPTOCAP_USDC.D/4H'), c1[c1.length - 1].t));
+  const lastC = C[C.length - 1].t; return sumBars(T.filter((r) => r.t <= lastC), C, true);   // only days both have closed
+}
+function stable4h() { const C = load('tv/CRYPTOCAP_USDC.D/4H'); return sumBars(load('tv/CRYPTOCAP_USDT.D/4H').filter((r) => r.t >= C[0].t && r.t <= C[C.length - 1].t), C, false); }
 
 function weeks(D, session) {
   const W = groupBy(D, weekStart).map((g) => agg(g.k, g.rs)), last = D[D.length - 1].t;
