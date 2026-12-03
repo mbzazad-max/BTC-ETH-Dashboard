@@ -1,5 +1,5 @@
 /* "D Trend Line" tab (owner, 3 Dec 2026): 3-touch trend lines, buy / sell zones and bull / bear flags on 4H, 1D and 1W for
-   every asset on the dashboard (BTC, ETH, SOL, BNB, the 7 alts, USDT.D, USDT.D+USDC.D, TOTAL, TOTAL2ES, STABLE.C, S&P 500), with each event's record
+   every asset on the dashboard (BTC, ETH, SOL, BNB, the 7 alts, USDT.D, USDT.D+USDC.D, TOTAL, TOTAL2ES, STABLE.C, gold, silver (daily and weekly only), S&P 500), with each event's record
    against chance and the robustness check. Engine: build/trendlines.js (the Stocks dashboard's engine, same rules, plus 4H).
    Rules: claude/stocks/D Trend Line - Asset Template.md (project doc), Parts B and C.
 
@@ -63,6 +63,10 @@ const ASSETS = [
   // days come from market-data's closed 4H candles and the weekly / older-half records are short. Not a mirror: a rising
   // stablecoin cap is new money waiting to buy crypto.
   { id: 'stablec', name: 'STABLE.C', group: 'Market', unit: 'cap', D: () => daysFrom4h(load('tv/CRYPTOCAP_STABLE.C/4H'), 0), H: () => load('tv/CRYPTOCAP_STABLE.C/4H'), src: 'TradingView CRYPTOCAP:STABLE.C (history starts 19 May 2025; days built from closed 4H candles)' },
+  // Gold and silver (owner, 3 Dec 2026): daily and weekly only (no 4H), from market-data TradingView TVC:GOLD / TVC:SILVER 1D
+  // (from Jan 2008). Session market: weeks close on Friday, like the S&P 500.
+  { id: 'gold', name: 'Gold', group: 'Metals', session: true, no4h: true, D: () => load('tv/TVC_GOLD/1D'), src: 'TradingView TVC:GOLD daily from Jan 2008 (daily and weekly only)' },
+  { id: 'silver', name: 'Silver', group: 'Metals', session: true, no4h: true, D: () => load('tv/TVC_SILVER/1D'), src: 'TradingView TVC:SILVER daily from Jan 2008 (daily and weekly only)' },
   { id: 'spx', name: 'S&P 500', group: 'Market', unit: 'pts', session: true, D: () => load('tv/SP_SPX/1D'), H: () => load('tv/SP_SPX/4H'), src: 'TradingView SP:SPX (4H = session bars)' },
 ];
 
@@ -118,11 +122,11 @@ for (const A of ASSETS) {
   if (ONLY.length && !ONLY.includes(A.id)) continue;
   const f = path.join(OUTD, A.id + '.json');
   try {
-    const D = A.D(), H = A.H(), W = weeks(D, A.session);
-    const key = [ENGINE_V, D.length, D[D.length - 1].t, D[D.length - 1].c, H.length, H[H.length - 1].t, H[H.length - 1].c].join(':');
+    const D = A.D(), H = A.no4h ? null : A.H(), W = weeks(D, A.session);
+    const key = [ENGINE_V, D.length, D[D.length - 1].t, D[D.length - 1].c, H ? H.length : 0, H ? H[H.length - 1].t : 0, H ? H[H.length - 1].c : 0].join(':');
     const prev = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
     if (!FORCE && prev && prev.key === key) { kept++; continue; }
-    const sc = scaleOf(W), bpd = A.session ? barsPerDay(H) : 6;
+    const sc = scaleOf(W), bpd = H && A.session ? barsPerDay(H) : 6;
     const t0 = Date.now();
     const T = trendRobust(D, W, sc.scale, H, bpd);
     T.key = key; T.id = A.id; T.name = A.name; T.group = A.group; T.unit = A.unit || '$'; T.inverse = !!A.inverse; T.src = A.src; T.wvol = sc.wvol; T.cba_wvol = CBA_WVOL;
@@ -132,7 +136,7 @@ for (const A of ASSETS) {
     fs.writeFileSync(f, JSON.stringify(T));
     index.assets[A.id] = { name: A.name, group: A.group, generated: T.generated, last_day: T.last_day, last_h4: T.last_h4 || null, scale: sc.scale };
     built++;
-    console.log(`${A.name}: scale ${sc.scale} (weekly vol ${sc.wvol}%), ${D.length} days, ${W.length} weeks, ${H.length} 4H bars (${bpd}/day), ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    console.log(`${A.name}: scale ${sc.scale} (weekly vol ${sc.wvol}%), ${D.length} days, ${W.length} weeks, ${H ? H.length + ' 4H bars (' + bpd + '/day)' : 'no 4H'}, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   } catch (e) { failed.push(A.name + ': ' + e.message); console.log(`::warning::D Trend Line ${A.name} kept its last good file: ${e.message}`); }
 }
 index.order = ASSETS.map((A) => ({ id: A.id, name: A.name, group: A.group }));
