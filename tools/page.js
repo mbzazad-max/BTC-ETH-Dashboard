@@ -20,6 +20,8 @@
        (public/<coin>cycle.json, config/alts.json), one coin at a time from a row of coin buttons drawn by public/usdtd.js (window.__alts).
    11. Market sentiment card (28 Nov 2026): US spot ETF net flows rows (score 0), from the sentiment document's flow_* rows;
        FOMC odds (all coins) and company BTC purchases (BTC view), both score 0.
+   12. D Trend Line (3 Dec 2026): a tab after the cycle tab (#trend, #trend-<asset>): 3-touch trend lines, buy / sell zones and
+       bull / bear flags on 4H, daily and weekly for all 14 assets (public/trend/<id>.json from build/trend.js, drawn by public/trend.js).
    usage: require('./page.js').edit(originalText) -> served page body */
 'use strict';
 const ONE = 1;
@@ -128,6 +130,20 @@ const EDITS = [
    "    if (cr.fomc) out.push({ id: 'fomc', gauge: cr.fomc.metric, now: cr.fomc.value, d1: null, d7: null, d30: null, trend: cr.fomc.change || '—', read: cr.fomc.note || '', score: 0, source: 'SoSoValue' });\n" +
    "    if (coinA === 'BTC' && cr.treasuries) out.push({ id: 'treasuries', gauge: cr.treasuries.metric, now: cr.treasuries.value, d1: null, d7: null, d30: null, trend: cr.treasuries.change || '—', read: cr.treasuries.note || '', score: 0, source: 'SoSoValue' });\n" +
    "    const total = out.reduce((a, x) => a + (x.score || 0), 0);\n", ONE],
+
+  // 12. D Trend Line (owner, 3 Dec 2026): the Stocks dashboard's trend-line tab for every asset here, on 4H, daily and weekly.
+  //     One tab after the coin's cycle tab; a row of asset buttons inside it picks any of the 14 assets (public/trend.js)
+  ['<button id="bnbcyc" role="tab" aria-selected="false" hidden>BNB cycle</button>',
+   '<button id="bnbcyc" role="tab" aria-selected="false" hidden>BNB cycle</button>\n    <button id="trend" role="tab" aria-selected="false">D Trend Line</button>', ONE],
+  ['  <section class="br-page" data-page="usdtd" hidden>',
+   '  <section class="br-page" data-page="trend" hidden><div id="trend-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div><script src="trend.js"></script></section>\n\n  <section class="br-page" data-page="usdtd" hidden>', ONE],
+  ["    } else if (current === 'alts') {\n      if (window.__alts) window.__alts();\n",
+   "    } else if (current === 'alts') {\n      if (window.__alts) window.__alts();\n    } else if (current === 'trend') {\n      if (window.__trend) window.__trend();\n", ONE],
+  ["  if (['daily', 'weekly', 'monthly', 'quarterly', 'yearly', 'patterns', 'plan', 'forecast'].includes(named)) show(named);\n  else if (cycTabs",
+   "  if (['daily', 'weekly', 'monthly', 'quarterly', 'yearly', 'patterns', 'plan', 'forecast', 'trend'].includes(named)) show(named);\n  else if (/^trend-[\\w.&]+$/i.test(named)) show('trend');\n  else if (cycTabs", ONE],
+  // switching coin while on D Trend Line redraws it for the new coin
+  ["  document.querySelectorAll('#assetSw button').forEach((b) => b.addEventListener('click', () => coinOnly(b.dataset.asset)));\n",
+   "  document.querySelectorAll('#assetSw button').forEach((b) => b.addEventListener('click', () => coinOnly(b.dataset.asset)));\n  document.querySelectorAll('#assetSw button').forEach((b) => b.addEventListener('click', () => { if (current === 'trend') setTimeout(() => window.__trend && window.__trend(), 0); }));\n", ONE],
 ];
 function edit(src) {
   let out = src;

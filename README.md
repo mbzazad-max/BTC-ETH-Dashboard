@@ -143,3 +143,13 @@ Owner's request: an email when any cycle-tab asset shows at least two early, or 
   close is under the 30-day low. One email per tab per build lists every level that triggered plus the next levels (GitHub issue
   mentioning the owner, the same email step as the other alerts). The first run only saves the lists.
 - `tests/render.js` checks the card is on every cycle tab.
+
+## D Trend Line tab (3 Dec 2026)
+Owner's request: the Stocks dashboard's "D Trend Line" tab (claude/stocks/D Trend Line - Asset Template.md, Parts B and C) for every asset on this dashboard, on **4H, 1D and 1W**, updated with every build. A tab after the coin's cycle tab (`#trend`, `#trend-<asset>`); inside it a row of buttons picks any of the 14 assets (BTC, ETH, SOL, BNB, XRP, DOGE, LINK, UNI, ARB, XLM, TRX, USDT.D, TOTAL2ES, S&P 500). It opens on the coin picked in the top switch.
+- Engine: `build/trendlines.js`, a copy of the Stocks engine (repo ASX build/trendlines.js, same rules) with one shared addition, the 4H timeframe: pivots 5 bars, margin / target / pole = CBA's daily sizes ×0.4, lines live 120 days (found within 90), touch horizon 10 days, break follow-through 4 days, chart 60 days; day counts × bars per day (6 for crypto, about 2 for the S&P 500's session bars). Robustness re-runs include 4H (pivots 3/8 bars).
+- Runner: `node build/trend.js <market-data> [--force] [--only=btc,eth]` writes `public/trend/<id>.json` and `public/trend/index.json`. Only assets with new candles are reworked (about 23 s for all 14); a failure keeps the last good file. Drawn by `public/trend.js` (tools/page.js edit 12).
+- Data: the dashboard's own market-data series (closed candles). BTC 1D = Coinbase BTCUSD then Binance; BTC 4H = Binance BTCUSDT (from Aug 2017, longer than the stored Coinbase 4H). ETH 1D with the Kraken history. XRP 1D with the Bitstamp history. USDT.D / TOTAL2ES days from closed 4H candles after the stored daily history (4H from Jan / Jul 2024 only, so their 4H record is thinner). Weeks = closed Monday weeks.
+- Scale per asset (template Part B 2): weekly volatility of the last 5 years / CBA's 3.06%, kept between 0.75 and 5 (stocks used 2.5 as the top; ARB and XLM reach 5). First run: BTC 2.22, ETH 3.02, SOL 4.48, BNB 2.38, XRP 3.83, DOGE 4.59, LINK 3.77, UNI 4.33, ARB 5, XLM 5, TRX 2.17, USDT.D 2.07, TOTAL2ES 2.77, S&P 500 0.77 (stocks: 0.78).
+- USDT.D is shown as the mirror of crypto: its support = a crypto trim zone, its resistance = a crypto buy area, breaks read risk-on / risk-off.
+- Crypto has no earnings or ex-dates: a latest break on an FOMC decision day (or the day after) is flagged instead; the method card names the next FOMC and CPI from the US calendar.
+- `tests/render.js` opens the tab for each coin and, with BTC, all 14 assets.

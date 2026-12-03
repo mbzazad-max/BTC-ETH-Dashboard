@@ -14,7 +14,7 @@ on:
     - cron: '15 1 * * *'   # once a day as a safety net (12:15 Sydney summer time), after the 11:30 TradingView load; data commits trigger it too
   push:
     branches: [main]
-    paths: ['.github/workflows/build.yml', 'public/index.html', 'public/shim.js', 'public/cloud.js', 'public/usdtd.js', 'history/total2es_1d.csv', 'history/eth_1d.csv', 'worker/**', 'build/**', 'config/**', 'tools/**', 'wrangler.jsonc', 'reference/**']
+    paths: ['.github/workflows/build.yml', 'public/index.html', 'public/shim.js', 'public/cloud.js', 'public/usdtd.js', 'public/trend.js', 'history/total2es_1d.csv', 'history/eth_1d.csv', 'worker/**', 'build/**', 'config/**', 'tools/**', 'wrangler.jsonc', 'reference/**']
 permissions:
   contents: write
   issues: write   # build/signals.js: a GitHub issue per new 3/5+ checklist signal, which GitHub emails to the owner
@@ -71,6 +71,8 @@ jobs:
         run: node build/usdtd.js md --asset=spx
       - name: Alts page, the same cycle analysis for XRP, DOGE, LINK, UNI, ARB, XLM and TRX with their own cycle dates (config/alts.json; keeps the last good file if it fails)
         run: for c in xrp doge link uni arb xlm trx; do node build/usdtd.js md --asset=$c; done
+      - name: D Trend Line tab, 3-touch trend lines, buy / sell zones and flags on 4H, 1D and 1W for all 14 assets with their record vs chance (only assets with new candles are reworked; keeps the last good file if it fails)
+        run: node build/trend.js md || echo "::warning::D Trend Line skipped; the last good files are kept"
       - name: Cycle early-sign alerts, 2+ fast bottom or top signs on any cycle tab (BTC, ETH, SOL, BNB, the 7 alts, S&P 500, USDT.D, TOTAL2ES; skipped with a warning if it fails)
         run: node build/cycle_alerts.js || echo "::warning::Cycle early-sign alerts skipped"
       - name: Levels to watch next on every cycle tab, and an email when any listed level is crossed (skipped with a warning if it fails)
@@ -97,6 +99,7 @@ jobs:
           [ -f history/total2es_log.json ] && git add history/total2es_log.json
           [ -f public/ethcycle.json ] && git add public/ethcycle.json
           [ -f history/eth_log.json ] && git add history/eth_log.json
+          [ -d public/trend ] && git add public/trend
           for c in sol bnb spx xrp doge link uni arb xlm trx; do [ -f public/${c}cycle.json ] && git add public/${c}cycle.json; [ -f history/${c}_log.json ] && git add history/${c}_log.json; done
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "Dashboard build $(node -p "require('./public/freshness.json').generated")"
