@@ -18,7 +18,7 @@
     if (U === 'cap') return v >= 1e12 ? '$' + (v / 1e12).toFixed(3) + 'T' : '$' + (v / 1e9).toFixed(1) + 'B';
     if (U === 'pts') return Math.round(v).toLocaleString('en-US');
     return '$' + num(v); };
-  const ax = (v) => (U === '%' ? v.toFixed(2) + '%' : U === 'cap' ? (v >= 1e12 ? (v / 1e12).toFixed(2) + 'T' : (v / 1e9).toFixed(0) + 'B') : U === 'pts' ? Math.round(v).toLocaleString('en-US') : '$' + num(v));
+  const ax = (v) => (U === '%' ? v.toFixed(2) + '%' : U === 'cap' ? (v >= 1e12 ? (v / 1e12).toFixed(2) + 'T' : (v / 1e9).toFixed(1) + 'B') : U === 'pts' ? Math.round(v).toLocaleString('en-US') : '$' + num(v));
   const sp = (v) => (v == null ? '—' : `<span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${(+v).toFixed(1)}%</span>`);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const card = (title) => { const c = el('div', 'br-card'); c.append(el('h2', null, title)); return c; };

@@ -1,5 +1,5 @@
 /* "D Trend Line" tab (owner, 3 Dec 2026): 3-touch trend lines, buy / sell zones and bull / bear flags on 4H, 1D and 1W for
-   every asset on the dashboard (BTC, ETH, SOL, BNB, the 7 alts, USDT.D, USDT.D+USDC.D, TOTAL2ES, S&P 500), with each event's record
+   every asset on the dashboard (BTC, ETH, SOL, BNB, the 7 alts, USDT.D, USDT.D+USDC.D, TOTAL, TOTAL2ES, STABLE.C, S&P 500), with each event's record
    against chance and the robustness check. Engine: build/trendlines.js (the Stocks dashboard's engine, same rules, plus 4H).
    Rules: claude/stocks/D Trend Line - Asset Template.md (project doc), Parts B and C.
 
@@ -11,7 +11,8 @@
      S&P 500: TradingView SP:SPX 1D and 4H (session bars, about 2 a day)
      Weekly = Monday weeks of the closed days; the current week is left out until it has closed.
    Scale (template Part B 2): weekly volatility over the last 5 years (stdev of closed weekly % changes) / CBA's 3.06%,
-   kept between 0.75 and 5 (the stocks used 2.5 as the top; crypto runs 2-4x more volatile than the most volatile stock).
+   kept between 0.25 and 5 (the stocks used 0.75-2.5; crypto runs 2-4x more volatile than the most volatile stock, and STABLE.C
+   moves under 1% a week, so the floor was lowered for it: only STABLE.C sits under 0.75).
    FOMC flag (crypto has no earnings / ex-dates): a latest break on an FOMC statement day or the day after is flagged;
    the next FOMC and CPI releases come from the dashboard's own US calendar (snapshot econ_cal).
    Output: public/trend/<id>.json per asset + public/trend/index.json. An asset whose candles did not change keeps its
@@ -24,7 +25,7 @@ const ROOT = path.resolve(__dirname, '..'), OUTD = path.join(ROOT, 'public', 'tr
 const MD = path.resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || '../market-data');
 const FORCE = process.argv.includes('--force');
 const ONLY = ((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7) || '').split(',').filter(Boolean);
-const DAY = 86400, CBA_WVOL = 3.06, ENGINE_V = 1;
+const DAY = 86400, CBA_WVOL = 3.06, ENGINE_V = 2;
 const ALTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'alts.json'), 'utf8'));
 
 // FOMC statement days (federalreserve.gov calendars; 2026 as confirmed in the project notes: hike 16 Sep, hold 28 Oct, 9 Dec next)
@@ -54,7 +55,14 @@ const ASSETS = [
   { id: 'usdtd', name: 'USDT.D', group: 'Market', unit: '%', inverse: true, D: () => { const d1 = load('tv/CRYPTOCAP_USDT.D/1D'); return d1.concat(daysFrom4h(load('tv/CRYPTOCAP_USDT.D/4H'), d1[d1.length - 1].t)); }, H: () => load('tv/CRYPTOCAP_USDT.D/4H'), src: 'TradingView CRYPTOCAP:USDT.D (4H from Jan 2024)' },
   // USDT.D + USDC.D (owner, 3 Dec 2026): stablecoin dominance, the sum the dashboard's own gauge shows; read in reverse like USDT.D
   { id: 'stabled', name: 'USDT.D+USDC.D', group: 'Market', unit: '%', inverse: true, D: () => stableDays(), H: () => stable4h(), src: 'TradingView CRYPTOCAP:USDT.D + CRYPTOCAP:USDC.D summed per bar (USDC.D daily from Dec 2018, 0 before USDC existed; 4H from Jan 2026, when the USDC.D 4H history starts). Highs and lows are the sums of the two highs / lows' },
+  // TOTAL (owner, 3 Dec 2026): whole crypto market cap. Daily history from Mar 2014 fetched once from TradingView into
+  // history/total_1d.csv (to 2 Dec 2026; matches the market-data 4H days within 0.05%), then days from closed 4H candles
+  { id: 'total', name: 'TOTAL', group: 'Market', unit: 'cap', D: () => { const d1 = csv(path.join(ROOT, 'history', 'total_1d.csv')); return d1.concat(daysFrom4h(load('tv/CRYPTOCAP_TOTAL/4H'), d1[d1.length - 1].t)); }, H: () => load('tv/CRYPTOCAP_TOTAL/4H'), src: 'TradingView CRYPTOCAP:TOTAL (daily from Mar 2014; 4H from Jul 2024)' },
   { id: 'total2es', name: 'TOTAL2ES', group: 'Market', unit: 'cap', D: () => { const d1 = csv(path.join(ROOT, 'history', 'total2es_1d.csv')); return d1.concat(daysFrom4h(load('tv/CRYPTOCAP_TOTAL2ES/4H'), d1[d1.length - 1].t)); }, H: () => load('tv/CRYPTOCAP_TOTAL2ES/4H'), src: 'TradingView CRYPTOCAP:TOTAL2ES (4H from Jul 2024)' },
+  // STABLE.C (owner, 3 Dec 2026): total stablecoin market cap. TradingView has it only from 19 May 2025 (daily and 4H alike), so
+  // days come from market-data's closed 4H candles and the weekly / older-half records are short. Not a mirror: a rising
+  // stablecoin cap is new money waiting to buy crypto.
+  { id: 'stablec', name: 'STABLE.C', group: 'Market', unit: 'cap', D: () => daysFrom4h(load('tv/CRYPTOCAP_STABLE.C/4H'), 0), H: () => load('tv/CRYPTOCAP_STABLE.C/4H'), src: 'TradingView CRYPTOCAP:STABLE.C (history starts 19 May 2025; days built from closed 4H candles)' },
   { id: 'spx', name: 'S&P 500', group: 'Market', unit: 'pts', session: true, D: () => load('tv/SP_SPX/1D'), H: () => load('tv/SP_SPX/4H'), src: 'TradingView SP:SPX (4H = session bars)' },
 ];
 
@@ -85,7 +93,7 @@ function weeks(D, session) {
 function scaleOf(W) {
   const X = W.slice(-261), ch = []; for (let i = 1; i < X.length; i++) ch.push((X[i].c / X[i - 1].c - 1) * 100);
   const m = ch.reduce((a, b) => a + b, 0) / ch.length, sd = Math.sqrt(ch.reduce((a, b) => a + (b - m) ** 2, 0) / (ch.length - 1));
-  return { wvol: Math.round(sd * 100) / 100, scale: Math.round(Math.min(5, Math.max(0.75, sd / CBA_WVOL)) * 100) / 100 };
+  return { wvol: Math.round(sd * 100) / 100, scale: Math.round(Math.min(5, Math.max(0.25, sd / CBA_WVOL)) * 100) / 100 };
 }
 function barsPerDay(H) {
   const X = H.slice(-1500), days = new Set(X.map((r) => Math.floor(r.t / DAY)));

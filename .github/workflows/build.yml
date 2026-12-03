@@ -14,7 +14,7 @@ on:
     - cron: '15 1 * * *'   # once a day as a safety net (12:15 Sydney summer time), after the 11:30 TradingView load; data commits trigger it too
   push:
     branches: [main]
-    paths: ['.github/workflows/build.yml', 'public/index.html', 'public/shim.js', 'public/cloud.js', 'public/usdtd.js', 'public/trend.js', 'history/total2es_1d.csv', 'history/eth_1d.csv', 'worker/**', 'build/**', 'config/**', 'tools/**', 'wrangler.jsonc', 'reference/**']
+    paths: ['.github/workflows/build.yml', 'public/index.html', 'public/shim.js', 'public/cloud.js', 'public/usdtd.js', 'public/trend.js', 'history/total2es_1d.csv', 'history/total_1d.csv', 'history/eth_1d.csv', 'worker/**', 'build/**', 'config/**', 'tools/**', 'wrangler.jsonc', 'reference/**']
 permissions:
   contents: write
   issues: write   # build/signals.js: a GitHub issue per new 3/5+ checklist signal, which GitHub emails to the owner
