@@ -1,12 +1,12 @@
 {
  "last": {
   "label": "Risk-on",
-  "total": 1.5,
+  "total": 1,
   "since": "2026-11-28 08:57 UTC",
   "scores": {
    "stable": 0.5,
    "usdtd": 0,
-   "total2": 0,
+   "total2": -0.5,
    "fng": 1,
    "asi": 0,
    "mcap": 0,
@@ -16,7 +16,7 @@
    "fomc": 0,
    "treasuries": 0
   },
-  "checked": "2026-12-03 00:11 UTC"
+  "checked": "2026-12-03 00:18 UTC"
  },
  "log": [
   {
