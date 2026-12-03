@@ -48,13 +48,15 @@ async function view(asset) {
   }
   d.querySelector(`#assetSw button[data-asset="${asset}"]`).click(); await sleep(300);
   const coin_back = !nav.hidden && !d.getElementById('tiles').hidden && !d.querySelector(`[data-page="${own || 'btccyc'}"]`).hidden && d.querySelector(`#assetSw button[data-asset="${asset}"]`).getAttribute('aria-pressed') === 'true' &&
-    [...nav.querySelectorAll('button')].map((b) => b.id).join() === 'daily,weekly,monthly,quarterly,yearly,patterns,plan,forecast,btccyc,ethcyc,solcyc,bnbcyc,trend';
+    [...nav.querySelectorAll('button')].map((b) => b.id).join() === 'daily,weekly,monthly,quarterly,yearly,patterns,plan,forecast,btccyc,ethcyc,solcyc,bnbcyc';
   // D Trend Line tab (3 Dec 2026): opens on the picked coin; with BTC also every one of the 14 assets from its button row
-  d.getElementById('trend').click(); await sleep(700);
+  d.getElementById('trend').click(); await sleep(700);   // top-level button next to Alts: hides the coin's tiles and tab bar
+  const trendTop = nav.hidden && d.getElementById('tiles').hidden && !d.querySelector('[data-page="trend"]').hidden && d.getElementById('trend').getAttribute('aria-pressed') === 'true';
   const TR = d.getElementById('trend-root'), trendOne = () => ({ cur: TR.dataset.cur, cards: TR.querySelectorAll('.br-card').length, charts: TR.querySelectorAll('.br-card svg').length,
     nan: /NaN|undefined|Infinity/.test(TR.textContent), title: ((TR.querySelector('.br-card h2') || {}).textContent || '').slice(0, 60) });
-  const trend = { first: trendOne(), assets: {} };
+  const trend = { top: trendTop, first: trendOne(), assets: {} };
   if (asset === 'BTC') for (const b of [...TR.querySelectorAll('[data-trend]')]) { b.click(); await sleep(400); trend.assets[b.dataset.trend] = trendOne(); }
+  d.querySelector(`#assetSw button[data-asset="${asset}"]`).click(); await sleep(300);   // back to the coin view
   const t = (s) => { const e = d.querySelector(s); return e ? e.textContent.trim().replace(/\s+/g, ' ') : ''; };
   const rows = (src) => [...d.querySelectorAll(`table[data-source="${src}"] tbody tr`)].length;
   const v = { asset, h1: t('h1'), lede: t('#lede'), status: t('#rfAt'), cg: t('#rfCg'), cmc: t('#rfCr'), fc1w: t('#fc-7 .big'), price4h: t('.tp-strip .v'),
@@ -79,7 +81,7 @@ async function view(asset) {
   const out = [await view('BTC'), await view('ETH'), await view('SOL'), await view('BNB')];
   const noCg = (v) => (v.asset === 'SOL' || v.asset === 'BNB') && /not saved yet/.test(v.cg);   // until the CoinGlass load includes SOL and BNB
   const altBad = (v) => v.asset === 'BTC' && (!v.alts.view || ['XRP', 'DOGE', 'LINK', 'UNI', 'ARB', 'XLM', 'TRX'].some((c) => { const x = v.alts[c]; return !x || !x.shown || x.cards < 10 || x.lines < 5 || x.nan || !new RegExp("This week's read for " + c).test(x.now); }));
-  const trendBad = (v) => { const ok = (x, id) => x && x.cur === id && x.cards >= 5 && x.charts >= 2 && !x.nan; return !ok(v.trend.first, v.asset.toLowerCase()) || (v.asset === 'BTC' && (Object.keys(v.trend.assets).length !== 14 || Object.entries(v.trend.assets).some(([id, x]) => !ok(x, id)))); };
+  const trendBad = (v) => { const ok = (x, id) => x && x.cur === id && x.cards >= 5 && x.charts >= 2 && !x.nan; return !v.trend.top || !ok(v.trend.first, v.asset.toLowerCase()) || (v.asset === 'BTC' && (Object.keys(v.trend.assets).length !== 14 || Object.entries(v.trend.assets).some(([id, x]) => !ok(x, id)))); };
   const bad = out.filter((v) => v.errors.length || trendBad(v) || v.lvnext.some((x) => !x[1]) || altBad(v) || v.spx.cards < 10 || !v.spx.link || !v.eth_tab_ok || (v.ethcyc && (v.ethcyc.cards < 10 || v.ethcyc.lines < 5 || !new RegExp("This week's read for " + v.asset).test(v.ethcyc.now))) || !v.gauge_view || !v.coin_back || /—/.test(v.fc1w + v.price4h) || !v.fc1w || v.levels < 3 || (v.spot < 3 && !/no buy zone/.test(v.chk4)) || (v.derivs < 6 && !noCg(v)) || v.signals < 8 || v.sentiment < 6 || v.monthly < 5 || (v.checklist < 15 && !noCg(v)) || v.futures || !v.refresh_hidden || v.loading_box_shown || !v.utf8 || v.usdtd.cards < 10 || (v.asset === 'BTC' && (v.btccyc.cards < 10 || v.btccyc.lines < 5 || !/This week's read for BTC/.test(v.btccyc.now))) || v.total2.cards < 10 || v.total2.lines < 5 || !/This week's read for altcoins/.test(v.total2.now) || v.usdtd.lines < 5 || !/This week's read/.test(v.usdtd.now));
   console.log(JSON.stringify(out, null, 1));
   process.exit(bad.length ? 1 : 0);

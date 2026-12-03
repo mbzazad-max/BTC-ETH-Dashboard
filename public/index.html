@@ -179,7 +179,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
       <div>
         <div class="as-head"><h1><span class="a-name">Bitcoin</span> Dashboard</h1>
           <div class="br-win as-sw" id="assetSw" role="group" aria-label="Coin"><button type="button" data-asset="BTC" aria-pressed="true">BTC</button><button type="button" data-asset="ETH" aria-pressed="false">ETH</button><button type="button" data-asset="SOL" aria-pressed="false">SOL</button><button type="button" data-asset="BNB" aria-pressed="false">BNB</button></div>
-          <div class="br-win as-sw" id="gaugeSw" role="group" aria-label="Market"><button type="button" id="usdtd" data-gauge="usdtd" aria-pressed="false">USDT.D</button><button type="button" id="total2" data-gauge="total2" aria-pressed="false">TOTAL2ES</button><button type="button" id="spx" data-gauge="spx" aria-pressed="false">S&amp;P 500</button><button type="button" id="alts" data-gauge="alts" aria-pressed="false">Alts</button></div></div>
+          <div class="br-win as-sw" id="gaugeSw" role="group" aria-label="Market"><button type="button" id="usdtd" data-gauge="usdtd" aria-pressed="false">USDT.D</button><button type="button" id="total2" data-gauge="total2" aria-pressed="false">TOTAL2ES</button><button type="button" id="spx" data-gauge="spx" aria-pressed="false">S&amp;P 500</button><button type="button" id="alts" data-gauge="alts" aria-pressed="false">Alts</button><button type="button" id="trend" data-gauge="trend" aria-pressed="false">D Trend Line</button></div></div>
         <p class="rf-note">BTC (Coinbase BTCUSD), ETH (Binance ETHUSDT), SOL (Binance SOLUSDT) and BNB (Binance BNBUSDT): 4H, daily, weekly and monthly bars, market-sentiment gauges and the US macro calendar, saved as a snapshot each time you refresh. Every tab follows the coin you pick. Spot only.</p>
       </div>
       <div class="rf-status">
@@ -233,7 +233,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
     <button id="ethcyc" role="tab" aria-selected="false" hidden>ETH cycle</button>
     <button id="solcyc" role="tab" aria-selected="false" hidden>SOL cycle</button>
     <button id="bnbcyc" role="tab" aria-selected="false" hidden>BNB cycle</button>
-    <button id="trend" role="tab" aria-selected="false">D Trend Line</button>
   </nav>
 
   <section class="br-page" data-page="trend" hidden><div id="trend-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div><script src="trend.js"></script></section>
@@ -2247,7 +2246,7 @@ dash.calc('headline', {
 
   dash.onData(draw);
   const named = location.hash.slice(1);
-  const GAUGES = ['usdtd', 'total2', 'spx', 'alts'], gBtns = [...document.querySelectorAll('#gaugeSw button')];
+  const GAUGES = ['usdtd', 'total2', 'spx', 'alts', 'trend'], gBtns = [...document.querySelectorAll('#gaugeSw button')];
   let coinTab = 'monthly';
   const gaugeView = (g) => {
     const on = GAUGES.includes(g);
@@ -2267,13 +2266,12 @@ dash.calc('headline', {
     if (cycTabs.includes(coinTab) && coinTab !== to) coinTab = to;
   };
   document.querySelectorAll('#assetSw button').forEach((b) => b.addEventListener('click', () => coinOnly(b.dataset.asset)));
-  document.querySelectorAll('#assetSw button').forEach((b) => b.addEventListener('click', () => { if (current === 'trend') setTimeout(() => window.__trend && window.__trend(), 0); }));
   let startCoin = 'BTC'; try { const v = localStorage.getItem('bd_asset'); if (['BTC', 'ETH', 'SOL', 'BNB'].includes(v)) startCoin = v; } catch (e) { /* storage unavailable */ }
   Object.entries(COINCYC).forEach(([c, id]) => { document.getElementById(id).hidden = c !== startCoin; });
-  if (['daily', 'weekly', 'monthly', 'quarterly', 'yearly', 'patterns', 'plan', 'forecast', 'trend'].includes(named)) show(named);
-  else if (/^trend-[\w.&]+$/i.test(named)) show('trend');
+  if (['daily', 'weekly', 'monthly', 'quarterly', 'yearly', 'patterns', 'plan', 'forecast'].includes(named)) show(named);
   else if (cycTabs.includes(named)) show(COINCYC[startCoin]);
   else if (GAUGES.includes(named)) gaugeView(named);
+  else if (/^trend-[\w.&]+$/i.test(named)) gaugeView('trend');
   else if (/^alts-\w+$/i.test(named)) { try { localStorage.setItem('bd_alt', named.slice(5).toUpperCase()); } catch (e) { /* storage unavailable */ } gaugeView('alts'); }
 })();
 </script>
