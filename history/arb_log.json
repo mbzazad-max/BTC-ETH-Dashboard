@@ -1549,6 +1549,32 @@
    "btc_chg": -0.5,
    "logged_at": "2026-12-02 02:09 UTC",
    "live": true
+  },
+  {
+   "key": "bottom|2026-11-29|fast|d20",
+   "swing": "bottom|2026-11-29",
+   "kind": "bottom",
+   "layer": "fast",
+   "sign": "d20",
+   "day": "2026-12-03",
+   "usdtd": 0.1197,
+   "btc": 52853,
+   "btc_chg": -11.9,
+   "logged_at": "2026-12-04 02:21 UTC",
+   "live": true
+  },
+  {
+   "key": "bottom|2026-11-29|slow|d20",
+   "swing": "bottom|2026-11-29",
+   "kind": "bottom",
+   "layer": "slow",
+   "sign": "d20",
+   "day": "2026-12-03",
+   "usdtd": 0.1197,
+   "btc": 52853,
+   "btc_chg": -11.9,
+   "logged_at": "2026-12-04 02:21 UTC",
+   "live": true
   }
  ]
 }
