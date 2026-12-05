@@ -234,6 +234,56 @@
     "bear_level": null,
     "bear_zone": null
    }
+  },
+  "2026-12-04": {
+   "BTC": {
+    "spot": 45500,
+    "bull": "A daily close above 59,035 (top of the 56,376–59,035 resistance, 4 methods) hands control to buyers; next stop 59,998–62,535.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 38,501 (1W); swing high 31,862 + price gap 27,500–34,079 (1M).",
+    "bull_level": 59035.481048142385,
+    "bull_zone": [
+     56376.268951857615,
+     59035.481048142385
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1414.43,
+    "bull": "Nearest minor levels (1–2 methods): swing high 1,440 (1W+1M). Qualified resistance: a daily close above 1,747 (top of the 1,665–1,747 resistance, 4 methods) hands control to buyers; next stop 1,853–1,896.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): fib 0.786 at 1,125 (1M); equal lows 881.6–1,074 (1M).",
+    "bull_level": 1746.76514259544,
+    "bull_zone": [
+     1664.7316759561731,
+     1746.76514259544
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "SOL": {
+    "spot": 57.61,
+    "bull": "A daily close above 65.9 (top of the 62.1–65.9 resistance, 3 methods) hands control to buyers; next stop 68.5–72.3.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal highs 48.4–58.4 (1M, 1-year low 52.0).",
+    "bull_level": 65.94027763938799,
+    "bull_zone": [
+     62.13972236061203,
+     65.94027763938799
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 430.47,
+    "bull": "Nearest minor levels (1–2 methods): equal lows 454.8–520.0 + fib 0.786 at 473.5 (1W). Qualified resistance: a daily close above 550.3 (top of the 526.3–550.3 resistance, 4 methods) hands control to buyers; next stop 589.3–613.2.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 400.0 (1W+1M, 1-year low 398.6); swing high 338.3 + EMA100 356.2 (1W+1M); swing low 287.5 + fib 0.786 at 294.7 (1W+1M).",
+    "bull_level": 550.2538082466655,
+    "bull_zone": [
+     526.3124592949877,
+     550.2538082466655
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   }
   }
  },
  "log": [
@@ -288,7 +338,46 @@
    ],
    "case_text": "A daily close below 534.1 (floor of the 534.1–550.9 support, 3 methods) hands control to sellers; next minor levels (1–2 methods): equal lows 500.0–543.6 + fib 0.618 at 525.6 (1W+1M); equal lows 454.8–471.3 + fib 0.786 at 473.5 (1W+1M); swing low 400.0 (1W+1M); no qualified support below them.",
    "at": "2026-12-04T02:21:16.000Z"
+  },
+  {
+   "day": "2026-12-04",
+   "coin": "BTC",
+   "side": "bear",
+   "close": 45500,
+   "level": 47056.68351134094,
+   "zone": [
+    47056.68351134094,
+    49293.81361503219
+   ],
+   "case_text": "A daily close below 47,057 (floor of the 47,057–49,294 support, 3 methods) hands control to sellers; next minor levels (1–2 methods): swing low 38,501 (1W); no qualified support below them.",
+   "at": "2026-12-05T01:30:26.000Z"
+  },
+  {
+   "day": "2026-12-04",
+   "coin": "ETH",
+   "side": "bear",
+   "close": 1414.43,
+   "level": 1484.923017963473,
+   "zone": [
+    1484.923017963473,
+    1555.636982036527
+   ],
+   "case_text": "A daily close below 1,485 (floor of the 1,485–1,556 support, 3 methods) hands control to sellers; next minor levels (1–2 methods): swing high 1,440 (1W+1M, 1-year low 1,480); fib 0.786 at 1,125 (1M); no qualified support below them.",
+   "at": "2026-12-05T01:30:26.000Z"
+  },
+  {
+   "day": "2026-12-04",
+   "coin": "SOL",
+   "side": "bear",
+   "close": 57.61,
+   "level": 62.89047023450534,
+   "zone": [
+    62.89047023450534,
+    66.01952976549468
+   ],
+   "case_text": "A daily close below 62.9 (floor of the 62.9–66.0 support, 3 methods) hands control to sellers; next minor levels (1–2 methods): swing low 60.1 (1D+1W, 1-year low); no qualified support below them.",
+   "at": "2026-12-05T01:30:26.000Z"
   }
  ],
- "checked": "2026-12-03"
+ "checked": "2026-12-04"
 }

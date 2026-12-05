@@ -2598,6 +2598,27 @@
    "btc_chg": -30.4,
    "logged_at": "2026-11-30 01:21 UTC",
    "live": true
+  },
+  {
+   "key": "top|2026-07-30|closed",
+   "swing": "top|2026-07-30",
+   "kind": "top",
+   "event": "closed",
+   "extreme": {
+    "day": "2026-09-22",
+    "usdtd": 10.226,
+    "btc": 86198
+   },
+   "next": {
+    "day": "2026-12-04",
+    "usdtd": 3.724,
+    "btc": 45500,
+    "days": 73,
+    "usdtd_chg": -63.6,
+    "btc_chg": -47.2
+   },
+   "logged_at": "2026-12-05 01:30 UTC",
+   "live": true
   }
  ]
 }
