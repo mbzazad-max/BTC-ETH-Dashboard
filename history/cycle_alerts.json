@@ -342,7 +342,7 @@
     "d10 2026-11-27",
     "d20 2026-12-01"
    ],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "S&P 500|bottom|swing|2026-11-20": {
    "first_seen": "2026-11-28T07:16Z",
@@ -359,7 +359,7 @@
     "d200 2026-12-01",
     "w50 2026-11-27"
    ],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "S&P 500|top|swing|2026-11-27": {
    "first_seen": "2026-11-28T07:16Z",
@@ -655,7 +655,7 @@
     "d20 2026-12-04",
     "d200 2026-12-04"
    ],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "USDT.D|top|2026-12-03": {
    "first_seen": "2026-12-04T00:19Z",
@@ -805,56 +805,56 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "USDT.D|top|swing|2026-12-04": {
    "first_seen": "2026-12-05T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "TOTAL2ES|bottom|2026-12-04": {
    "first_seen": "2026-12-05T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "TOTAL2ES|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "BTC|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "BTC|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "ETH|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "ETH|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "SOL|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
@@ -863,42 +863,42 @@
    "signs": [
     "div 2026-12-04"
    ],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "SOL|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "BNB|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "BNB|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "XRP|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "XRP|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "DOGE|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
@@ -907,42 +907,42 @@
    "signs": [
     "div 2026-12-04"
    ],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "DOGE|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "LINK|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "LINK|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "UNI|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "UNI|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "ARB|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
@@ -951,42 +951,42 @@
    "signs": [
     "div 2026-12-04"
    ],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "ARB|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "XLM|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "XLM|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "TRX|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   },
   "TRX|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-05T22:51Z"
+   "updated": "2026-12-05T23:20Z"
   }
  },
  "log": [
