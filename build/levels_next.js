@@ -20,7 +20,7 @@ const ALTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'alts.json'), 
 const ASSETS = [
   ['BTC', 'btccycle.json', '#btccyc'], ['ETH', 'ethcycle.json', '#ethcyc'], ['SOL', 'solcycle.json', '#solcyc'], ['BNB', 'bnbcycle.json', '#bnbcyc'],
   ...ALTS.map((c) => [c, c.toLowerCase() + 'cycle.json', '#alts-' + c.toLowerCase()]),
-  ['S&P 500', 'spxcycle.json', '#spx'], ['USDT.D', 'usdtd.json', '#usdtd'], ['TOTAL2ES', 'total2es.json', '#total2'],
+  ['S&P 500', 'spxcycle.json', '#spx'], ['USDT.D', 'usdtd.json', '#usdtd'], ['USDT.D+USDC.D', 'stabled.json', '#usdtd-stable'], ['TOTAL2ES', 'total2es.json', '#total2'],
 ];
 const FAST_ID = { c10: 'd10', keyrev: 'rev', c20: 'd20', swing: 'swing' };
 const SWING_ID = { c20: 'd20', c50: 'd50', w20: 'w20', c200: 'd200', w50: 'w50' };
@@ -44,7 +44,7 @@ function asset(name, J) {
   };
 }
 
-const px = (n, v) => (v == null ? '—' : n === 'USDT.D' ? v.toFixed(3) + '%' : n === 'S&P 500' || n === 'TOTAL2ES' ? (n === 'TOTAL2ES' ? '$' + (v / 1e9).toFixed(0) + 'B' : v.toLocaleString('en-US', { maximumFractionDigits: 0 })) : '$' + (v < 1 ? v.toFixed(4) : v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')));
+const px = (n, v) => (v == null ? '—' : /^USDT\.D/.test(n) ? v.toFixed(3) + '%' : n === 'S&P 500' || n === 'TOTAL2ES' ? (n === 'TOTAL2ES' ? '$' + (v / 1e9).toFixed(0) + 'B' : v.toLocaleString('en-US', { maximumFractionDigits: 0 })) : '$' + (v < 1 ? v.toFixed(4) : v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')));
 const pf = (a, b) => (a == null || !b ? '—' : ((a / b - 1) * 100 > 0 ? '+' : '') + ((a / b - 1) * 100).toFixed(1) + '%');
 const dd = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const pretty = (s) => s.replace(/\((\d{4}-\d\d-\d\d)\)/, (_, d) => '(' + dd(d) + ')');
@@ -77,7 +77,7 @@ function main() {
       '**Next levels, upside**', '', '| Level | Price | From now |', '|---|---|---|', ...(cur.up.length ? cur.up.map(li) : ['| None | | |']),
       '', '**Next levels, downside**', '', '| Level | Price | From now |', '|---|---|---|', ...(cur.down.length ? cur.down.map(li) : ['| None | | |']),
       '', `Open: ${SITE}${hash}`, '',
-      `_Automatic alert from the BTC & ETH dashboard build (build/levels_next.js): one email per tab per build when any level in its "Levels to watch next" list is crossed on a closed day or week.${name === 'USDT.D' ? ' For USDT.D, upside = USDT.D rising (bad for crypto).' : ''} Past record, not a forecast; not financial advice._`,
+      `_Automatic alert from the BTC & ETH dashboard build (build/levels_next.js): one email per tab per build when any level in its "Levels to watch next" list is crossed on a closed day or week.${/^USDT\.D/.test(name) ? ` For ${name}, upside = ${name} rising (bad for crypto).` : ''} Past record, not a forecast; not financial advice._`,
     ].join('\n');
     alerts.push({ title, body });
   }

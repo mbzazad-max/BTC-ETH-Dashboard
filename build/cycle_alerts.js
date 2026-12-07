@@ -27,13 +27,13 @@ const ALTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'alts.json'), 
 const ASSETS = [
   ['BTC', 'btccycle.json', '#btccyc'], ['ETH', 'ethcycle.json', '#ethcyc'], ['SOL', 'solcycle.json', '#solcyc'], ['BNB', 'bnbcycle.json', '#bnbcyc'],
   ...ALTS.map((c) => [c, c.toLowerCase() + 'cycle.json', '#alts-' + c.toLowerCase()]),
-  ['S&P 500', 'spxcycle.json', '#spx'], ['USDT.D', 'usdtd.json', '#usdtd'], ['TOTAL2ES', 'total2es.json', '#total2'],
+  ['S&P 500', 'spxcycle.json', '#spx'], ['USDT.D', 'usdtd.json', '#usdtd'], ['USDT.D+USDC.D', 'stabled.json', '#usdtd-stable'], ['TOTAL2ES', 'total2es.json', '#total2'],
 ];
 
 const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 const state = read(STATE) || { about: 'Cycle early-sign email alerts (build/cycle_alerts.js). episodes: <asset>|<bottom/top>|<extreme day> -> signs fired and alerts sent; log: every alert, newest last.', episodes: {}, log: [] };
 const pct = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + '%');
-const px = (n, v) => (v == null ? '—' : n === 'USDT.D' ? v.toFixed(3) + '%' : n === 'S&P 500' || n === 'TOTAL2ES' ? (n === 'TOTAL2ES' ? '$' + (v / 1e9).toFixed(0) + 'B' : v.toLocaleString('en-US', { maximumFractionDigits: 0 })) : '$' + (v < 1 ? v.toFixed(4) : v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')));
+const px = (n, v) => (v == null ? '—' : /^USDT\.D/.test(n) ? v.toFixed(3) + '%' : n === 'S&P 500' || n === 'TOTAL2ES' ? (n === 'TOTAL2ES' ? '$' + (v / 1e9).toFixed(0) + 'B' : v.toLocaleString('en-US', { maximumFractionDigits: 0 })) : '$' + (v < 1 ? v.toFixed(4) : v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')));
 const dd = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const alerts = [];

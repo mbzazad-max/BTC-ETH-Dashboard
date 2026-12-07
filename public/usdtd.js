@@ -39,7 +39,7 @@ function make(A) {
   };
   // Alts page (owner, 27 Nov 2026): the coin's wording and cycle dates come with its JSON (config/alts.json -> J.coin)
   const AL = !!A.alt; if (AL) COINS[A.coin] = { an: 'a', since: '', sinceY: '', readSince: '', chart: ['2015-01-01', 'All'], sig: '', cy: {}, vsBtc: '', behave: '', dates: '', hist: '' };
-  const T2 = !!A.t2, OB = !!A.btc, CC = COINS[A.coin], ET = !!CC, B = OB || T2 || ET, NM = OB ? 'BTC' : T2 ? 'TOTAL2ES' : ET ? A.coin : 'USDT.D';
+  const T2 = !!A.t2, OB = !!A.btc, CC = COINS[A.coin], ET = !!CC, B = OB || T2 || ET, SD = !!A.stab, NM = OB ? 'BTC' : T2 ? 'TOTAL2ES' : ET ? A.coin : SD ? 'USDT.D+USDC.D' : 'USDT.D';   // SD: USDT.D + USDC.D (owner, 7 Dec 2026)
   const CYW = ET ? NM : 'BTC';     // whose cycle the regimes and past bears follow
   let J = null, LV = null, loading = null, tf = 'daily', span = '3y';
   const NS = [20, 50, 100, 200];
@@ -118,7 +118,7 @@ function make(A) {
   function readCard() {
     const R = J.read; if (!R) return null;
     const c = card(`This week's read for ${OB || ET ? NM : T2 ? 'altcoins (TOTAL2ES)' : 'crypto'}: ${vpill(R.verdict)}`,
-      `From ${NM}'s weekly close (week of ${dd(R.week)}, ${f2(R.week_close)}) and the last daily close (${dd(R.day)}, ${f2(R.usdtd)}). ${B ? `${NM}'s own weekly SMAs: below the 100W = bear, above the 50W and 100W = bull.${T2 ? ' TOTAL2ES = the market cap of all crypto except BTC and stablecoins (TradingView CRYPTOCAP:TOTAL2ES): the altcoin market.' : ''}` : 'USDT.D up = money moving into USDT = crypto down.'} Updates on its own; the weekly part changes ${CC && CC.pre === '' ? 'each Saturday 11:00 Sydney (after the Friday close)' : 'each Monday 11:00 Sydney'}.`);
+      `From ${NM}'s weekly close (week of ${dd(R.week)}, ${f2(R.week_close)}) and the last daily close (${dd(R.day)}, ${f2(R.usdtd)}). ${B ? `${NM}'s own weekly SMAs: below the 100W = bear, above the 50W and 100W = bull.${T2 ? ' TOTAL2ES = the market cap of all crypto except BTC and stablecoins (TradingView CRYPTOCAP:TOTAL2ES): the altcoin market.' : ''}` : SD ? 'USDT.D+USDC.D = the share of the two big US-dollar stablecoins (Tether + USDC). Up = money moving into stablecoins = crypto down.' : 'USDT.D up = money moving into USDT = crypto down.'} Updates on its own; the weekly part changes ${CC && CC.pre === '' ? 'each Saturday 11:00 Sydney (after the Friday close)' : 'each Monday 11:00 Sydney'}.`);
     c.append(el('p', null, `<b>${R.verdict}.</b> ${R.why}`));
     if (R.prev_verdict && R.prev_verdict !== R.verdict) c.append(el('p', { className: 'rf-note' }, `Changed from <b>${R.prev_verdict}</b> last week.`));
     if (R.changed && R.changed.length) c.append(el('p', { className: 'rf-note' }, 'Since last week: ' + R.changed.join('; ') + '.'));
@@ -155,7 +155,7 @@ function make(A) {
       '<b>Turning bear</b>: above the 100W but the 50W still under the 100W.'
     ]).map((x) => `<li style="margin:2px 0">${x}</li>`).join('')));
     rules.append(el('p', { className: 'rf-note' }, ET ? `Every change of the read since ${CC.readSince} (week, ${NM} weekly close, BTC at that week's close). ${NM} swings harder than BTC, so the read flips more often in sideways stretches.` : T2 ? 'Every change of the read since 2016 (week, TOTAL2ES weekly close, BTC at that week\'s close). Altcoins swing harder than BTC, so the read flips more often in sideways years (2024–25 went back and forth several times).' : B ? 'Every change of the read since 2016 (week, BTC weekly close). It called the 2018, 2022 and 2025 bears and the 2023 bull, late but steadily; "possibly ending" came near the 2018 and 2022 bottoms ($3.9k in Dec 2018; $17–21k in Jul–Nov 2022) and in Jun 2026.'
-      : 'Every change of the read since Jun 2017 (week, USDT.D weekly close, BTC at that week\'s close). ⚠ Before 2020 it does not work: in the USDT launch years USDT.D stayed above its 100W, so the read said Bear even through the 2017 bull and the 2019 rally. Since 2021 it caught the turns, but 2023 flipped back and forth while USDT.D sat on its 50W, and "possibly ending" also fired on pullbacks that were not the top (2021, Dec 2025, Jun 2026).'));
+      : `Every change of the read since Jun 2017 (week, ${NM} weekly close, BTC at that week's close). ⚠ Before ${SD ? '2021' : '2020'} it does not work: in the USDT launch years ${NM} stayed above its 100W, so the read said Bear even through the 2017 bull and the 2019 rally. ${SD ? 'Since 2021 it caught the turns (2023 went Turning bull in Jan and Bull in Jul, steadier than USDT.D alone), but "possibly ending" also fired on pullbacks that were not the top (2021, early 2022, Apr 2025, Dec 2025, Mar and Jun 2026).' : 'Since 2021 it caught the turns, but 2023 flipped back and forth while USDT.D sat on its 50W, and "possibly ending" also fired on pullbacks that were not the top (2021, Dec 2025, Jun 2026).'}`));
     rules.append(table(['Week', 'Read', NM, ...(OB ? [] : ['BTC'])], R.record.map((x) => [dd(x.week) + (!B && x.week < '2020-03-01' ? ' <span style="color:var(--warn)">⚠</span>' : ''), vpill(x.verdict), f2(x.close), ...(OB ? [] : [usd(x.btc)])])));
     c.append(rules);
     return c;
@@ -208,10 +208,10 @@ function make(A) {
       : (bear ? `BTC is still below its 100W (${w100}) (read: ${v}): a confirmed low here is a swing low until BTC closes weeks back above the 50W (${w50}) and then the 100W. The Nov 2022 low turned into the cycle low that way: 20W back in Jan 2023, 50W Mar 2023, 100W Oct 2023.`
         : `the weekly read is ${v}: a low here would be a dip inside the uptrend, not a cycle low.`);
     else t = top
-      ? (bear || /Turning bear/.test(v) ? `USDT.D is still above its 100W (${w100}) (read: ${v}): a confirmed USDT.D top here is a swing top (crypto relief rally) until USDT.D closes weeks below the 50W (${w50}) and then the 100W. After the Nov 2022 peak that took until Jan 2023 (50W) and Oct 2023 (100W).`
-        : `the weekly read is ${v}: USDT.D is already in the bull pattern, so a top here is a pause in a crypto uptrend.`)
-      : (bull || /Turning bull/.test(v) ? `USDT.D is below its 100W (${w100}) (read: ${v}): a confirmed USDT.D low here is a swing low (crypto pullback) until USDT.D closes weeks back above the 50W (${w50}) and the 100W, as after the Nov 2021 and Oct 2025 tops.`
-        : `the weekly read is already ${v}: a USDT.D low here marks the top of a crypto relief rally inside the bear, not the cycle top.`);
+      ? (bear || /Turning bear/.test(v) ? `${NM} is still above its 100W (${w100}) (read: ${v}): a confirmed ${NM} top here is a swing top (crypto relief rally) until ${NM} closes weeks below the 50W (${w50}) and then the 100W. ${SD ? 'After the Jun 2022 peak that took until Jan 2023 (50W) and Jul 2023 (100W).' : 'After the Nov 2022 peak that took until Jan 2023 (50W) and Oct 2023 (100W).'}`
+        : `the weekly read is ${v}: ${NM} is already in the bull pattern, so a top here is a pause in a crypto uptrend.`)
+      : (bull || /Turning bull/.test(v) ? `${NM} is below its 100W (${w100}) (read: ${v}): a confirmed ${NM} low here is a swing low (crypto pullback) until ${NM} closes weeks back above the 50W (${w50}) and the 100W, as after the Nov 2021 and Oct 2025 tops.`
+        : `the weekly read is already ${v}: a ${NM} low here marks the top of a crypto relief rally inside the bear, not the cycle top.`);
     return '<b style="color:var(--ink)">Cycle:</b> ' + t;
   }
 
@@ -220,8 +220,8 @@ function make(A) {
     const top = w.kind === 'top', X = w.extreme;
     const c = card(T2 ? (top ? 'Top watch: have altcoins peaked? <span style="font-weight:400;color:var(--muted);font-size:13px">(TOTAL2ES top = altcoin top)</span>' : 'Bottom watch: have altcoins bottomed? <span style="font-weight:400;color:var(--muted);font-size:13px">(TOTAL2ES low = altcoin bottom)</span>')
       : B ? (top ? `Top watch: has ${NM} peaked? <span style="font-weight:400;color:var(--muted);font-size:13px">(time to protect profits)</span>` : `Bottom watch: has ${NM} bottomed? <span style="font-weight:400;color:var(--muted);font-size:13px">(where buyers step in)</span>`)
-      : top ? 'Top watch: has USDT.D peaked? <span style="font-weight:400;color:var(--muted);font-size:13px">(USDT.D top = crypto bottom or relief rally)</span>'
-      : 'Bottom watch: has USDT.D bottomed? <span style="font-weight:400;color:var(--muted);font-size:13px">(USDT.D bottom = crypto top or pullback)</span>',
+      : top ? `Top watch: has ${NM} peaked? <span style="font-weight:400;color:var(--muted);font-size:13px">(${NM} top = crypto bottom or relief rally)</span>`
+      : `Bottom watch: has ${NM} bottomed? <span style="font-weight:400;color:var(--muted);font-size:13px">(${NM} bottom = crypto top or pullback)</span>`,
     `Two layers: a fast daily early warning (30-day ${top ? 'highs' : 'lows'}) and the slower swing confirmation (90-day ${top ? 'highs' : 'lows'}, daily and weekly signs, about 2–3 swings a year). Use the first for timing, the second to confirm a swing ${top ? 'top' : 'low'}; whether it is the cycle ${top ? 'top' : 'low'} is shown by the weekly read (the "Cycle" line). Signs usually fire in the order listed.`);
     const col = /likely in|confirmed/.test(w.status) ? tc(top) : /warning|setup/.test(w.status) ? 'var(--warn)' : 'var(--muted)';
     if (w.fast) c.append(fastSection(w.fast, top));
@@ -249,11 +249,11 @@ function make(A) {
           (d.divergence ? (B ? `<b style="color:var(--dn)">Bearish divergence</b>: near or above the prior peak on weaker momentum (a classic ${NM} topping sign).` : '<b style="color:var(--up)">Bearish divergence</b>: near or above the prior peak on weaker momentum, the clue that marked the final top in Nov 2022 (RSI 83.8 in Jun 2022 vs 65.5 at the higher Nov 2022 peak).')
             : d.near ? 'Near the prior peak but momentum is not weaker: no divergence.' : `Not near the prior peak yet (within 3% would be ${f2(d.prev_close * 0.97)}+). A move there with RSI still under ${d.prev_rsi} would be a divergence${B ? '' : ' like Nov 2022'}.`)
         : `Weekly RSI: weakest prior week ${dd(d.prev_week)} closed ${f2(d.prev_close)} with RSI ${d.prev_rsi}; week of ${dd(d.week)}${d.forming ? ' (forming)' : ''} ${f2(d.close)} with RSI ${d.rsi}. ` +
-          (d.divergence ? (B ? `<b style="color:var(--up)">Bullish divergence</b>: near or below the prior low on stronger momentum (a classic ${NM} bottoming sign).` : '<b style="color:var(--dn)">Bullish divergence for USDT.D</b>: near or below the prior low on stronger momentum (crypto top warning).') : d.near ? 'Near the prior low but momentum is not stronger: no divergence.' : 'Not near the prior low: no divergence check yet.');
+          (d.divergence ? (B ? `<b style="color:var(--up)">Bullish divergence</b>: near or below the prior low on stronger momentum (a classic ${NM} bottoming sign).` : `<b style="color:var(--dn)">Bullish divergence for ${NM}</b>: near or below the prior low on stronger momentum (crypto top warning).`) : d.near ? 'Near the prior low but momentum is not stronger: no divergence.' : 'Not near the prior low: no divergence check yet.');
       c.append(el('p', { className: 'rf-note' }, what));
     }
     const PB3 = OB ? 'Price' : 'BTC';
-    c.append(el('p', { className: 'rf-note' }, `Columns: <b>${PB3} then</b> = BTC's close the day the sign fired, and its change since the ${OB ? '' : NM + ' '}${top ? 'high' : 'low'}. Past record over every case: <b>Then ${NM} ${top ? '−' : '+'}20%</b> = ${NM} went on to move 20%+ ${top ? 'down' : 'up'} within 6 months; <b>${top ? 'High' : 'Low'} held 4 mo</b> = that ${top ? 'high' : 'low'} stayed the ${top ? 'top' : 'bottom'}; <b>Fires after</b> = typical days after the ${top ? 'high' : 'low'}; <b>${PB3} by then</b> = BTC's typical move by the time the sign fired (what waiting for it cost).<br>How to read it: the early daily signs are good at calling ${ET ? CC.an : 'a'} ${NM} ${top ? 'pullback' : 'bounce'}${B ? '' : (top ? ' (crypto relief rally)' : ' (crypto pullback)')} but often not THE ${top ? 'top' : 'bottom'}: ${ET ? (top ? `in bulls ${NM} tops in waves` : `in bears ${NM} bottoms in waves`) : T2 ? (top ? 'in bulls altcoins top in waves (Mar 2024, Dec 2024, then later)' : 'in bears altcoins bottom in waves (Jun 2022 then Dec 2022; Jun 2026 and now)') : B ? (top ? 'in bulls BTC tops in waves (Mar 2024, Dec 2024, then Oct 2025)' : 'in bears BTC bottoms in waves (Jun 2022 then Nov 2022; Feb 2026, Jun 2026 and now)') : (top ? 'in bears USDT.D tops in waves (Jun 2022 then Nov 2022; Jun 2026 then now)' : 'in bulls USDT.D bottoms in waves (Mar 2024 then Dec 2024)')}. The weekly signs are later but surer (weekly dates = ${CC && CC.pre === '' ? 'the last trading day of the week' : 'the Sunday the week closed'}). Past record = every ${NM} 90-day ${top ? 'high' : 'low'} since ${ET ? CC.since : B ? 'Sep 2015' : 'Jun 2017 (the 2017–19 launch years are included; they make the numbers a little noisier)'}.`));
+    c.append(el('p', { className: 'rf-note' }, `Columns: <b>${PB3} then</b> = BTC's close the day the sign fired, and its change since the ${OB ? '' : NM + ' '}${top ? 'high' : 'low'}. Past record over every case: <b>Then ${NM} ${top ? '−' : '+'}20%</b> = ${NM} went on to move 20%+ ${top ? 'down' : 'up'} within 6 months; <b>${top ? 'High' : 'Low'} held 4 mo</b> = that ${top ? 'high' : 'low'} stayed the ${top ? 'top' : 'bottom'}; <b>Fires after</b> = typical days after the ${top ? 'high' : 'low'}; <b>${PB3} by then</b> = BTC's typical move by the time the sign fired (what waiting for it cost).<br>How to read it: the early daily signs are good at calling ${ET ? CC.an : 'a'} ${NM} ${top ? 'pullback' : 'bounce'}${B ? '' : (top ? ' (crypto relief rally)' : ' (crypto pullback)')} but often not THE ${top ? 'top' : 'bottom'}: ${ET ? (top ? `in bulls ${NM} tops in waves` : `in bears ${NM} bottoms in waves`) : T2 ? (top ? 'in bulls altcoins top in waves (Mar 2024, Dec 2024, then later)' : 'in bears altcoins bottom in waves (Jun 2022 then Dec 2022; Jun 2026 and now)') : B ? (top ? 'in bulls BTC tops in waves (Mar 2024, Dec 2024, then Oct 2025)' : 'in bears BTC bottoms in waves (Jun 2022 then Nov 2022; Feb 2026, Jun 2026 and now)') : SD ? (top ? 'in bears it tops in waves (Feb 2026, Jun 2026, then now; in 2022 it peaked once, in Jun, with USDC.D at its largest)' : 'in bulls it bottoms in waves (Mar 2024 then Dec 2024)') : (top ? 'in bears USDT.D tops in waves (Jun 2022 then Nov 2022; Jun 2026 then now)' : 'in bulls USDT.D bottoms in waves (Mar 2024 then Dec 2024)')}. The weekly signs are later but surer (weekly dates = ${CC && CC.pre === '' ? 'the last trading day of the week' : 'the Sunday the week closed'}). Past record = every ${NM} 90-day ${top ? 'high' : 'low'} since ${ET ? CC.since : B ? 'Sep 2015' : 'Jun 2017 (the 2017–19 launch years are included; they make the numbers a little noisier)'}.`));
     return c;
   }
 
@@ -264,7 +264,7 @@ function make(A) {
       ET ? `Each swing between ${CC.an} ${NM} 90-day high and the next 90-day low (and back). For each: the extreme with BTC that day, when the best early sign and the swing signs fired (BTC change since the extreme), and what happened up to the next swing (${NM} and BTC). Swings come 2–3 times a year; those within 3 weeks of ${CC.an} ${NM} cycle top or bottom are tagged. New swings and signs are added on their own; ● = written to the permanent log when it happened (history/${NM.toLowerCase()}_log.json).`
       : T2 ? 'Each swing between a TOTAL2ES 90-day high and the next 90-day low (and back). For each: the extreme with BTC that day, when the best early sign and the swing signs fired (BTC change since the extreme), and what happened up to the next swing (TOTAL2ES and BTC). Swings come 2–3 times a year; those within 3 weeks of a BTC cycle top or bottom are tagged. New swings and signs are added on their own; ● = written to the permanent log when it happened (history/total2es_log.json).'
       : B ? 'Each swing between a BTC 90-day high and the next 90-day low (and back). For each: the extreme, when the best early sign and the swing signs fired (BTC change since the extreme), and what happened up to the next swing. Swings come 2–3 times a year; the few that were BTC cycle tops or bottoms are tagged. New swings and signs are added on their own; ● = written to the permanent log when it happened (history/btc_log.json).'
-        : 'Each swing between a USDT.D 90-day high and the next 90-day low (and back). <b>USDT.D top</b> = crypto low, <b>USDT.D bottom</b> = crypto high. For each: the extreme with BTC that day, when the best early sign and the swing signs fired (BTC change since the extreme), and what happened up to the next swing. Swings come 2–3 times a year; the few that were BTC cycle tops or bottoms are tagged. New swings and signs are added on their own; ● = written to the permanent log when it happened (history/usdtd_log.json).');
+        : `Each swing between a ${NM} 90-day high and the next 90-day low (and back). <b>${NM} top</b> = crypto low, <b>${NM} bottom</b> = crypto high. For each: the extreme with BTC that day, when the best early sign and the swing signs fired (BTC change since the extreme), and what happened up to the next swing. Swings come 2–3 times a year; the few that were BTC cycle tops or bottoms are tagged. New swings and signs are added on their own; ● = written to the permanent log when it happened (history/${SD ? 'stabled' : 'usdtd'}_log.json).`);
     const STAR = { top: starOf(J.top_watch && J.top_watch.fast), bottom: starOf(J.bottom_watch && J.bottom_watch.fast) };
     const ds = (x) => { const d = new Date(x + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + " '" + String(d.getUTCFullYear()).slice(2); };
     const sg = (w, id, layer) => { const x = (layer === 'fast' ? w.fast : w.slow).find((y) => y.id === id); if (!x || !x.day) return '<span style="color:var(--muted)">—</span>'; const live = w.live && w.live[layer + '|' + id]; return `${ds(x.day)} <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>${live ? ' <span title="logged live ' + live + '" style="color:var(--acc)">●</span>' : ''}`; };
@@ -274,8 +274,8 @@ function make(A) {
       const nFast = w.fast.filter((x) => x.day).length;
       const after = T2 || ET ? (w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): ${NM} <span class="${cls(w.next.usdtd_chg)}">${sp(w.next.usdtd_chg)}</span>, BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span>` : `<b>open</b>, ${w.so_far.days} d so far: ${NM} <span class="${cls(w.so_far.usdtd_chg)}">${sp(w.so_far.usdtd_chg)}</span>, BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`)
         : B ? (w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span> to ${usd(w.next.btc)}` : `<b>open</b>, ${w.so_far.days} d so far: BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`)
-        : w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): USDT.D <span class="${top ? 'pos' : 'neg'}">${sp(w.next.usdtd_chg)}</span>, BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span>`
-        : `<b>open</b>, ${w.so_far.days} d so far: USDT.D ${sp(w.so_far.usdtd_chg)}, BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`;
+        : w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): ${NM} <span class="${top ? 'pos' : 'neg'}">${sp(w.next.usdtd_chg)}</span>, BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span>`
+        : `<b>open</b>, ${w.so_far.days} d so far: ${NM} ${sp(w.so_far.usdtd_chg)}, BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`;
       const st = STAR[w.kind];
       const CY = ET ? CC.cy : { '2017-12-16': 'top', '2018-12-15': 'bottom', '2021-11-08': 'top', '2022-11-21': 'bottom', '2025-10-06': 'top' };
       const cy = Object.keys(CY).find((k) => Math.abs(Date.parse(k) - Date.parse(E.day)) <= 21 * 864e5);
@@ -305,12 +305,12 @@ function make(A) {
       if (L.price_50w) read.push(`<b>Weekly 50 SMA:</b> last weekly close ${L.price_50w.dir === 'up' ? 'back above' : 'below'} it on ${dd(L.price_50w.day)} at ${f2(L.price_50w.usdtd)}.`);
       if (L.d50_d200) read.push(`<b>Daily 50 vs 200:</b> ${L.d50_d200.dir === 'up' ? 'golden cross (50D above the 200D)' : 'death cross (50D below the 200D)'} since ${dd(L.d50_d200.day)}.`);
     } else {
-    read.push(`<b>Weekly 100 SMA (the cycle line):</b> USDT.D is ${up100 ? '<b class="neg">above</b>' : '<b class="pos">below</b>'} it (${f2(N.weekly[100].sma)}), ` +
+    read.push(`<b>Weekly 100 SMA (the cycle line):</b> ${NM} is ${up100 ? '<b class="neg">above</b>' : '<b class="pos">below</b>'} it (${f2(N.weekly[100].sma)}), ` +
       (up100 ? 'the BTC <b>bear</b> pattern (2022: above all bear; 2023–25 bull: below and rejected there).' : 'the BTC <b>bull</b> pattern (2023–25: below it, rejected on rallies).') +
       (L.price_100w ? ` Last weekly cross: ${L.price_100w.dir} on ${dd(L.price_100w.day)} (BTC ${usd(L.price_100w.btc)}).` : ''));
     if (L.w50_w100) read.push(`<b>50W vs 100W:</b> 50W ${L.w50_w100.dir === 'up' ? 'crossed above' : 'crossed below'} the 100W on ${dd(L.w50_w100.day)} (BTC ${usd(L.w50_w100.btc)}). ` +
       (L.w50_w100.dir === 'up' ? 'Same as 7 Feb 2022, the bear setup.' : 'Same as 26 Feb 2024, the bull setup.'));
-    if (L.price_50w) read.push(`<b>Weekly 50 SMA:</b> last weekly close ${L.price_50w.dir === 'up' ? 'back above' : 'below'} it on ${dd(L.price_50w.day)} (BTC ${usd(L.price_50w.btc)}). In the 2022 bear USDT.D never closed a week below the 50W.`);
+    if (L.price_50w) read.push(`<b>Weekly 50 SMA:</b> last weekly close ${L.price_50w.dir === 'up' ? 'back above' : 'below'} it on ${dd(L.price_50w.day)} (BTC ${usd(L.price_50w.btc)}). In the 2022 bear ${NM} never closed a week below the 50W.`);
     if (L.d50_d200) read.push(`<b>Daily 50 vs 200:</b> 50D ${L.d50_d200.dir === 'up' ? 'above' : 'below'} the 200D since ${dd(L.d50_d200.day)}. ` +
       (L.d50_d200.dir === 'down' && up100 ? 'Differs from 2022, when the 50D stayed above the 200D for the whole bear.' : ''));
     }
@@ -329,7 +329,7 @@ function make(A) {
   // ---------- 2. chart ----------
   function chartCard() {
     const c = card(`${NM} with its 20 / 50 / 100 / 200 SMAs`, B ? `Shaded: <span style="color:var(--dn)">${CYW} bear</span> (top to bottom) and <span style="color:var(--up)">${CYW} bull</span>. Log scale.` + (T2 || ET ? '' : ' In bulls BTC rides above its SMAs (the 50D/20W are the floor on dips); in bears it stays under them (the 50D/100D and the 20W/50W are the ceiling on rallies).') :
-      'Shaded: <span style="color:var(--dn)">BTC bear</span> (top to bottom) and <span style="color:var(--up)">BTC bull</span>. In bears USDT.D rides above its SMAs (the 200D is the floor on dips); in bulls it stays under them (the 100/200 are the ceiling on bounces).');
+      `Shaded: <span style="color:var(--dn)">BTC bear</span> (top to bottom) and <span style="color:var(--up)">BTC bull</span>. In bears ${NM} rides above its SMAs (the 200D is the floor on dips); in bulls it stays under them (the 100/200 are the ceiling on bounces).`);
     const bar = el('div'); bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px';
     const tabs = (opts, cur, set) => { const n = el('div', { className: 'br-tabs' }); n.style.alignSelf = 'center'; opts.forEach(([v, l]) => { const b = el('button', { type: 'button' }, l); b.setAttribute('aria-selected', String(v === cur)); b.onclick = () => { set(v); render(); }; n.append(b); }); return n; };
     bar.append(tabs([['daily', 'Daily'], ['weekly', 'Weekly']], tf, (v) => { tf = v; }), tabs([['1y', '1Y'], ['3y', '3Y'], ['all', 'Since 2020'], ['2017', ET ? CC.chart[1] : B ? 'Since 2015' : 'Since 2017 (log)']], span, (v) => { span = v; }));
@@ -378,7 +378,7 @@ function make(A) {
   // ---------- 3. behaviour by regime ----------
   function behaveCard() {
     const c = card(`How ${NM} treated each SMA, by ${CYW} market`,
-      `<b>Above</b> = share of closes above the SMA. <b>Support held</b> = times ${NM} came down to the SMA from above (low within ${J.tolerance_pct}%) and closed back above it. <b>Resistance held</b> = came up to it from below and closed back under it.${B ? '' : ' Bears: USDT.D rises (BTC falls); bulls: USDT.D falls.'}`);
+      `<b>Above</b> = share of closes above the SMA. <b>Support held</b> = times ${NM} came down to the SMA from above (low within ${J.tolerance_pct}%) and closed back above it. <b>Resistance held</b> = came up to it from below and closed back under it.${B ? '' : ` Bears: ${NM} rises (BTC falls); bulls: ${NM} falls.`}`);
     ['daily', 'weekly'].forEach((k) => {
       c.append(el('p', { className: 'rf-note' }, `<b style="color:var(--ink)">${k === 'daily' ? 'Daily' : 'Weekly'}</b>`));
       const s = k === 'daily' ? 'D' : 'W';
@@ -392,6 +392,8 @@ function make(A) {
     if (T2) c.append(el('p', { className: 'rf-note' }, 'Compare with the BTC cycle tab: altcoins usually sit under their SMAs for longer in bears and break above them later than BTC, and pullbacks inside bulls run deeper.'));
     else if (ET) c.append(el('p', { className: 'rf-note' }, 'Compare with BTC\'s cycle tab (under BTC): ' + CC.behave));
     else if (B) c.append(el('p', { className: 'rf-note' }, 'What stands out: in bulls BTC held above its weekly 50 about 9 weeks in 10 (2020–21: 90%, 2023–25: 89%) and in bears it stayed under its daily 100/200 most days (2018: 20–23% above; 2022: 12–13%). The weekly 100 is less clean for BTC: after the huge 2017 run, BTC stayed above it for most of the 2018 bear, which is why the weekly read waits for the 100W.'));
+    else if (SD) { c.append(el('p', { className: 'rf-note' }, 'What stands out: in all three bears (2018, 2022, now) USDT.D+USDC.D closed above the weekly 100 every week and above the weekly 50 in most weeks (2018: 96%, 2022: 98%, now: 82%), and the daily 200 was a floor (2022: 12 of 15 touches held). In the 2023–25 bull it spent two-thirds of the weeks under the weekly 100 (7 of 11 rallies to it turned back there), a looser ceiling than for USDT.D alone.'));
+    c.append(el('p', { className: 'rf-note' }, '<b style="color:var(--warn)">⚠ Launch years (2017 bull, 2018 bear, 2019 rally):</b> ' + (J.regimes.find((R) => R.caveat) || {}).caveat + ' So the weekly 100 only became a clean bull/bear divider from about 2021; the daily SMAs separated bulls from bears in every period.')); }
     else { c.append(el('p', { className: 'rf-note' }, 'What stands out: in all three bears (2018, 2022, now) USDT.D held above the weekly 50 and 100 almost every week, and the daily 200 was a floor (2022: 13 of 16 touches held). In the 2023–25 bull the weekly 100 capped nearly every rally. Shock weeks (Aug 2024, Apr 2025) are the exceptions.'));
     c.append(el('p', { className: 'rf-note' }, '<b style="color:var(--warn)">⚠ Launch years (2017 bull, 2018 bear, 2019 rally):</b> ' + (J.regimes.find((R) => R.caveat) || {}).caveat + ' So the weekly 100 only became a clean bull/bear divider from about 2021; the daily SMAs (share of closes above the 20D/50D) separated bulls from bears in every period.')); }
     return c;
@@ -412,7 +414,7 @@ function make(A) {
     const HD = OB ? ['Week', 'Signal', 'BTC'] : ['Week', 'Signal', NM, 'BTC'];
     if (byDate.length) c.append(table(HD, byDate));
     else c.append(el('p', null, `<b>None yet:</b> ${NM} has not crossed its 100W${B ? ' or 200W' : ''}, and the 50W has not crossed the 100W, since they first exist.`));
-    c.append(el('p', { className: 'rf-note' }, ET ? CC.sig : T2 ? 'Since the 100W first exists (2016) and the 200W (2018).' : B ? 'Since the 100W first exists (Nov 2016) and the 200W (Oct 2018).' : 'Since the 100W first exists (Feb 2017). There are no crosses before Dec 2020: in the USDT launch years USDT.D stayed above its 100W through the 2017 bull, the 2018 bear and the 2019 rally.'));
+    c.append(el('p', { className: 'rf-note' }, ET ? CC.sig : T2 ? 'Since the 100W first exists (2016) and the 200W (2018).' : B ? 'Since the 100W first exists (Nov 2016) and the 200W (Oct 2018).' : SD ? 'Since the 100W first exists (Feb 2017). There are no crosses before Feb 2021: in the USDT launch years USDT.D+USDC.D stayed above its 100W through the 2017 bull, the 2018 bear and the 2019 rally.' : 'Since the 100W first exists (Feb 2017). There are no crosses before Dec 2020: in the USDT launch years USDT.D stayed above its 100W through the 2017 bull, the 2018 bear and the 2019 rally.'));
     const d = el('details'); d.append(el('summary', { className: 'rf-note' }, `All weekly 50W crosses and daily 50D/200D crosses since ${ET ? CC.sinceY : B ? '2015' : '2017'}`));
     d.append(table(HD, mk(C.price_50w, (x) => 'Weekly close ' + (x.dir === 'up' ? 'above' : 'below') + ' 50W')));
     d.append(table(['Day', ...HD.slice(1)], mk(C.d50_d200, (x) => '50D ' + (x.dir === 'up' ? 'above' : 'below') + ' 200D')));
@@ -430,7 +432,7 @@ function make(A) {
     const col = (f, nowTxt) => PS.map(f).concat([nowTxt]);
     c.append(table(['', ...PS.map((p) => p.label + ' bear' + (p.label === '2018' ? ' <span style="color:var(--warn)">⚠</span>' : '')), 'Now'], [
       ['BTC top → bottom', ...col((p) => `${dd(p.top)} → ${dd(p.bottom)} (<b>${p.weeks_top_to_bottom} weeks</b>)`, `top ${dd(N.top)}; <b>${N.weeks_since_top} weeks</b> so far`)],
-      ['USDT.D peak', ...col((p) => `<b>${f2(p.peak.usdtd)}</b> on ${dd(p.peak.day)}: <b>week ${p.weeks_top_to_peak}</b>, ${p.days_peak_to_bottom === 0 ? 'the day BTC bottomed' : p.days_peak_to_bottom + ' days before BTC bottomed'} (BTC ${usd(p.peak.btc)})`,
+      [NM + ' peak', ...col((p) => `<b>${f2(p.peak.usdtd)}</b> on ${dd(p.peak.day)}: <b>week ${p.weeks_top_to_peak}</b>, ${p.days_peak_to_bottom === 0 ? 'the day BTC bottomed' : p.days_peak_to_bottom < 0 ? -p.days_peak_to_bottom + ' days after BTC bottomed' : p.days_peak_to_bottom + ' days before BTC bottomed'} (BTC ${usd(p.peak.btc)})`,
         `${f2(N.peak.usdtd)} on ${dd(N.peak.day)} (week ${Math.round((Date.parse(N.peak.day) - Date.parse(N.top)) / 6048e5)}, BTC ${usd(N.peak.btc)}); today <b>${f2(NW.usdtd)}</b>`)],
       ['Stretch over daily SMAs', ...col((p) => 'at the peak:<br>' + st(p.peak, 'd'), 'today:<br>' + st(nowObj, 'd'))],
       ['Stretch over weekly SMAs', ...col((p) => 'at the peak:<br>' + st(p.peak, 'w'), `last closed week (${dd(NW.weekly.week)}, ${f2(NW.weekly.close)}):<br>` + st(nowObj, 'w'))],
@@ -439,10 +441,11 @@ function make(A) {
     ]));
     const w = [];
     const wk = PS.map((p) => p.weeks_top_to_peak);
-    w.push(`Timing: in ${PS.map((p) => p.label).join(' and ')} USDT.D peaked in week ${new Set(wk).size === 1 ? wk[0] + ' both times' : wk.join(' and ')} after the BTC top, within 0–2 weeks of the BTC bottom. This bear is in week ${N.weeks_since_top}: past that point, so the clock alone says "late", not "when".`);
-    w.push(`Prior peaks: <b>${f2(N.peak.usdtd)}</b> (${dd(N.peak.day)}) and <b>${f2(P.peak.usdtd)}</b> (${dd(P.peak.day)}). A daily close above both = new cycle high for USDT.D (more BTC downside); a rejection there = a double top.`);
-    w.push(`2022 topped with USDT.D ${sp(P.peak.d[20])} over its 20D and ${sp(P.peak.w[20])} over its 20W; today it is ${sp(NW.daily[20].pct)} over the 20D and ${sp(NW.weekly[20].pct)} over the 20W at the last weekly close. (2018's stretch was bigger, ${sp(PS[0].peak.w[20])} over the 20W, partly from USDT supply growth.)`);
-    w.push(`The 2022 unwind (BTC bottoming) went: daily close below the 20D (now ${f2(NW.daily[20].sma)}) → 50D (${f2(NW.daily[50].sma)}) → 100D/200D (${f2(NW.daily[100].sma)} / ${f2(NW.daily[200].sma)}) → weekly close below the 50W (${f2(NW.weekly[50].sma)}). The weekly 100 (${f2(NW.weekly[100].sma)}) was lost only months later, as the bull got going.`);
+    if (SD) w.push(`Timing: ${PS.map((p) => `in ${p.label} ${NM} peaked in week ${p.weeks_top_to_peak} after the BTC top, ${p.days_peak_to_bottom === 0 ? 'the day BTC bottomed' : p.days_peak_to_bottom < 0 ? -p.days_peak_to_bottom + ' days after BTC bottomed' : p.days_peak_to_bottom + ' days before BTC bottomed'}`).join('; ')}. Unlike USDT.D alone, the sum peaked early in 2022 (the Jun 2022 crash, when USDC.D was at its largest) and USDC's shrinking share after that hid the Nov 2022 low. This bear is in week ${N.weeks_since_top}, so the clock alone says little.`);
+    else w.push(`Timing: in ${PS.map((p) => p.label).join(' and ')} USDT.D peaked in week ${new Set(wk).size === 1 ? wk[0] + ' both times' : wk.join(' and ')} after the BTC top, within 0–2 weeks of the BTC bottom. This bear is in week ${N.weeks_since_top}: past that point, so the clock alone says "late", not "when".`);
+    w.push(`Prior peaks: <b>${f2(N.peak.usdtd)}</b> (${dd(N.peak.day)}) and <b>${f2(P.peak.usdtd)}</b> (${dd(P.peak.day)}). A daily close above both = new cycle high for ${NM} (more BTC downside); a rejection there = a double top.`);
+    w.push(`2022 topped with ${NM} ${sp(P.peak.d[20])} over its 20D and ${sp(P.peak.w[20])} over its 20W; today it is ${sp(NW.daily[20].pct)} over the 20D and ${sp(NW.weekly[20].pct)} over the 20W at the last weekly close.${SD ? '' : ` (2018's stretch was bigger, ${sp(PS[0].peak.w[20])} over the 20W, partly from USDT supply growth.)`}`);
+    w.push(`${SD ? 'After the Jun 2022 peak the unwind went' : 'The 2022 unwind (BTC bottoming) went'}: daily close below the 20D (now ${f2(NW.daily[20].sma)}) → 50D (${f2(NW.daily[50].sma)}) → 100D/200D (${f2(NW.daily[100].sma)} / ${f2(NW.daily[200].sma)}) → weekly close below the 50W (${f2(NW.weekly[50].sma)}). The weekly 100 (${f2(NW.weekly[100].sma)}) was lost only months later, as the bull got going.`);
     c.append(el('p', { className: 'rf-note' }, '<b style="color:var(--ink)">What to watch</b>'));
     c.append(el('ul', { className: 'rf-note' }, w.map((x) => `<li style="margin:3px 0">${x}</li>`).join('')));
     return c;
@@ -478,7 +481,7 @@ function make(A) {
   // ---------- 6. turning points ----------
   function turnCard() {
     const c = card('Turning points and the SMA they turned at',
-      (B ? `Bears: ${NM} swing highs (relief-rally tops). Bulls: ${NM} swing lows (dips).` : 'Bears: USDT.D swing lows (= BTC relief-rally tops). Bulls: USDT.D swing highs (= BTC dips).') + ' Daily swings = lowest/highest of 21 days; weekly = 7 weeks. Nearest SMA and how far the turn was from it.');
+      (B ? `Bears: ${NM} swing highs (relief-rally tops). Bulls: ${NM} swing lows (dips).` : `Bears: ${NM} swing lows (= BTC relief-rally tops). Bulls: ${NM} swing highs (= BTC dips).`) + ' Daily swings = lowest/highest of 21 days; weekly = 7 weeks. Nearest SMA and how far the turn was from it.');
     J.turning.slice().reverse().forEach((G, i) => {
       const d = el('details'); if (i === 0) d.open = true;
       d.append(el('summary', { className: 'rf-note' }, `<b class="${G.kind === 'bear' ? 'neg' : 'pos'}">${G.name}</b>: ${G.daily.length} daily and ${G.weekly.length} weekly ${(G.kind === 'bear') !== B ? 'lows' : 'highs'}`));
@@ -494,7 +497,7 @@ function make(A) {
   // Levels to watch next: the nearest levels not reached yet, from build/levels_next.js (public/levels_next.json)
   function levelsCard() {
     if (!LV || (!LV.up.length && !LV.down.length)) return null;
-    const c = card('Levels to watch next', `Nearest first, from the last closed day (${dd(LV.day)}, ${fp(LV.price)}). Upside: the bottom signs and swing confirmation not fired yet, and the 100W while below it; downside: the latest 30-day low, the 200W while above it, and the top signs not fired yet.${B ? '' : ' For USDT.D, upside = USDT.D rising (bad for crypto).'} An email goes out when any of these is crossed on a closed day or week.`);
+    const c = card('Levels to watch next', `Nearest first, from the last closed day (${dd(LV.day)}, ${fp(LV.price)}). Upside: the bottom signs and swing confirmation not fired yet, and the 100W while below it; downside: the latest 30-day low, the 200W while above it, and the top signs not fired yet.${B ? '' : ` For ${NM}, upside = ${NM} rising (bad for crypto).`} An email goes out when any of these is crossed on a closed day or week.`);
     const pct = (v) => { const x = (v / LV.price - 1) * 100; return `<span class="${cls(x)}">${sp(x)}</span>`; };
     const lab = (s) => s.replace(/\((\d{4}-\d\d-\d\d)\)/, (_, q) => '(' + dd(q) + ')');
     for (const [head, xs] of [['Upside', LV.up], ['Downside', LV.down]]) {
@@ -507,7 +510,7 @@ function make(A) {
   function render() {
     const R = root(); if (!R) return;
     if (!J) { R.replaceChildren(el('div', { className: 'br-card' }, '<p class="note">Loading ' + NM + ' analysis…</p>')); return; }
-    const foot = el('p', { className: 'rf-note' }, `Built ${J.generated}. ${J.source} ${ET ? `${NM} cycle dates (closes): ${CC.dates}.` : 'BTC cycle dates (closes): top 16 Dec 2017, bottom 15 Dec 2018, 2019 rally high 26 Jun 2019, bottom 12 Mar 2020, top 8 Nov 2021, bottom 21 Nov 2022, top 6 Oct 2025.'} ${ET ? CC.hist : T2 ? 'TOTAL2ES history starts 1 Apr 2014; the 100W exists from 2016 and the 200W from 2018. Altcoin data before 2017 is thin (few coins).' : B ? 'BTC history starts 1 Dec 2014; the 100W exists from Nov 2016 and the 200W from Oct 2018.' : 'USDT.D history starts 8 Mar 2015; the 100W exists from Feb 2017 and the 200W from Jan 2019.'} Patterns from past cycles, not a forecast; not financial advice.`);
+    const foot = el('p', { className: 'rf-note' }, `Built ${J.generated}. ${J.source} ${ET ? `${NM} cycle dates (closes): ${CC.dates}.` : 'BTC cycle dates (closes): top 16 Dec 2017, bottom 15 Dec 2018, 2019 rally high 26 Jun 2019, bottom 12 Mar 2020, top 8 Nov 2021, bottom 21 Nov 2022, top 6 Oct 2025.'} ${ET ? CC.hist : T2 ? 'TOTAL2ES history starts 1 Apr 2014; the 100W exists from 2016 and the 200W from 2018. Altcoin data before 2017 is thin (few coins).' : B ? 'BTC history starts 1 Dec 2014; the 100W exists from Nov 2016 and the 200W from Oct 2018.' : SD ? 'USDT.D history starts 8 Mar 2015 and USDC.D on 21 Dec 2018 (counted as 0 before); the 100W exists from Feb 2017 and the 200W from Jan 2019.' : 'USDT.D history starts 8 Mar 2015; the 100W exists from Feb 2017 and the 200W from Jan 2019.'} Patterns from past cycles, not a forecast; not financial advice.`);
     R.replaceChildren(...[linkCard(), readCard(), watchCard(B ? J.bottom_watch : J.top_watch), watchCard(B ? J.top_watch : J.bottom_watch), levelsCard(), swingsCard()].filter(Boolean), nowCard(), chartCard(), behaveCard(), signalsCard(), B ? analogCardBtc() : analogCard(), turnCard(), foot);
   }
   let rs = null;
@@ -518,7 +521,29 @@ function make(A) {
     load().then(() => { root().dataset.drawn = '1'; render(); }).catch((e) => { root().replaceChildren(el('div', { className: 'br-card' }, '<p class="note">Could not load the ' + NM + ' analysis (' + e.message + ').</p>')); });
   };
 }
-  window.__usdtd = make({ json: 'usdtd.json', root: 'usdtd-root' });
+  // USDT.D + USDC.D (owner, 7 Dec 2026): a second view inside the USDT.D page, picked from a row of buttons like the Alts page;
+  // public/stabled.json is built by build/stabled.js (the same engine on the summed series). #usdtd-stable opens it directly
+  const DOM = [['usdtd', 'USDT.D', make({ json: 'usdtd.json', root: 'usdtd-one-root' })], ['stable', 'USDT.D+USDC.D', make({ stab: true, json: 'stabled.json', root: 'usdtd-stable-root' })]];
+  window.__usdtd = function () {
+    const box = document.getElementById('usdtd-root'); if (!box) return;
+    if (!box.dataset.built) {
+      box.dataset.built = '1';
+      const bar = document.createElement('div'); bar.className = 'br-tabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Stablecoin dominance');
+      bar.style.cssText = 'flex-wrap:wrap;align-self:flex-start';
+      DOM.forEach(([k, label]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.dom = k; b.textContent = label; b.onclick = () => pick(k); bar.append(b); });
+      box.append(bar);
+      DOM.forEach(([k]) => { const r = document.createElement('div'); r.id = k === 'usdtd' ? 'usdtd-one-root' : 'usdtd-stable-root'; r.hidden = true; r.style.cssText = 'display:flex;flex-direction:column;gap:var(--cds-gap-md)'; box.append(r); });
+    }
+    let cur = /^#usdtd-stable$/i.test(location.hash || '') ? 'stable' : null;
+    if (!cur) { try { const v = localStorage.getItem('bd_dom'); if (v === 'usdtd' || v === 'stable') cur = v; } catch (e) { /* storage unavailable */ } }
+    pick(cur || box.dataset.cur || 'usdtd');
+    function pick(k) {
+      box.dataset.cur = k;
+      try { localStorage.setItem('bd_dom', k); } catch (e) { /* storage unavailable */ }
+      box.querySelectorAll('[data-dom]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.dom === k)));
+      DOM.forEach(([x, , f]) => { document.getElementById(x === 'usdtd' ? 'usdtd-one-root' : 'usdtd-stable-root').hidden = x !== k; if (x === k) f(); });
+    }
+  };
   window.__btccyc = make({ btc: true, json: 'btccycle.json', root: 'btccyc-root' });
   window.__total2 = make({ t2: true, json: 'total2es.json', root: 'total2-root' });
   window.__ethcyc = make({ coin: 'ETH', json: 'ethcycle.json', root: 'ethcyc-root' });

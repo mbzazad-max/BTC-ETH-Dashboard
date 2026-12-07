@@ -59,6 +59,8 @@ jobs:
         run: node build/levels.js /tmp/nm/node_modules md
       - name: USDT.D tab, USDT.D vs its 20/50/100/200 SMAs in BTC bulls and bears (keeps the last good file if it fails)
         run: node build/usdtd.js md
+      - name: USDT.D+USDC.D view on the USDT.D page, the same analysis on the summed stablecoin dominance (keeps the last good file if it fails)
+        run: node build/stabled.js md
       - name: BTC cycle tab, BTC vs its 20/50/100/200 SMAs, top/bottom watch and every BTC swing (keeps the last good file if it fails)
         run: node build/usdtd.js md --asset=btc
       - name: TOTAL2ES tab, altcoin market cap vs its 20/50/100/200 SMAs, top/bottom watch and every swing (keeps the last good file if it fails)
@@ -73,7 +75,7 @@ jobs:
         run: for c in xrp doge link uni arb xlm trx; do node build/usdtd.js md --asset=$c; done
       - name: D Trend Line tab, 3-touch trend lines, buy / sell zones and flags on 4H, 1D and 1W for all 14 assets with their record vs chance (only assets with new candles are reworked; keeps the last good file if it fails)
         run: node build/trend.js md || echo "::warning::D Trend Line skipped; the last good files are kept"
-      - name: Cycle early-sign alerts, 2+ fast bottom or top signs on any cycle tab (BTC, ETH, SOL, BNB, the 7 alts, S&P 500, USDT.D, TOTAL2ES; skipped with a warning if it fails)
+      - name: Cycle early-sign alerts, 2+ fast bottom or top signs on any cycle tab (BTC, ETH, SOL, BNB, the 7 alts, S&P 500, USDT.D, USDT.D+USDC.D, TOTAL2ES; skipped with a warning if it fails)
         run: node build/cycle_alerts.js || echo "::warning::Cycle early-sign alerts skipped"
       - name: Levels to watch next on every cycle tab, and an email when any listed level is crossed (skipped with a warning if it fails)
         run: node build/levels_next.js || echo "::warning::Levels-to-watch list and alerts skipped"
@@ -93,6 +95,8 @@ jobs:
           [ -f history/levels_next.json ] && git add history/levels_next.json
           [ -f public/levels_next.json ] && git add public/levels_next.json
           [ -f history/usdtd_log.json ] && git add history/usdtd_log.json
+          [ -f public/stabled.json ] && git add public/stabled.json
+          [ -f history/stabled_log.json ] && git add history/stabled_log.json
           [ -f public/btccycle.json ] && git add public/btccycle.json
           [ -f history/btc_log.json ] && git add history/btc_log.json
           [ -f public/total2es.json ] && git add public/total2es.json

@@ -46,6 +46,19 @@ async function view(asset) {
         now: (R.querySelector('h2') || {}).textContent || '', nan: /NaN|undefined/.test(R.textContent), price: ((R.querySelectorAll('h2')[5] || {}).textContent || '').replace(/\s+/g, ' ').slice(0, 60) };
     }
   }
+  // USDT.D page (7 Dec 2026): a USDT.D / USDT.D+USDC.D button row; the second view is the same analysis on the summed dominance
+  const stable = {};
+  if (asset === 'BTC') {
+    d.getElementById('usdtd').click(); await sleep(400);
+    const one = d.getElementById('usdtd-one-root'), R = d.getElementById('usdtd-stable-root');
+    stable.first = !!one && !one.hidden && !!R && R.hidden;
+    d.querySelector('#usdtd-root [data-dom="stable"]').click(); await sleep(1200);
+    Object.assign(stable, { shown: !R.hidden && one.hidden, cards: R.querySelectorAll('.br-card').length, lines: R.querySelectorAll('svg path').length,
+      now: (R.querySelector('h2') || {}).textContent || '', nan: /NaN|undefined/.test(R.textContent), name: /USDT\.D\+USDC\.D/.test(R.textContent),
+      levels: [...R.querySelectorAll('.br-card h2')].some((h) => h.textContent === 'Levels to watch next') });
+    d.querySelector('#usdtd-root [data-dom="usdtd"]').click(); await sleep(300);
+    stable.back = !one.hidden && R.hidden;
+  }
   d.querySelector(`#assetSw button[data-asset="${asset}"]`).click(); await sleep(300);
   const coin_back = !nav.hidden && !d.getElementById('tiles').hidden && !d.querySelector(`[data-page="${own || 'btccyc'}"]`).hidden && d.querySelector(`#assetSw button[data-asset="${asset}"]`).getAttribute('aria-pressed') === 'true' &&
     [...nav.querySelectorAll('button')].map((b) => b.id).join() === 'daily,weekly,monthly,quarterly,yearly,patterns,plan,forecast,btccyc,ethcyc,solcyc,bnbcyc';
@@ -62,7 +75,7 @@ async function view(asset) {
   const v = { asset, h1: t('h1'), lede: t('#lede'), status: t('#rfAt'), cg: t('#rfCg'), cmc: t('#rfCr'), fc1w: t('#fc-7 .big'), price4h: t('.tp-strip .v'),
     levels: rows('tp_levels'), spot: rows('tp_spot'), derivs: rows('derivs'), signals: rows('fc_signals'), sentiment: rows('mkt_sentiment'), events: rows('fc_events'),
     monthly: rows('monthly_grid'), checklist: [...d.querySelectorAll('table[data-source="derivs"] tbody tr')].map((r) => r.textContent.replace(/\s+/g, ' ').trim()).filter((x) => /checklist|Flush over|Leverage steady|Funding reset|Price confirms|Squeeze over|Leverage piling in|Funding hot|Price stalls|Structure shift|Structure breaks|Structure test/.test(x)).length, futures: !!d.getElementById('plan-futures'), chk4: [...d.querySelectorAll('table[data-source="derivs"] tbody tr')].map((r) => r.textContent).find((x) => /^\s*4\. Price confirms/.test(x)) || '', refresh_hidden: d.getElementById('rfBtn').hidden && d.getElementById('ghRefresh').hidden,
-    fresh: t('#fresh summary'), errors, gauge_view, coin_back, alts, trend,
+    fresh: t('#fresh summary'), errors, gauge_view, coin_back, alts, trend, stable,
     // "Levels to watch next" card (28 Nov 2026) on every cycle tab drawn in this view
     lvnext: ['btccyc-root', 'ethcyc-root', 'solcyc-root', 'bnbcyc-root', 'usdtd-root', 'spx-root', 'total2-root', ...['xrp', 'doge', 'link', 'uni', 'arb', 'xlm', 'trx'].map((c) => 'alt-' + c + '-root')]
       .filter((id) => d.getElementById(id) && d.getElementById(id).querySelector('.br-card'))
@@ -82,7 +95,8 @@ async function view(asset) {
   const noCg = (v) => (v.asset === 'SOL' || v.asset === 'BNB') && /not saved yet/.test(v.cg);   // until the CoinGlass load includes SOL and BNB
   const altBad = (v) => v.asset === 'BTC' && (!v.alts.view || ['XRP', 'DOGE', 'LINK', 'UNI', 'ARB', 'XLM', 'TRX'].some((c) => { const x = v.alts[c]; return !x || !x.shown || x.cards < 10 || x.lines < 5 || x.nan || !new RegExp("This week's read for " + c).test(x.now); }));
   const trendBad = (v) => { const ok = (x, id) => x && x.cur === id && x.cards >= 5 && x.charts >= 2 && !x.nan; return !v.trend.top || !ok(v.trend.first, v.asset.toLowerCase()) || (v.asset === 'BTC' && (Object.keys(v.trend.assets).length !== 19 || Object.entries(v.trend.assets).some(([id, x]) => !ok(x, id)))); };
-  const bad = out.filter((v) => v.errors.length || trendBad(v) || v.lvnext.some((x) => !x[1]) || altBad(v) || v.spx.cards < 10 || !v.spx.link || !v.eth_tab_ok || (v.ethcyc && (v.ethcyc.cards < 10 || v.ethcyc.lines < 5 || !new RegExp("This week's read for " + v.asset).test(v.ethcyc.now))) || !v.gauge_view || !v.coin_back || /—/.test(v.fc1w + v.price4h) || !v.fc1w || v.levels < 3 || (v.spot < 3 && !/no buy zone/.test(v.chk4)) || (v.derivs < 6 && !noCg(v)) || v.signals < 8 || v.sentiment < 6 || v.monthly < 5 || (v.checklist < 15 && !noCg(v)) || v.futures || !v.refresh_hidden || v.loading_box_shown || !v.utf8 || v.usdtd.cards < 10 || (v.asset === 'BTC' && (v.btccyc.cards < 10 || v.btccyc.lines < 5 || !/This week's read for BTC/.test(v.btccyc.now))) || v.total2.cards < 10 || v.total2.lines < 5 || !/This week's read for altcoins/.test(v.total2.now) || v.usdtd.lines < 5 || !/This week's read/.test(v.usdtd.now));
+  const stableBad = (v) => v.asset === 'BTC' && (!v.stable.first || !v.stable.shown || !v.stable.back || v.stable.cards < 10 || v.stable.lines < 5 || v.stable.nan || !v.stable.name || !v.stable.levels || !/This week's read/.test(v.stable.now));
+  const bad = out.filter((v) => v.errors.length || stableBad(v) || trendBad(v) || v.lvnext.some((x) => !x[1]) || altBad(v) || v.spx.cards < 10 || !v.spx.link || !v.eth_tab_ok || (v.ethcyc && (v.ethcyc.cards < 10 || v.ethcyc.lines < 5 || !new RegExp("This week's read for " + v.asset).test(v.ethcyc.now))) || !v.gauge_view || !v.coin_back || /—/.test(v.fc1w + v.price4h) || !v.fc1w || v.levels < 3 || (v.spot < 3 && !/no buy zone/.test(v.chk4)) || (v.derivs < 6 && !noCg(v)) || v.signals < 8 || v.sentiment < 6 || v.monthly < 5 || (v.checklist < 15 && !noCg(v)) || v.futures || !v.refresh_hidden || v.loading_box_shown || !v.utf8 || v.usdtd.cards < 10 || (v.asset === 'BTC' && (v.btccyc.cards < 10 || v.btccyc.lines < 5 || !/This week's read for BTC/.test(v.btccyc.now))) || v.total2.cards < 10 || v.total2.lines < 5 || !/This week's read for altcoins/.test(v.total2.now) || v.usdtd.lines < 5 || !/This week's read/.test(v.usdtd.now));
   console.log(JSON.stringify(out, null, 1));
   process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });

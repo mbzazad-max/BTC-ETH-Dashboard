@@ -2273,6 +2273,7 @@ dash.calc('headline', {
   else if (GAUGES.includes(named)) gaugeView(named);
   else if (/^trend-[\w.&]+$/i.test(named)) gaugeView('trend');
   else if (/^alts-\w+$/i.test(named)) { try { localStorage.setItem('bd_alt', named.slice(5).toUpperCase()); } catch (e) { /* storage unavailable */ } gaugeView('alts'); }
+  else if (named === 'usdtd-stable') { try { localStorage.setItem('bd_dom', 'stable'); } catch (e) { /* storage unavailable */ } gaugeView('usdtd'); }
 })();
 </script>
 <script>

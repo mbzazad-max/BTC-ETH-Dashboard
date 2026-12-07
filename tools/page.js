@@ -117,7 +117,9 @@ const EDITS = [
    "  else if (cycTabs.includes(named)) show(COINCYC[startCoin]);\n" +
    "  else if (GAUGES.includes(named)) gaugeView(named);\n" +
    // #alts-<coin> (owner, 27 Nov 2026) opens the Alts page on that coin
-   "  else if (/^alts-\\w+$/i.test(named)) { try { localStorage.setItem('bd_alt', named.slice(5).toUpperCase()); } catch (e) { /* storage unavailable */ } gaugeView('alts'); }\n", ONE],
+   "  else if (/^alts-\\w+$/i.test(named)) { try { localStorage.setItem('bd_alt', named.slice(5).toUpperCase()); } catch (e) { /* storage unavailable */ } gaugeView('alts'); }\n" +
+   // #usdtd-stable (owner, 7 Dec 2026) opens the USDT.D page on its USDT.D+USDC.D view (public/usdtd.js reads the hash)
+   "  else if (named === 'usdtd-stable') { try { localStorage.setItem('bd_dom', 'stable'); } catch (e) { /* storage unavailable */ } gaugeView('usdtd'); }\n", ONE],
   [/Math\.round\((\w+)\)\.toLocaleString\('en-US'\)/g, '__px0($1)', 8],
   [/d3\.format\(',\.0f'\)\((\w+)\)/g, '__pxd($1)', 4],
 
