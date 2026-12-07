@@ -1217,6 +1217,58 @@
      "ep": "2026-12-05"
     }
    ]
+  },
+  "stabled.json": {
+   "price": 14.3083,
+   "day": "2026-12-06",
+   "week": "2026-11-30",
+   "up": [],
+   "down": [
+    {
+     "id": "top_fast:c10",
+     "label": "Daily close below the 10D",
+     "level": 12.8656,
+     "dir": "down",
+     "tf": "D",
+     "kind": "top_fast",
+     "ep": "2026-12-05"
+    },
+    {
+     "id": "top_fast:c20",
+     "label": "Daily close below the 20D",
+     "level": 12.2953,
+     "dir": "down",
+     "tf": "D",
+     "kind": "top_fast",
+     "ep": "2026-12-05"
+    },
+    {
+     "id": "top_fast:swing",
+     "label": "Swing break: close below the 7-day low before it",
+     "level": 11.8892,
+     "dir": "down",
+     "tf": "D",
+     "kind": "top_fast",
+     "ep": "2026-12-05"
+    },
+    {
+     "id": "low30",
+     "label": "Close under the latest 30-day low (2026-10-04) restarts the bottom watch",
+     "level": 8.8606,
+     "dir": "down",
+     "tf": "D",
+     "kind": "low30",
+     "ep": "2026-10-04"
+    },
+    {
+     "id": "w200",
+     "label": "Weekly close under the 200W",
+     "level": 8.3688,
+     "dir": "down",
+     "tf": "W",
+     "kind": "w200"
+    }
+   ]
   }
  },
  "log": [
