@@ -1,10 +1,10 @@
 {
  "last": {
   "label": "Neutral",
-  "total": 0.5,
+  "total": 0,
   "since": "2026-12-05 00:19 UTC",
   "scores": {
-   "stable": 0.5,
+   "stable": 0,
    "usdtd": 0,
    "total2": -1,
    "fng": 1,
@@ -16,7 +16,7 @@
    "fomc": 0,
    "treasuries": 0
   },
-  "checked": "2026-12-08 00:11 UTC"
+  "checked": "2026-12-08 00:19 UTC"
  },
  "log": [
   {
