@@ -101,6 +101,59 @@
     "bear_level": null,
     "bear_zone": null
    }
+  },
+  "2026-12-07": {
+   "BTC": {
+    "spot": 47428.06,
+    "bull": "A daily close above 51,009 (top of the 48,511–51,009 resistance, 4 methods) hands control to buyers; next stop 53,177–55,874.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing high 48,240 (1M); swing low 38,501 (1W).",
+    "bull_level": 51008.61859311588,
+    "bull_zone": [
+     48510.66726302153,
+     51008.61859311588
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1442.96,
+    "bull": "A daily close above 1,548 (top of the 1,463–1,548 resistance, 4 methods) hands control to buyers; next stop 1,616–1,671.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 1,351–1,379 + swing low 1,385 (4H+1W); fib 0.786 at 1,125 (1M); equal lows 881.6–1,074 (1M).",
+    "bull_level": 1548.2695120638634,
+    "bull_zone": [
+     1463.0904879361367,
+     1548.2695120638634
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "SOL": {
+    "spot": 59.15,
+    "bull": "A daily close above 64.9 (top of the 61.1–64.9 resistance, 4 methods) hands control to buyers; next stop 68.5–72.3.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal highs 48.4–58.4 (1M, 1-year low 52.0).",
+    "bull_level": 64.88371099625927,
+    "bull_zone": [
+     61.11628900374074,
+     64.88371099625927
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 450.27,
+    "bull": "A daily close above 492.5 (top of the 468.4–492.5 resistance, 4 methods) hands control to buyers; next stop 513.5–537.7.",
+    "bear": "Nearest minor levels (1–2 methods): swing low 400.0 (1W+1M, 1-year low 398.6); swing high 338.3 + EMA100 356.5 (1W+1M). Qualified support: a daily close below 282.6 (floor of the 282.6–306.8 support, 3 methods) hands control to sellers; no qualified support below, so risk is open until a new base forms.",
+    "bull_level": 492.54106298229516,
+    "bull_zone": [
+     468.3589370177048,
+     492.54106298229516
+    ],
+    "bear_level": 282.57547701770477,
+    "bear_zone": [
+     282.57547701770477,
+     306.7576029822951
+    ]
+   }
   }
  },
  "log": [
@@ -196,5 +249,5 @@
    "at": "2026-12-05T01:30:26.000Z"
   }
  ],
- "checked": "2026-12-06"
+ "checked": "2026-12-07"
 }
