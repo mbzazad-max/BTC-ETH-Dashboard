@@ -3,13 +3,14 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 2,
+   "score": 3,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms"
    ],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "BTC|sell": {
    "score": 1,
@@ -17,22 +18,23 @@
    "green": [
     "Squeeze over"
    ],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "ETH|buy": {
-   "score": 2,
+   "score": 3,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms"
    ],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "SOL|buy": {
    "score": 1,
@@ -40,13 +42,13 @@
    "green": [
     "Flush over"
    ],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "BNB|buy": {
    "score": 3,
@@ -56,13 +58,13 @@
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-09T16:09:32.891Z"
+   "at": "2026-12-09T16:28:54.219Z"
   }
  },
  "log": [
@@ -1183,6 +1185,42 @@
    ],
    "price": 448.78,
    "candle": "2026-12-08T00:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-09T16:28:54.219Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 50577.87,
+   "candle": "2026-12-09T12:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-09T16:28:54.219Z",
+   "coin": "ETH",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 1527.06,
+   "candle": "2026-12-09T12:00 UTC",
    "kind": "up"
   }
  ],
