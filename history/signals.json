@@ -3,67 +3,58 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 3,
-   "of": 5,
-   "green": [
-    "Flush over",
-    "Leverage steady",
-    "Price confirms"
-   ],
-   "at": "2026-12-10T17:14:43.391Z"
-  },
-  "BTC|sell": {
-   "score": 1,
-   "of": 5,
-   "green": [
-    "Squeeze over"
-   ],
-   "at": "2026-12-10T17:14:43.391Z"
-  },
-  "ETH|buy": {
    "score": 2,
    "of": 5,
    "green": [
-    "Flush over",
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms"
    ],
-   "at": "2026-12-10T17:14:43.391Z"
+   "at": "2026-12-10T23:06:35.522Z"
+  },
+  "BTC|sell": {
+   "score": 0,
+   "of": 5,
+   "green": [],
+   "at": "2026-12-10T23:06:35.522Z"
+  },
+  "ETH|buy": {
+   "score": 0,
+   "of": 5,
+   "green": [],
+   "at": "2026-12-10T23:06:35.522Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-10T17:14:43.391Z"
+   "at": "2026-12-10T23:06:35.522Z"
   },
   "SOL|buy": {
-   "score": 1,
+   "score": 0,
    "of": 5,
-   "green": [
-    "Flush over"
-   ],
-   "at": "2026-12-10T17:14:43.391Z"
+   "green": [],
+   "at": "2026-12-10T23:06:35.522Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-10T17:14:43.391Z"
+   "at": "2026-12-10T23:06:35.522Z"
   },
   "BNB|buy": {
-   "score": 3,
+   "score": 2,
    "of": 5,
    "green": [
-    "Flush over",
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-10T17:14:43.391Z"
+   "at": "2026-12-10T23:06:35.522Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-10T17:14:43.391Z"
+   "at": "2026-12-10T23:06:35.522Z"
   }
  },
  "log": [
@@ -1236,6 +1227,40 @@
     "Leverage steady"
    ],
    "price": 1481.08,
+   "candle": "2026-12-10T00:00 UTC",
+   "kind": "end"
+  },
+  {
+   "at": "2026-12-10T23:06:35.522Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 2,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 48896.06,
+   "candle": "2026-12-10T00:00 UTC",
+   "kind": "end"
+  },
+  {
+   "at": "2026-12-10T23:06:35.522Z",
+   "coin": "BNB",
+   "list": "buy",
+   "score": 2,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 451.58,
    "candle": "2026-12-10T00:00 UTC",
    "kind": "end"
   }
