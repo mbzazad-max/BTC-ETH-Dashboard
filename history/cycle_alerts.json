@@ -342,7 +342,7 @@
     "d10 2026-11-27",
     "d20 2026-12-01"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "S&P 500|bottom|swing|2026-11-20": {
    "first_seen": "2026-11-28T07:16Z",
@@ -359,7 +359,7 @@
     "d200 2026-12-01",
     "w50 2026-11-27"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "S&P 500|top|swing|2026-11-27": {
    "first_seen": "2026-11-28T07:16Z",
@@ -655,7 +655,7 @@
     "d20 2026-12-04",
     "d200 2026-12-04"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "USDT.D|top|2026-12-03": {
    "first_seen": "2026-12-04T00:19Z",
@@ -891,14 +891,14 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "XRP|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "DOGE|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
@@ -935,14 +935,14 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "UNI|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ARB|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
@@ -974,14 +974,14 @@
     "rev 2026-12-06",
     "d10 2026-12-07"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "XLM|bottom|swing|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "TRX|bottom|2026-12-04": {
    "first_seen": "2026-12-05T01:30Z",
@@ -1004,14 +1004,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "USDT.D|top|swing|2026-12-05": {
    "first_seen": "2026-12-06T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "TOTAL2ES|bottom|2026-12-05": {
    "first_seen": "2026-12-06T00:19Z",
@@ -1020,14 +1020,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "TOTAL2ES|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "BTC|bottom|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
@@ -1036,14 +1036,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "BTC|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ETH|bottom|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
@@ -1052,14 +1052,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ETH|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "SOL|bottom|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
@@ -1075,14 +1075,14 @@
     "div 2026-12-05",
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "SOL|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "BNB|bottom|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
@@ -1091,14 +1091,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "BNB|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "XRP|top|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
@@ -1114,14 +1114,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "DOGE|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "LINK|bottom|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
@@ -1174,14 +1174,14 @@
    "signs": [
     "rev 2026-12-08"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "TRX|bottom|swing|2026-12-05": {
    "first_seen": "2026-12-06T01:16Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "USDT.D|bottom|swing|2026-12-06": {
    "first_seen": "2026-12-07T00:19Z",
@@ -1223,7 +1223,7 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "XRP|top|swing|2026-12-06": {
    "first_seen": "2026-12-07T01:19Z",
@@ -1251,7 +1251,7 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ARB|top|swing|2026-12-06": {
    "first_seen": "2026-12-07T01:19Z",
@@ -1288,14 +1288,14 @@
    "signs": [
     "rev 2026-12-06"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "USDT.D+USDC.D|top|swing|2026-12-05": {
    "first_seen": "2026-12-07T06:22Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "USDT.D|bottom|swing|2026-12-07": {
    "first_seen": "2026-12-08T00:19Z",
@@ -1337,7 +1337,7 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "TRX|top|swing|2026-12-07": {
    "first_seen": "2026-12-08T05:01Z",
@@ -1393,56 +1393,56 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "USDT.D+USDC.D|bottom|swing|2026-12-09": {
    "first_seen": "2026-12-10T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "TOTAL2ES|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T00:19Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "BTC|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T06:50Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ETH|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T06:50Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "SOL|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T06:50Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "XRP|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T06:50Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "DOGE|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T06:50Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "LINK|top|swing|2026-12-09": {
    "first_seen": "2026-12-10T06:50Z",
@@ -1456,7 +1456,7 @@
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "LINK|bottom|2026-12-10": {
    "first_seen": "2026-12-11T14:58Z",
@@ -1465,14 +1465,14 @@
    "signs": [
     "div 2026-12-10"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "LINK|bottom|swing|2026-12-10": {
    "first_seen": "2026-12-11T14:58Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ARB|bottom|2026-12-10": {
    "first_seen": "2026-12-11T14:58Z",
@@ -1481,14 +1481,14 @@
    "signs": [
     "div 2026-12-10"
    ],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   },
   "ARB|bottom|swing|2026-12-10": {
    "first_seen": "2026-12-11T14:58Z",
    "alerts": [],
    "count": 0,
    "signs": [],
-   "updated": "2026-12-11T14:58Z"
+   "updated": "2026-12-11T16:09Z"
   }
  },
  "log": [
