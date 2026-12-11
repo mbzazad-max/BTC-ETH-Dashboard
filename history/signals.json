@@ -8,52 +8,60 @@
    "green": [
     "Leverage steady"
    ],
-   "at": "2026-12-11T00:01:40.656Z"
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "BTC|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-11T00:01:40.656Z"
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "ETH|buy": {
-   "score": 0,
+   "score": 1,
    "of": 5,
-   "green": [],
-   "at": "2026-12-11T00:01:40.656Z"
+   "green": [
+    "Flush over"
+   ],
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-11T00:01:40.656Z"
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "SOL|buy": {
-   "score": 0,
+   "score": 3,
    "of": 5,
-   "green": [],
-   "at": "2026-12-11T00:01:40.656Z"
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Funding reset"
+   ],
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-11T00:01:40.656Z"
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "BNB|buy": {
-   "score": 2,
+   "score": 4,
    "of": 5,
    "green": [
+    "Flush over",
     "Leverage steady",
+    "Funding reset",
     "Price confirms"
    ],
-   "at": "2026-12-11T00:01:40.656Z"
+   "at": "2026-12-11T00:08:11.663Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-11T00:01:40.656Z"
+   "at": "2026-12-11T00:08:11.663Z"
   }
  },
  "log": [
@@ -1262,6 +1270,43 @@
    "price": 451.58,
    "candle": "2026-12-10T00:00 UTC",
    "kind": "end"
+  },
+  {
+   "at": "2026-12-11T00:08:11.663Z",
+   "coin": "SOL",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 0,
+   "prev_of": 5,
+   "verdict": "Wait: no support zone below price",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Funding reset"
+   ],
+   "price": 59.32,
+   "candle": "2026-12-10T16:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-11T00:08:11.663Z",
+   "coin": "BNB",
+   "list": "buy",
+   "score": 4,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Funding reset",
+    "Price confirms"
+   ],
+   "price": 443.87,
+   "candle": "2026-12-10T16:00 UTC",
+   "kind": "up"
   }
  ],
  "from": "2026-11-13"
