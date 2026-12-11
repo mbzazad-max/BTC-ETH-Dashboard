@@ -3223,6 +3223,19 @@
    "btc_chg": 1.1,
    "logged_at": "2026-12-01 01:48 UTC",
    "live": true
+  },
+  {
+   "key": "bottom|2026-11-14|fast|div",
+   "swing": "bottom|2026-11-14",
+   "kind": "bottom",
+   "layer": "fast",
+   "sign": "div",
+   "day": "2026-12-10",
+   "usdtd": 7.177,
+   "btc": 46920,
+   "btc_chg": 0,
+   "logged_at": "2026-12-11 14:58 UTC",
+   "live": true
   }
  ]
 }
