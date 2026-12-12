@@ -1,12 +1,12 @@
 {
  "last": {
-  "label": "Neutral",
-  "total": 0.5,
-  "since": "2026-12-05 00:19 UTC",
+  "label": "Risk-on",
+  "total": 2,
+  "since": "2026-12-12 00:19 UTC",
   "scores": {
    "stable": 0.5,
    "usdtd": 0,
-   "total2": -1,
+   "total2": 0.5,
    "fng": 1,
    "asi": 0,
    "mcap": 0,
@@ -16,9 +16,28 @@
    "fomc": 0,
    "treasuries": 0
   },
-  "checked": "2026-12-11 18:38 UTC"
+  "checked": "2026-12-12 00:19 UTC"
  },
  "log": [
+  {
+   "at": "2026-12-12 00:19 UTC",
+   "from": "Neutral",
+   "to": "Risk-on",
+   "total": 2,
+   "scores": {
+    "stable": 0.5,
+    "usdtd": 0,
+    "total2": 0.5,
+    "fng": 1,
+    "asi": 0,
+    "mcap": 0,
+    "etf": 0,
+    "flow": 0,
+    "flow_alts": 0,
+    "fomc": 0,
+    "treasuries": 0
+   }
+  },
   {
    "at": "2026-12-05 00:19 UTC",
    "from": "Risk-on",
