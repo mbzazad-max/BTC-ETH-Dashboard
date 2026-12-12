@@ -319,6 +319,59 @@
      307.41687965079063
     ]
    }
+  },
+  "2026-12-11": {
+   "BTC": {
+    "spot": 46962.88,
+    "bull": "Nearest minor levels (1–2 methods): order block 51,119–51,146 (4H). Qualified resistance: a daily close above 59,756 (top of the 57,224–59,756 resistance, 6 methods) hands control to buyers; next stop 61,549–64,081.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 45,400–45,552 (4H); swing low 38,501 (1W); swing high 31,862 + price gap 27,500–34,079 (1M).",
+    "bull_level": 59755.604291214055,
+    "bull_zone": [
+     57223.709469663634,
+     59755.604291214055
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1449.66,
+    "bull": "Nearest minor levels (1–2 methods): equal lows 1,603–1,618 + EMA20 1,578 (4H+1D). Qualified resistance: a daily close above 1,750 (top of the 1,672–1,750 resistance, 4 methods) hands control to buyers; next stop 1,868–1,946.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 1,351–1,379 + swing low 1,385 (4H+1W); fib 0.786 at 1,125 (1M); equal lows 881.6–1,074 (1M).",
+    "bull_level": 1750.0453258812956,
+    "bull_zone": [
+     1672.1146741187042,
+     1750.0453258812956
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "SOL": {
+    "spot": 57.33,
+    "bull": "A daily close above 64.5 (top of the 61.1–64.5 resistance, 5 methods) hands control to buyers; next stop 68.9–72.3.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 52.0 (1D, 1-year low).",
+    "bull_level": 64.53676712214066,
+    "bull_zone": [
+     61.083232877859345,
+     64.53676712214066
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 445.79,
+    "bull": "A daily close above 477.7 (top of the 462.5–477.7 resistance, 4 methods) hands control to buyers; next stop 482.5–504.0.",
+    "bear": "Nearest minor levels (1–2 methods): swing low 398.6 (1D+1W+1M, 1-year low); swing high 338.3 + EMA100 356.5 (1W+1M). Qualified support: a daily close below 285.5 (floor of the 285.5–307.0 support, 3 methods) hands control to sellers; no qualified support below, so risk is open until a new base forms.",
+    "bull_level": 477.7300812249401,
+    "bull_zone": [
+     462.53948045251775,
+     477.7300812249401
+    ],
+    "bear_level": 285.50965051327745,
+    "bear_zone": [
+     285.50965051327745,
+     306.9698129631576
+    ]
+   }
   }
  },
  "log": [
@@ -427,5 +480,5 @@
    "at": "2026-12-11T14:57:56.000Z"
   }
  ],
- "checked": "2026-12-10"
+ "checked": "2026-12-11"
 }
