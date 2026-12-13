@@ -41,7 +41,7 @@ function make(A) {
   const AL = !!A.alt; if (AL) COINS[A.coin] = { an: 'a', since: '', sinceY: '', readSince: '', chart: ['2015-01-01', 'All'], sig: '', cy: {}, vsBtc: '', behave: '', dates: '', hist: '' };
   const T2 = !!A.t2, OB = !!A.btc, CC = COINS[A.coin], ET = !!CC, B = OB || T2 || ET, SD = !!A.stab, NM = OB ? 'BTC' : T2 ? 'TOTAL2ES' : ET ? A.coin : SD ? 'USDT.D+USDC.D' : 'USDT.D';   // SD: USDT.D + USDC.D (owner, 7 Dec 2026)
   const CYW = ET ? NM : 'BTC';     // whose cycle the regimes and past bears follow
-  let J = null, LV = null, loading = null, tf = 'daily', span = '3y';
+  let J = null, LV = null, GD = null, loading = null, tf = 'daily', span = '3y';
   const NS = [20, 50, 100, 200];
   const COL = { close: 'var(--ink)', 20: 'var(--acc)', 50: 'var(--warn)', 100: '#9b59b6', 200: 'var(--dn)' };
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -62,7 +62,8 @@ function make(A) {
     if (J) return Promise.resolve(J);
     if (!loading) loading = fetch(A.json, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((j) => {
       if (AL && j.coin) { const c = j.coin.cy || {}; Object.assign(CC, j.coin, { cy: Object.fromEntries(['t1', 'b1', 't2', 'b2', 't3'].filter((k) => c[k]).map((k) => [c[k], k[0] === 't' ? 'top' : 'bottom'])) }); }
-      return levelsNext().then((all) => { LV = (all && all.assets && all.assets[A.json]) || null; return (J = j); });
+      const gold = OB ? fetch('btcgold.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);   // BTC / gold card (owner, 13 Dec 2026)
+      return Promise.all([levelsNext(), gold]).then(([all, g]) => { LV = (all && all.assets && all.assets[A.json]) || null; GD = g; return (J = j); });
     });
     return loading;
   }
@@ -109,6 +110,67 @@ function make(A) {
       c.append(el('div', null, `<svg width="${w}" height="${h}" role="img" aria-label="BTC–S&P correlation"><line x1="30" x2="${w - 10}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><line x1="30" x2="${w - 10}" y1="${y(0.3)}" y2="${y(0.3)}" stroke="var(--warn)" stroke-dasharray="3 3"/><text x="0" y="${y(0.3) + 3}" font-size="10" fill="var(--muted)">0.3</text><text x="8" y="${y(0) + 3}" font-size="10" fill="var(--muted)">0</text><path d="${path}" fill="none" stroke="var(--acc)" stroke-width="1.5"/>${ticks}</svg>`));
     }
     c.append(el('p', { className: 'rf-note' }, X.note));
+    return c;
+  }
+
+
+  // ---------- BTC cycle tab only: BTC / gold ratio bottom watch (build/btcgold.js, owner 13 Dec 2026) ----------
+  function goldCard() {
+    const G = GD; if (!OB || !G || !G.now) return null;
+    const N = G.now, PS = G.pasts, oz = (v) => (v == null ? '—' : v.toFixed(2) + ' oz');
+    const SC = { 'New low': ['var(--dn)', 'var(--dn-bg)'], 'Holding the low': ['var(--warn)', 'var(--warn-bg)'], 'Bottom likely in': ['var(--acc)', 'var(--acc-bg)'], 'Bottom confirmed': ['var(--up)', 'var(--up-bg)'] }[N.status] || ['var(--muted)', 'var(--soft)'];
+    const c = card(`BTC / gold ratio: bottom watch <span class="rf-pill" style="color:${SC[0]};background:${SC[1]}">${N.status}${N.held3 ? '' : ` · ${N.held} of ${N.hold_needed} weekly closes`}</span>`,
+      'How many ounces of gold one BTC buys. Idea: when BTC priced in gold bottoms, BTC has bottomed. Floor = the lowest daily close since this cycle\'s ratio peak; a close within 2% under it counts as a retest, more than 2% under it is a break and starts a new floor.');
+    const nextDue = N.due[N.held] || N.due[N.due.length - 1];
+    c.append(el('p', null, `<b>Now ${oz(N.ratio)}</b> (${dd(N.day)}: BTC ${usd(N.btc)} ÷ gold ${usd(N.gold)}), <span class="neg">${sp(N.drawdown_now)}</span> from the ${dd(N.peak.day)} peak of ${oz(N.peak.ratio)}, week ${N.weeks_since_top || N.weeks_since_peak} of the fall. ` +
+      `Floor <b>${oz(N.low.ratio)}</b> on ${dd(N.low.day)} (BTC ${usd(N.low.btc)}), ${sp(N.drawdown_low)} from the peak; today ${sp(N.above_low)} above it.`));
+    const L = [];
+    if (!N.held3) L.push(`<b>Bottom likely in</b> when ${N.hold_needed} Sunday weekly closes hold above the floor with no daily close more than 2% under it: due ${N.due.map(dd).join(', ')} (${N.held} done${N.held < N.hold_needed ? `, next ${dd(nextDue)}` : ''}).`);
+    else L.push(`<b>${N.hold_needed} weekly closes held</b> on ${dd(N.held3.day)} (BTC ${usd(N.held3.btc)}).`);
+    L.push(N.confirmed ? `<b>Confirmed</b>: daily close back above the 200D on ${dd(N.confirmed.day)} (BTC ${usd(N.confirmed.btc)}).` : `<b>Bottom confirmed</b> after that, on a daily close back above the 200D SMA (now ${oz(N.sma200)}; 50D ${oz(N.sma50)}).`);
+    L.push(`<b>Break</b>: a daily close under <b>${oz(N.break_below)}</b> (about BTC ${usd(N.break_btc_at_gold_now)} at today's gold) means no bottom yet and the count restarts.${N.retest ? ` Retested on ${dd(N.retest.day)} at ${oz(N.retest.ratio)}.` : ''}`);
+    L.push(`Momentum: weekly RSI(14) ${N.wrsi} at the ${dd(N.week)} close (week before ${N.wrsi_prev}); daily RSI ${N.drsi}. 2022's weekly low was ${PS[1].wrsi_min.v} (${dd(PS[1].wrsi_min.day)}), 2018's ${PS[0].wrsi_min.v}.`);
+    L.push(`A 2022-sized fall (${sp(PS[1].drawdown)} from the peak) would put the ratio at ${oz(N.like2022.ratio)}, about BTC ${usd(N.like2022.btc_at_gold_now)} at today's gold.`);
+    c.append(el('ul', { className: 'rf-note' }, L.map((x) => `<li style="margin:3px 0">${x}</li>`).join('')));
+    // 2018 and 2022 vs now
+    const col = (f, nowTxt) => PS.map(f).concat([nowTxt]);
+    const fa = (xs) => (xs.length ? xs.map((e) => `${dd(e.low)} (${oz(e.ratio)}), held ${dd(e.held3)}, broken ${dd(e.broken)}`).join('<br>') : 'none');
+    c.append(table(['', ...PS.map((p) => p.label + ' bear'), 'Now'], [
+      ['Ratio peak', ...col((p) => `${oz(p.peak.ratio)} on ${dd(p.peak.day)}`, `${oz(N.peak.ratio)} on ${dd(N.peak.day)}`)],
+      ['Floor (bear low)', ...col((p) => `<b>${oz(p.floor.ratio)}</b> on ${dd(p.floor.day)}${p.floor.retest ? `<br>retest ${oz(p.floor.retest.ratio)} on ${dd(p.floor.retest.day)}` : ''}`, `<b>${oz(N.low.ratio)}</b> on ${dd(N.low.day)} (so far)`)],
+      ['Fall from the peak', ...col((p) => `<b class="neg">${sp(p.drawdown)}</b>, ${p.weeks_peak_to_low} weeks`, `<b class="neg">${sp(N.drawdown_low)}</b>, ${Math.round(N.days_peak_to_low / 7)} weeks so far`)],
+      ['BTC low', ...col((p) => `${usd(p.btc_low.btc)} on ${dd(p.btc_low.day)}: <b>the floor day</b>`, '—')],
+      ['Weekly RSI at the bear low / lowest in the bear', ...col((p) => `${p.wrsi_at_low} / ${p.wrsi_min.v}`, `${N.wrsi} / ${N.wrsi}`)],
+      [`${N.hold_needed} weekly closes held`, ...col((p) => (p.held3 ? `${dd(p.held3.day)}, BTC ${usd(p.held3.btc)} (<span class="pos">${sp(p.held3.btc_vs_low)}</span> from its low)` : '—'), N.held3 ? dd(N.held3.day) : `not yet (${N.held}/${N.hold_needed}; due ${dd(N.due[N.due.length - 1])})`)],
+      ['Back above the 200D', ...col((p) => (p.confirmed ? `${dd(p.confirmed.day)}, BTC ${usd(p.confirmed.btc)} (<span class="pos">${sp(p.confirmed.btc_vs_low)}</span>)` : '—'), N.confirmed ? dd(N.confirmed.day) : `not yet (200D ${oz(N.sma200)})`)],
+      ['False alarms earlier in the bear (floor held 3 weeks, then broken)', ...col((p) => fa(p.false_alarms), fa(N.false_alarms))]
+    ]));
+    // charts: weekly ratio (last 3 years) with floor and SMAs; each bear as % of its peak
+    const w = Math.min(760, (root().clientWidth || 760) - 40), h = 200, P = G.chart;
+    if (P && P.length > 10) {
+      const vals = P.flatMap((d) => [d[1], d[2], d[3]]).filter((v) => v != null).concat([N.low.ratio]);
+      const lo = Math.log(Math.min(...vals) * 0.9), hi = Math.log(Math.max(...vals) * 1.05);
+      const x = (i) => 34 + i / (P.length - 1) * (w - 44), y = (v) => 8 + (1 - (Math.log(v) - lo) / (hi - lo)) * (h - 28);
+      const line = (k, col, dash) => `<path d="${P.map((d, i) => (d[k] == null ? '' : (i && P[i - 1][k] != null ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[k]).toFixed(1))).join('')}" fill="none" stroke="${col}" stroke-width="${k === 1 ? 1.8 : 1.2}"${dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+      const ticks = [5, 10, 15, 20, 30, 40].filter((v) => Math.log(v) > lo && Math.log(v) < hi).map((v) => `<line x1="34" x2="${w - 10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="2" y="${y(v) + 3}" font-size="10" fill="var(--muted)">${v}</text>`).join('');
+      const yrs = [...new Set(P.map((d) => d[0].slice(0, 4)))].map((yy) => { const i = P.findIndex((d) => d[0].startsWith(yy)); return i > 0 ? `<text x="${x(i)}" y="${h - 4}" font-size="10" fill="var(--muted)">${yy}</text>` : ''; }).join('');
+      c.append(el('p', { className: 'rf-note' }, `<b style="color:var(--ink)">Weekly ratio, last 3 years</b> (log scale): <span style="color:var(--ink)">■</span> ratio · <span style="color:var(--warn)">■</span> 50D · <span style="color:var(--dn)">■</span> 200D · <span style="color:var(--acc)">- -</span> floor ${oz(N.low.ratio)}`));
+      c.append(el('div', null, `<svg width="${w}" height="${h}" role="img" aria-label="BTC/gold ratio weekly">${ticks}<line x1="34" x2="${w - 10}" y1="${y(N.low.ratio)}" y2="${y(N.low.ratio)}" stroke="var(--acc)" stroke-dasharray="5 4"/>${line(2, 'var(--warn)')}${line(3, 'var(--dn)')}${line(1, 'var(--ink)')}${yrs}</svg>`));
+    }
+    const CV = G.curves || [];
+    if (CV.length) {
+      const maxW = N.weeks_since_peak + 26, h2 = 170, CVs = CV.map((q) => ({ label: q.label, pts: q.pts.filter((d) => d[0] <= maxW) }));
+      const top = Math.max(105, ...CVs.flatMap((q) => q.pts.map((d) => d[1])));
+      const x = (k) => 34 + k / maxW * (w - 44), y = (v) => 8 + (1 - v / top) * (h2 - 28);
+      const CL = { 2018: 'var(--muted)', 2022: 'var(--warn)', Now: 'var(--acc)' };
+      const paths = CVs.map((q) => `<path d="${q.pts.map((d, i) => (i ? 'L' : 'M') + x(d[0]).toFixed(1) + ' ' + y(d[1]).toFixed(1)).join('')}" fill="none" stroke="${CL[q.label] || 'var(--ink)'}" stroke-width="${q.label === 'Now' ? 2 : 1.3}"/>`).join('');
+      const gy = [25, 50, 75, 100].map((v) => `<line x1="34" x2="${w - 10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="2" y="${y(v) + 3}" font-size="10" fill="var(--muted)">${v}%</text>`).join('');
+      const gx = [0, 26, 52, 78, 104, 130, 156].filter((k) => x(k) < w - 30).map((k) => `<text x="${x(k) - 6}" y="${h2 - 4}" font-size="10" fill="var(--muted)">w${k}</text>`).join('');
+      c.append(el('p', { className: 'rf-note' }, `<b style="color:var(--ink)">Each bear as % of its ratio peak, by weeks since the peak</b>: <span style="color:var(--muted)">■</span> 2018 · <span style="color:var(--warn)">■</span> 2022 · <span style="color:var(--acc)">■</span> now (week ${N.weeks_since_peak})`));
+      c.append(el('div', null, `<svg width="${w}" height="${h2}" role="img" aria-label="Bears compared">${gy}${gx}${paths}</svg>`));
+    }
+    const p18 = PS[0], p22 = PS[1];
+    c.append(el('p', { className: 'rf-note' }, `Record: in both past bears the ratio floor was set on the day BTC bottomed (${dd(p18.btc_low.day)}, ${dd(p22.btc_low.day)}) and was retested ${p18.ratio_low_vs_btc_low_days} and ${p22.ratio_low_vs_btc_low_days} days later within 0.3%, with BTC already 5–6% off its low. ${N.hold_needed} held weekly closes came ${sp(p18.held3.btc_vs_low)} and ${sp(p22.held3.btc_vs_low)} above the BTC low; the 200D confirmation ${sp(p18.confirmed.btc_vs_low)} and ${sp(p22.confirmed.btc_vs_low)}. Earlier floors held for 3 weeks and then broke ${p18.false_alarms.length} times in each bear, so the hold alone is not enough: the 200D is the stronger check. Only two past bears: a lean, not proof. Built ${G.generated}. ${G.source} Not financial advice.`));
     return c;
   }
 
@@ -511,7 +573,7 @@ function make(A) {
     const R = root(); if (!R) return;
     if (!J) { R.replaceChildren(el('div', { className: 'br-card' }, '<p class="note">Loading ' + NM + ' analysis…</p>')); return; }
     const foot = el('p', { className: 'rf-note' }, `Built ${J.generated}. ${J.source} ${ET ? `${NM} cycle dates (closes): ${CC.dates}.` : 'BTC cycle dates (closes): top 16 Dec 2017, bottom 15 Dec 2018, 2019 rally high 26 Jun 2019, bottom 12 Mar 2020, top 8 Nov 2021, bottom 21 Nov 2022, top 6 Oct 2025.'} ${ET ? CC.hist : T2 ? 'TOTAL2ES history starts 1 Apr 2014; the 100W exists from 2016 and the 200W from 2018. Altcoin data before 2017 is thin (few coins).' : B ? 'BTC history starts 1 Dec 2014; the 100W exists from Nov 2016 and the 200W from Oct 2018.' : SD ? 'USDT.D history starts 8 Mar 2015 and USDC.D on 21 Dec 2018 (counted as 0 before); the 100W exists from Feb 2017 and the 200W from Jan 2019.' : 'USDT.D history starts 8 Mar 2015; the 100W exists from Feb 2017 and the 200W from Jan 2019.'} Patterns from past cycles, not a forecast; not financial advice.`);
-    R.replaceChildren(...[linkCard(), readCard(), watchCard(B ? J.bottom_watch : J.top_watch), watchCard(B ? J.top_watch : J.bottom_watch), levelsCard(), swingsCard()].filter(Boolean), nowCard(), chartCard(), behaveCard(), signalsCard(), B ? analogCardBtc() : analogCard(), turnCard(), foot);
+    R.replaceChildren(...[linkCard(), readCard(), goldCard(), watchCard(B ? J.bottom_watch : J.top_watch), watchCard(B ? J.top_watch : J.bottom_watch), levelsCard(), swingsCard()].filter(Boolean), nowCard(), chartCard(), behaveCard(), signalsCard(), B ? analogCardBtc() : analogCard(), turnCard(), foot);
   }
   let rs = null;
   window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { const R = root(); if (J && R && !R.closest('[hidden]')) render(); }, 200); });

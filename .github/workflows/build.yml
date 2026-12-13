@@ -63,6 +63,8 @@ jobs:
         run: node build/stabled.js md
       - name: BTC cycle tab, BTC vs its 20/50/100/200 SMAs, top/bottom watch and every BTC swing (keeps the last good file if it fails)
         run: node build/usdtd.js md --asset=btc
+      - name: BTC / gold ratio bottom watch on the BTC cycle tab (keeps the last good file if it fails)
+        run: node build/btcgold.js md
       - name: TOTAL2ES tab, altcoin market cap vs its 20/50/100/200 SMAs, top/bottom watch and every swing (keeps the last good file if it fails)
         run: node build/usdtd.js md --asset=total2es
       - name: ETH cycle tab, ETH vs its 20/50/100/200 SMAs, top/bottom watch and every ETH swing (keeps the last good file if it fails)
@@ -98,6 +100,7 @@ jobs:
           [ -f public/stabled.json ] && git add public/stabled.json
           [ -f history/stabled_log.json ] && git add history/stabled_log.json
           [ -f public/btccycle.json ] && git add public/btccycle.json
+          [ -f public/btcgold.json ] && git add public/btcgold.json
           [ -f history/btc_log.json ] && git add history/btc_log.json
           [ -f public/total2es.json ] && git add public/total2es.json
           [ -f history/total2es_log.json ] && git add history/total2es_log.json
