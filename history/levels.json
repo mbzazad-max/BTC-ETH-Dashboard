@@ -372,6 +372,59 @@
      306.9698129631576
     ]
    }
+  },
+  "2026-12-12": {
+   "BTC": {
+    "spot": 47625.38,
+    "bull": "A daily close above 49,092 (top of the 46,674–49,092 resistance, 5 methods) hands control to buyers; next stop 53,316–55,735.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 45,400–45,552 (4H); swing low 40,833 (1D, 1-year low).",
+    "bull_level": 49092.42947878636,
+    "bull_zone": [
+     46674.07528734664,
+     49092.42947878636
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1458.35,
+    "bull": "Nearest minor levels (1–2 methods): equal lows 1,603–1,618 + EMA20 1,567 (4H+1D). Qualified resistance: a daily close above 1,731 (top of the 1,657–1,731 resistance, 4 methods) hands control to buyers; next stop 1,744–1,818.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 1,351–1,379 + swing low 1,385 (4H+1W); swing low 1,243 (1D, 1-year low); fib 0.786 at 1,125 (1M); equal lows 881.6–1,074 (1M).",
+    "bull_level": 1731.3280745110826,
+    "bull_zone": [
+     1657.4533978743887,
+     1731.3280745110826
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "SOL": {
+    "spot": 57.11,
+    "bull": "A daily close above 64.9 (top of the 61.6–64.9 resistance, 4 methods) hands control to buyers; next stop 69.0–72.3.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 52.0 (1D, 1-year low).",
+    "bull_level": 64.91142661341635,
+    "bull_zone": [
+     61.628573386583646,
+     64.91142661341635
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 449.78,
+    "bull": "A daily close above 477.2 (top of the 459.8–477.2 resistance, 4 methods) hands control to buyers; next stop 480.2–500.5.",
+    "bear": "Nearest minor levels (1–2 methods): swing low 398.6 (1D+1W+1M, 1-year low); swing high 338.3 + EMA100 356.5 (1W+1M). Qualified support: a daily close below 286.1 (floor of the 286.1–306.4 support, 3 methods) hands control to sellers; no qualified support below, so risk is open until a new base forms.",
+    "bull_level": 477.1671468517303,
+    "bull_zone": [
+     459.81520414218863,
+     477.1671468517303
+    ],
+    "bear_level": 286.0725848864872,
+    "bear_zone": [
+     286.0725848864872,
+     306.40687858994784
+    ]
+   }
   }
  },
  "log": [
@@ -480,5 +533,5 @@
    "at": "2026-12-11T14:57:56.000Z"
   }
  ],
- "checked": "2026-12-11"
+ "checked": "2026-12-12"
 }
