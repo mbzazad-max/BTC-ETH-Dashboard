@@ -4,9 +4,9 @@
   "total": 2,
   "since": "2026-12-12 00:19 UTC",
   "scores": {
-   "stable": 0.5,
+   "stable": 0,
    "usdtd": 0,
-   "total2": 0.5,
+   "total2": 1,
    "fng": 1,
    "asi": 0,
    "mcap": 0,
@@ -16,7 +16,7 @@
    "fomc": 0,
    "treasuries": 0
   },
-  "checked": "2026-12-12 23:21 UTC"
+  "checked": "2026-12-13 00:19 UTC"
  },
  "log": [
   {
