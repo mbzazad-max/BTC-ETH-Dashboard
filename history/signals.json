@@ -3,14 +3,13 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 3,
+   "score": 2,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady",
-    "Price confirms"
+    "Leverage steady"
    ],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "BTC|sell": {
    "score": 1,
@@ -18,7 +17,7 @@
    "green": [
     "Squeeze over"
    ],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "ETH|buy": {
    "score": 3,
@@ -28,13 +27,13 @@
     "Leverage steady",
     "Funding reset"
    ],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "SOL|buy": {
    "score": 2,
@@ -43,29 +42,28 @@
     "Flush over",
     "Leverage steady"
    ],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "BNB|buy": {
-   "score": 3,
+   "score": 2,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady",
-    "Price confirms"
+    "Leverage steady"
    ],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-13T23:21:50.568Z"
+   "at": "2026-12-14T00:09:51.001Z"
   }
  },
  "log": [
@@ -1417,6 +1415,40 @@
    "price": 47974.74,
    "candle": "2026-12-13T16:00 UTC",
    "kind": "up"
+  },
+  {
+   "at": "2026-12-14T00:09:51.001Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 2,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Wait: no support zone below price",
+   "green": [
+    "Flush over",
+    "Leverage steady"
+   ],
+   "price": 47601.21,
+   "candle": "2026-12-13T20:00 UTC",
+   "kind": "end"
+  },
+  {
+   "at": "2026-12-14T00:09:51.001Z",
+   "coin": "BNB",
+   "list": "buy",
+   "score": 2,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Wait: no support zone below price",
+   "green": [
+    "Flush over",
+    "Leverage steady"
+   ],
+   "price": 449.19,
+   "candle": "2026-12-13T20:00 UTC",
+   "kind": "end"
   }
  ],
  "from": "2026-11-13"

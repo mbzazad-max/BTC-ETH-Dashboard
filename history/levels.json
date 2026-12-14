@@ -425,6 +425,56 @@
      306.40687858994784
     ]
    }
+  },
+  "2026-12-13": {
+   "BTC": {
+    "spot": 47601.21,
+    "bull": "A daily close above 49,267 (top of the 46,956–49,267 resistance, 5 methods) hands control to buyers; next stop 53,370–55,681.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 45,400–45,552 (4H); swing low 40,833 (1D, 1-year low); swing low 38,501 (1W); swing high 31,862 + price gap 27,500–34,079 (1M).",
+    "bull_level": 49266.66466304238,
+    "bull_zone": [
+     46955.81605670549,
+     49266.66466304238
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1469.86,
+    "bull": "Nearest minor levels (1–2 methods): EMA20 1,557 (1D). Qualified resistance: a daily close above 1,835 (top of the 1,764–1,835 resistance, 4 methods) hands control to buyers; next stop 1,837–1,908.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal lows 1,403–1,412 (4H+1W+1M); swing low 1,243 (1D, 1-year low); fib 0.786 at 1,125 (1M); equal lows 881.6–1,074 (1M).",
+    "bull_level": 1834.5282838226021,
+    "bull_zone": [
+     1763.9398698028153,
+     1834.5282838226021
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "SOL": {
+    "spot": 57.47,
+    "bull": "A daily close above 64.8 (top of the 61.7–64.8 resistance, 4 methods) hands control to buyers; next stop 69.4–72.5.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 52.0 (1D, 1-year low).",
+    "bull_level": 64.83568185531519,
+    "bull_zone": [
+     61.70431814468482,
+     64.83568185531519
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 449.19,
+    "bull": "A daily close above 494.2 (top of the 474.7–494.2 resistance, 4 methods) hands control to buyers; next stop 519.4–538.9.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 398.6 (1D+1W+1M, 1-year low); swing high 338.3 + EMA100 356.5 (1W+1M).",
+    "bull_level": 494.15942207660686,
+    "bull_zone": [
+     474.6505779233931,
+     494.15942207660686
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   }
   }
  },
  "log": [
@@ -533,5 +583,5 @@
    "at": "2026-12-11T14:57:56.000Z"
   }
  ],
- "checked": "2026-12-12"
+ "checked": "2026-12-13"
 }
