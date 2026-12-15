@@ -475,6 +475,56 @@
     "bear_level": null,
     "bear_zone": null
    }
+  },
+  "2026-12-14": {
+   "BTC": {
+    "spot": 45740.22,
+    "bull": "A daily close above 49,268 (top of the 46,973–49,268 resistance, 4 methods) hands control to buyers; next stop 51,119–53,060.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 40,833 (1D, 1-year low); swing low 38,501 (1W); swing high 31,862 (1M).",
+    "bull_level": 49268.07116358581,
+    "bull_zone": [
+     46973.439671987224,
+     49268.07116358581
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1384.6,
+    "bull": "A daily close above 1,476 (top of the 1,404–1,476 resistance, 3 methods) hands control to buyers; next minor levels (1–2 methods): equal lows 1,603–1,618 (4H); then the 1,647–1,683 resistance (3 methods).",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 1,351–1,367 + swing low 1,385 (4H+1W); swing low 1,243 (1D, 1-year low); fib 0.786 at 1,125 (1M); equal lows 881.6–1,074 (1M).",
+    "bull_level": 1475.864942223473,
+    "bull_zone": [
+     1404.135057776527,
+     1475.864942223473
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "SOL": {
+    "spot": 55.88,
+    "bull": "A daily close above 64.5 (top of the 61.5–64.5 resistance, 4 methods) hands control to buyers; next minor levels (1–2 methods): swing low 67.5 (1D+1W); then the 71.3–74.3 resistance (5 methods).",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 52.0 (1D, 1-year low).",
+    "bull_level": 64.54584743707842,
+    "bull_zone": [
+     61.45415256292157,
+     64.54584743707842
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 435.18,
+    "bull": "Nearest minor levels (1–2 methods): equal highs 467.0–468.8 + price gap 468.8–480.4 (4H). Qualified resistance: a daily close above 538.6 (top of the 519.3–538.6 resistance, 4 methods) hands control to buyers; next stop 546.0–565.2.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): swing low 398.6 (1D+1W+1M, 1-year low); EMA100 356.2 (1M); volume node 311.6 (1W).",
+    "bull_level": 538.5595492535182,
+    "bull_zone": [
+     519.306693968391,
+     538.5595492535182
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   }
   }
  },
  "log": [
@@ -583,5 +633,5 @@
    "at": "2026-12-11T14:57:56.000Z"
   }
  ],
- "checked": "2026-12-13"
+ "checked": "2026-12-14"
 }
