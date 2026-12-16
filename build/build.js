@@ -189,7 +189,30 @@ function fomcRow(p, histCsv) {
 // Checked on daily states Apr 2025 - Oct 2026 (local hint.py): "picking up" fired twice (Apr 2025: BTC +13% in 30 days;
 // Apr 2026: -3%); "heavy and broad" came late in moves (BTC up 30 days later 18% of 28 days); divergence and dry: no edge.
 // Too few episodes for a score: the hint is context (score 0).
-function treasuryRow(p, nowDay, btcCloses) {
+// Exchange-flow cross-check (owner, 16 Dec 2026): the Whale board's on-chain exchange net flow (Market-Data
+// data/whale/flows_hourly.csv, BigQuery, labelled exchange wallets) over the same 30 days as the company buying.
+// Company BTC mostly arrives through custodians/OTC, so the two are not added together; the line only says whether
+// they agree. Hours lost before the 11 Dec schedule fix are missing, so the covered days are shown. Context, score 0.
+function flowCheck(csv, nowSec, buy30, dried) {
+  if (!csv) return null;
+  const lines = csv.trim().split('\n'), h = lines.shift().split(','), iT = h.indexOf('hour'), iN = h.indexOf('ex_net');
+  if (iT < 0 || iN < 0) return null;
+  let net = 0, hrs = 0, first = null;
+  for (const ln of lines) { const p = ln.split(','), t = +p[iT], v = +p[iN];
+    if (!(t > nowSec - 30 * 86400 && t <= nowSec) || !isFinite(v)) continue; net += v; hrs++; if (first == null || t < first) first = t; }
+  if (hrs < 24) return null;
+  const days = hrs / 24, perDay = net / days, fmt = (v) => Math.round(Math.abs(v)).toLocaleString('en-US');
+  const dir = perDay <= -500 ? 'out' : perDay >= 500 ? 'in' : 'flat', cover = days >= 29 ? '30 days' : `${days.toFixed(1)} of 30 days covered`;
+  const short = `exchanges 30d ${net < 0 ? '−' : '+'}${fmt(net)} BTC (${dir === 'out' ? 'outflow' : dir === 'in' ? 'inflow' : 'flat'})`;
+  let tag, txt;
+  if (!dried && dir === 'out') { tag = 'Cross-check: agrees'; txt = 'coins are leaving exchanges while companies buy, so the buying is more likely real spot demand.'; }
+  else if (!dried && dir === 'in') { tag = 'Cross-check: disagrees'; txt = 'coins are moving into exchanges while companies buy, so the buying is probably OTC or custodian flow that is not soaking up exchange supply.'; }
+  else if (dried && dir === 'out') { tag = 'Cross-check: others accumulating'; txt = 'coins are leaving exchanges with little company buying, so the demand comes from whales or other holders, not treasuries.'; }
+  else if (dried && dir === 'in') { tag = 'Cross-check: both weak'; txt = 'company buying is light and coins are moving into exchanges: no support from either side.'; }
+  else { tag = 'Cross-check: neutral'; txt = 'exchange flows are roughly flat, so they neither confirm nor contradict the company buying.'; }
+  return { short, note: `${tag} (Whale board, ${cover} since ${iso(first).slice(0, 10)}): exchange net flow ${net < 0 ? '−' : '+'}${fmt(net)} BTC (${fmt(perDay)} a day ${net < 0 ? 'out' : 'in'}) vs ${fmt(buy30)} BTC bought by companies; ${txt} The two are not added: company BTC mostly goes through custodians, and the on-chain flows are an estimate from labelled wallets.` };
+}
+function treasuryRow(p, nowDay, btcCloses, flowsCsv, nowSec) {
   const C = p.companies || {}, buys = [];
   let held = 0, n = 0;
   for (const [t, c] of Object.entries(C)) {
@@ -221,9 +244,10 @@ function treasuryRow(p, nowDay, btcCloses) {
     else if (r28 <= 0.3) { tag = 'Hint: buying dried up'; hint = `${pace} Company buying has dried up, so it gives the price no support. Watch for the "picking up" hint: the last 14 days at or above the normal pace with more companies joining.`; }
     else { tag = 'No hint'; hint = `${pace} Buying ${r28 >= 1.2 ? 'above' : r28 < 0.8 ? 'below' : 'near'} its normal pace${r28 >= 1.5 ? ', but from few companies (narrow), so not the broad buying of the 2025 rallies' : ''}.`; }
   }
+  const fc = flowCheck(flowsCsv, nowSec, sum(b30), normal ? s28 / normal <= 0.3 : sum(b30) === 0);
   return { id: 'treasuries', metric: 'Companies buying BTC (treasuries)', value: `${fmt(sum(b30))} BTC in 30 days (${new Set(b30.map((x) => x.t)).size} companies)`, num: sum(b30),
-    change: [tag, `7d ${fmt(sum(b7))} BTC`, `prior 30d ${fmt(prev30)} BTC`, `latest ${last.name} +${fmt(last.btc)} (${dayTxt(last.d)})`].filter(Boolean).join(' · '),
-    note: `${hint ? hint + ' ' : ''}${n} listed companies hold about ${fmt(held)} BTC (SoSoValue). Purchases are dated when announced, so buying shows up after it happened, and it tends to follow price (correlation with BTC's prior 4 weeks +0.24, next 4 weeks -0.08). Backtest since Jan 2025: heavy buying weeks were followed by BTC up 55% of the time after 14 days vs 50% normally, no clear edge. Context only (score 0).` };
+    change: [tag, `7d ${fmt(sum(b7))} BTC`, `prior 30d ${fmt(prev30)} BTC`, `latest ${last.name} +${fmt(last.btc)} (${dayTxt(last.d)})`, fc && fc.short].filter(Boolean).join(' · '),
+    note: `${hint ? hint + ' ' : ''}${fc ? fc.note + ' ' : ''}${n} listed companies hold about ${fmt(held)} BTC (SoSoValue). Purchases are dated when announced, so buying shows up after it happened, and it tends to follow price (correlation with BTC's prior 4 weeks +0.24, next 4 weeks -0.08). Backtest since Jan 2025: heavy buying weeks were followed by BTC up 55% of the time after 14 days vs 50% normally, no clear edge. Context only (score 0).` };
 }
 function reading(id) { const f = path.join(MD, 'data', 'snap', id.split('/')[1] + '.json'); return fs.existsSync(f) ? rd(f) : null; }
 
@@ -235,7 +259,8 @@ const pageSum = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROO
 const buildSum = crypto.createHash('sha256').update(fs.readFileSync(__filename)).digest('hex');
 const inputsHash = crypto.createHash('sha256').update(JSON.stringify([pageSum, buildSum, cfg,
   [...usedSeries].sort().map((id) => [id, manifest[id] && manifest[id].last_open, manifest[id] && manifest[id].rows]),
-  [...usedReadings].sort().map((id) => [id, readings[id] && readings[id].fetched_at])])).digest('hex');
+  [...usedReadings].sort().map((id) => [id, readings[id] && readings[id].fetched_at]),
+  (() => { const f = path.join(MD, 'data', 'whale', 'flows_hourly.csv'); return fs.existsSync(f) ? crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') : null; })()])).digest('hex');
 // Stored history that newer candles continue from another series (Coinbase BTCUSD -> Binance BTCUSDT): never fetched again.
 const historyOnly = new Set(Object.values(cfg.sources).flatMap((s) => [s.then && s.series, s.then_4h && s.series_4h]).filter(Boolean));
 function freshnessRows() {
@@ -290,7 +315,7 @@ for (const [doc, s] of Object.entries(cfg.readings)) {
     docs['snap/' + doc] = s.use === 'cmc' ? cmcDoc(r.payload, r.fetched_at) : r.payload;
     if (s.flows) { const fr = reading(s.flows); try { if (fr) { const bc = Object.keys(docs).filter((k) => /^snap\/btc_daily-\d+$/.test(k)).sort((x, y) => Number(x.split('-')[1]) - Number(y.split('-')[1])).flatMap((k) => docs[k].rows.map((r) => r[4])); docs['snap/' + doc].rows.push(...flowRows(fr.payload, bc)); } else kept.push({ id: s.flows, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.flows, why: String(e.message || e) }); } }
     if (s.fomc) { const fr = reading(s.fomc); try { if (fr) { const hf = path.join(MD, 'data', 'history', 'fomc_odds.csv'); const row = fomcRow(fr.payload, fs.existsSync(hf) ? fs.readFileSync(hf, 'utf8') : null); if (row) docs['snap/' + doc].rows.push(row); } else kept.push({ id: s.fomc, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.fomc, why: String(e.message || e) }); } }
-    if (s.treasuries) { const tr = reading(s.treasuries); try { if (tr) { const bc = Object.keys(docs).filter((k) => /^snap\/btc_daily-\d+$/.test(k)).sort((x, y) => Number(x.split('-')[1]) - Number(y.split('-')[1])).flatMap((k) => docs[k].rows.map((r) => r[4])); const row = treasuryRow(tr.payload, AT.slice(0, 10), bc); if (row) docs['snap/' + doc].rows.push(row); } else kept.push({ id: s.treasuries, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.treasuries, why: String(e.message || e) }); } }
+    if (s.treasuries) { const tr = reading(s.treasuries); try { if (tr) { const bc = Object.keys(docs).filter((k) => /^snap\/btc_daily-\d+$/.test(k)).sort((x, y) => Number(x.split('-')[1]) - Number(y.split('-')[1])).flatMap((k) => docs[k].rows.map((r) => r[4])); const ff = path.join(MD, 'data', 'whale', 'flows_hourly.csv'); const row = treasuryRow(tr.payload, AT.slice(0, 10), bc, fs.existsSync(ff) ? fs.readFileSync(ff, 'utf8') : null, NOW); if (row) docs['snap/' + doc].rows.push(row); } else kept.push({ id: s.treasuries, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.treasuries, why: String(e.message || e) }); } }
     if (s.quotes) { const q = reading(s.quotes); try { if (q) docs['snap/' + doc].rows.push(...quoteRows(q.payload)); else kept.push({ id: s.quotes, why: 'no reading yet' }); } catch (e) { kept.push({ id: s.quotes, why: String(e.message || e) }); } }
   } catch (e) { kept.push({ id: doc, why: String(e.message || e) }); if (prevSnap.docs['snap/' + doc]) docs['snap/' + doc] = prevSnap.docs['snap/' + doc]; }
 }
