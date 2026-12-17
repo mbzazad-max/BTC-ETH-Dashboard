@@ -9,7 +9,7 @@
     "Flush over",
     "Leverage steady"
    ],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "BTC|sell": {
    "score": 1,
@@ -17,36 +17,40 @@
    "green": [
     "Squeeze over"
    ],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "ETH|buy": {
-   "score": 2,
+   "score": 4,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms",
+    "Structure shift"
    ],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "SOL|buy": {
-   "score": 1,
+   "score": 3,
    "of": 5,
    "green": [
-    "Flush over"
+    "Flush over",
+    "Price confirms",
+    "Structure shift"
    ],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "BNB|buy": {
    "score": 2,
@@ -55,13 +59,13 @@
     "Flush over",
     "Leverage steady"
    ],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-17T11:08:55.697Z"
+   "at": "2026-12-17T12:09:31.578Z"
   }
  },
  "log": [
@@ -1464,6 +1468,43 @@
    "price": 1471.73,
    "candle": "2026-12-14T00:00 UTC",
    "kind": "end"
+  },
+  {
+   "at": "2026-12-17T12:09:31.578Z",
+   "coin": "ETH",
+   "list": "buy",
+   "score": 4,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Starter buy at the MSS entry (half size: 1D trend down)",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "price": 1434.62,
+   "candle": "2026-12-17T08:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-17T12:09:31.578Z",
+   "coin": "SOL",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 1,
+   "prev_of": 5,
+   "verdict": "Starter buy at the MSS entry (half size: 1D trend down)",
+   "green": [
+    "Flush over",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "price": 57.06,
+   "candle": "2026-12-17T08:00 UTC",
+   "kind": "up"
   }
  ],
  "from": "2026-11-13"
