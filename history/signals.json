@@ -3,12 +3,13 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 1,
+   "score": 2,
    "of": 5,
    "green": [
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms"
    ],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "BTC|sell": {
    "score": 1,
@@ -16,7 +17,7 @@
    "green": [
     "Squeeze over"
    ],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "ETH|buy": {
    "score": 3,
@@ -26,7 +27,7 @@
     "Price confirms",
     "Structure shift"
    ],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "ETH|sell": {
    "score": 1,
@@ -34,21 +35,23 @@
    "green": [
     "Squeeze over"
    ],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "SOL|buy": {
-   "score": 1,
+   "score": 3,
    "of": 5,
    "green": [
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms",
+    "Structure shift"
    ],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "BNB|buy": {
    "score": 2,
@@ -57,13 +60,13 @@
     "Flush over",
     "Leverage steady"
    ],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-18T19:09:18.292Z"
+   "at": "2026-12-18T21:10:08.214Z"
   }
  },
  "log": [
@@ -1537,6 +1540,24 @@
    "price": 1437.69,
    "candle": "2026-12-17T20:00 UTC",
    "kind": "down"
+  },
+  {
+   "at": "2026-12-18T21:10:08.214Z",
+   "coin": "SOL",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 1,
+   "prev_of": 5,
+   "verdict": "Starter buy at the MSS entry (half size: 1D trend down)",
+   "green": [
+    "Leverage steady",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "price": 57.66,
+   "candle": "2026-12-18T16:00 UTC",
+   "kind": "up"
   }
  ],
  "from": "2026-11-13"
