@@ -2632,6 +2632,32 @@
    "btc_chg": 4.6,
    "logged_at": "2026-12-14 00:09 UTC",
    "live": true
+  },
+  {
+   "key": "bottom|2026-12-04|fast|d20",
+   "swing": "bottom|2026-12-04",
+   "kind": "bottom",
+   "layer": "fast",
+   "sign": "d20",
+   "day": "2026-12-18",
+   "usdtd": 4.36,
+   "btc": 45742,
+   "btc_chg": 0.5,
+   "logged_at": "2026-12-19 00:10 UTC",
+   "live": true
+  },
+  {
+   "key": "bottom|2026-12-04|slow|d20",
+   "swing": "bottom|2026-12-04",
+   "kind": "bottom",
+   "layer": "slow",
+   "sign": "d20",
+   "day": "2026-12-18",
+   "usdtd": 4.36,
+   "btc": 45742,
+   "btc_chg": 0.5,
+   "logged_at": "2026-12-19 00:10 UTC",
+   "live": true
   }
  ]
 }
