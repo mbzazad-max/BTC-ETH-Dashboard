@@ -93,7 +93,7 @@ for (const [name, file, hash] of ASSETS) {
           : `These are the slower swing signs (daily and weekly): later than the early warning but surer. Whether this is the cycle ${side} is shown by the weekly read on the tab.`,
         `Open: ${SITE}${hash}`,
         '',
-        `_Automatic alert from the BTC & ETH dashboard build (build/cycle_alerts.js). Per ${word}: one email when 2 signs have fired, one more when the ${L.extraName} fires later. Past record, not a forecast; not financial advice._`,
+        `_Automatic alert from the Crypto Dashboard build (build/cycle_alerts.js). Per ${word}: one email when 2 signs have fired, one more when the ${L.extraName} fires later. Past record, not a forecast; not financial advice._`,
       ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
       alerts.push({ title, body });
     }
