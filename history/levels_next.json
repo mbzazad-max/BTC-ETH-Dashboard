@@ -862,20 +862,21 @@
    ]
   },
   "usdtd.json": {
-   "price": 10.1973,
-   "day": "2026-12-18",
+   "price": 9.8695,
+   "day": "2026-12-19",
    "week": "2026-12-07",
-   "up": [],
-   "down": [
+   "up": [
     {
-     "id": "top_fast:c20",
-     "label": "Daily close below the 20D",
-     "level": 9.8606,
-     "dir": "down",
+     "id": "bottom_swing:c20",
+     "label": "Daily close above the 20D",
+     "level": 9.9285,
+     "dir": "up",
      "tf": "D",
-     "kind": "top_fast",
-     "ep": "2026-12-05"
-    },
+     "kind": "bottom_swing",
+     "ep": "2026-12-09"
+    }
+   ],
+   "down": [
     {
      "id": "top_fast:swing",
      "label": "Swing break: close below the 7-day low before it",
@@ -905,19 +906,10 @@
    ]
   },
   "total2es.json": {
-   "price": 499332704821,
-   "day": "2026-12-18",
+   "price": 513474741997,
+   "day": "2026-12-19",
    "week": "2026-12-07",
    "up": [
-    {
-     "id": "bottom_fast:c20",
-     "label": "Daily close above the 20D",
-     "level": 503164995978.1,
-     "dir": "up",
-     "tf": "D",
-     "kind": "bottom_fast",
-     "ep": "2026-12-05"
-    },
     {
      "id": "bottom_fast:swing",
      "label": "Swing break: close above the 7-day high before it",
@@ -930,7 +922,7 @@
     {
      "id": "bottom_swing:c50",
      "label": "Daily close above the 50D",
-     "level": 590512190863.76,
+     "level": 585824766277.56,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -939,7 +931,7 @@
     {
      "id": "bottom_swing:c200",
      "label": "Daily close above the 200D",
-     "level": 672373016246.445,
+     "level": 671682923517.855,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -985,20 +977,21 @@
    ]
   },
   "stabled.json": {
-   "price": 14.3073,
-   "day": "2026-12-18",
+   "price": 13.8947,
+   "day": "2026-12-19",
    "week": "2026-12-07",
-   "up": [],
-   "down": [
+   "up": [
     {
-     "id": "top_fast:c20",
-     "label": "Daily close below the 20D",
-     "level": 13.8258,
-     "dir": "down",
+     "id": "bottom_swing:c20",
+     "label": "Daily close above the 20D",
+     "level": 13.9245,
+     "dir": "up",
      "tf": "D",
-     "kind": "top_fast",
-     "ep": "2026-12-05"
-    },
+     "kind": "bottom_swing",
+     "ep": "2026-12-09"
+    }
+   ],
+   "down": [
     {
      "id": "top_fast:swing",
      "label": "Swing break: close below the 7-day low before it",
@@ -1775,6 +1768,33 @@
    "level": 0.0497165,
    "day": "2026-12-19",
    "close": 0.05015
+  },
+  {
+   "at": "2026-12-20T00:19Z",
+   "asset": "USDT.D",
+   "id": "top_fast:c20",
+   "label": "Daily close below the 20D",
+   "level": 9.8606,
+   "day": "2026-12-19",
+   "close": 9.8695
+  },
+  {
+   "at": "2026-12-20T00:19Z",
+   "asset": "USDT.D+USDC.D",
+   "id": "top_fast:c20",
+   "label": "Daily close below the 20D",
+   "level": 13.8258,
+   "day": "2026-12-19",
+   "close": 13.8947
+  },
+  {
+   "at": "2026-12-20T00:19Z",
+   "asset": "TOTAL2ES",
+   "id": "bottom_fast:c20",
+   "label": "Daily close above the 20D",
+   "level": 503164995978.1,
+   "day": "2026-12-19",
+   "close": 513474741997
   }
  ]
 }
