@@ -1,6 +1,6 @@
-# BTC & ETH dashboard
+# Crypto Dashboard (was BTC & ETH dashboard)
 
-The BTC & ETH dashboard (originally the Claude artifact "Bitcoin Dashboard"), rebuilt on GitHub and shown on Cloudflare.
+The Crypto Dashboard (named "BTC & ETH" until 20 Dec 2026; originally the Claude artifact "Bitcoin Dashboard"), rebuilt on GitHub and shown on Cloudflare.
 Claude only loads data; it does not run the dashboard's logic. Spot only: there are no futures plans.
 
 - **Data**: read from the shared repo `mbzazad-max/market-data`, closed candles only.
@@ -12,7 +12,7 @@ Claude only loads data; it does not run the dashboard's logic. Spot only: there 
   - Nothing is fetched twice: series used by other dashboards are shared.
 - **Logic**: all of it stays in the original page, which runs unchanged in the browser. `public/index.html` is the artifact page plus two script tags: `shim.js` (the saved snapshot, read-only, in place of the claude.ai database) and `cloud.js` (Refresh button and freshness strip). The original is `reference/index.original.html`, and every run checks it against `reference/PAGE_SHA256SUMS` (`node tools/check_page.js`).
 - **Build**: `build/build.js` turns the shared candles and readings into the documents the page's own Refresh saves (`public/snapshot.json`), using the page's own rules. Weekly and monthly bars are made from closed days, and gauge days from closed 4H candles.
-- **Address**: none of its own. It opens at `/btc-eth/` on the home site (repo `dashboards`), which holds the one login lock.
+- **Address**: none of its own. It opens at `/btc-eth/` on the home site (the address kept its old name when the dashboard was renamed, so links, alert emails and the public Access rule keep working) (repo `dashboards`), which holds the one login lock.
 - **Runs**: when market-data gets new candles or readings, once a day as a safety net (01:15 UTC), or when Refresh is pressed. If nothing new arrived, nothing is rebuilt.
 - **Safety**: a source that cannot be built keeps its last good version. It is listed in `public/freshness.json` and the page shows "kept from an older refresh". If validation fails, nothing is written.
 - **Spot buy checklist** (`build/checklist.js`, after the build): four checks per coin added at the end of the CoinGlass table on the Trade plan tab:

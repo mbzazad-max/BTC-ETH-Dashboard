@@ -20,6 +20,8 @@
        (public/<coin>cycle.json, config/alts.json), one coin at a time from a row of coin buttons drawn by public/usdtd.js (window.__alts).
    11. Market sentiment card (28 Nov 2026): US spot ETF net flows rows (score 0), from the sentiment document's flow_* rows;
        FOMC odds (all coins) and company BTC purchases (BTC view), both score 0.
+   13. Name (20 Dec 2026, owner: rename the dashboard to "Crypto Dashboard"): page title and heading read "Crypto Dashboard · <coin name>"
+       (heading coin name still follows the coin switch); the address stays /btc-eth/.
    12. D Trend Line (3 Dec 2026; moved to the top switch the same day at the owner's request): its own button after Alts (#trend, #trend-<asset>): 3-touch trend lines, buy / sell zones and
        bull / bear flags on 4H, daily and weekly for all 14 assets (public/trend/<id>.json from build/trend.js, drawn by public/trend.js).
    usage: require('./page.js').edit(originalText) -> served page body */
@@ -145,6 +147,11 @@ const EDITS = [
    "    } else if (current === 'alts') {\n      if (window.__alts) window.__alts();\n    } else if (current === 'trend') {\n      if (window.__trend) window.__trend();\n", ONE],
   ["  else if (GAUGES.includes(named)) gaugeView(named);\n",
    "  else if (GAUGES.includes(named)) gaugeView(named);\n  else if (/^trend-[\\w.&]+$/i.test(named)) gaugeView('trend');\n", ONE],
+
+  // 13. Name (owner, 20 Dec 2026): "rename ... to Crypto Dashboard". Title and heading only; the coin name still follows the switch.
+  ['<title>Bitcoin Dashboard</title>', '<title>Crypto Dashboard</title>', ONE],
+  ['<h1><span class="a-name">Bitcoin</span> Dashboard</h1>', '<h1>Crypto Dashboard · <span class="a-name">Bitcoin</span></h1>', ONE],
+  ["document.title = A.name + ' Dashboard';", "document.title = 'Crypto Dashboard · ' + A.name;", ONE],
 ];
 function edit(src) {
   let out = src;

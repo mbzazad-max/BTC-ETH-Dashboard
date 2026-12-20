@@ -77,7 +77,7 @@ function main() {
       '**Next levels, upside**', '', '| Level | Price | From now |', '|---|---|---|', ...(cur.up.length ? cur.up.map(li) : ['| None | | |']),
       '', '**Next levels, downside**', '', '| Level | Price | From now |', '|---|---|---|', ...(cur.down.length ? cur.down.map(li) : ['| None | | |']),
       '', `Open: ${SITE}${hash}`, '',
-      `_Automatic alert from the BTC & ETH dashboard build (build/levels_next.js): one email per tab per build when any level in its "Levels to watch next" list is crossed on a closed day or week.${/^USDT\.D/.test(name) ? ` For ${name}, upside = ${name} rising (bad for crypto).` : ''} Past record, not a forecast; not financial advice._`,
+      `_Automatic alert from the Crypto Dashboard build (build/levels_next.js): one email per tab per build when any level in its "Levels to watch next" list is crossed on a closed day or week.${/^USDT\.D/.test(name) ? ` For ${name}, upside = ${name} rising (bad for crypto).` : ''} Past record, not a forecast; not financial advice._`,
     ].join('\n');
     alerts.push({ title, body });
   }
