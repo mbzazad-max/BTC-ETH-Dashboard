@@ -119,6 +119,62 @@
      452.32685955931265
     ]
    }
+  },
+  "2026-12-20": {
+   "BTC": {
+    "spot": 46442.97,
+    "bull": "A daily close above 50,362 (top of the 48,327–50,362 resistance, 4 methods) hands control to buyers; next stop 53,183–55,218.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal lows 43,675–43,818 + volume node 44,781 (4H); swing low 40,833 (1D, 1-year low); swing low 38,501 (1W); swing high 31,862 (1M).",
+    "bull_level": 50361.62825953586,
+    "bull_zone": [
+     48326.50740162479,
+     50361.62825953586
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1541.58,
+    "bull": "A daily close above 1,670 (top of the 1,599–1,670 resistance, 5 methods) hands control to buyers; next stop 1,679–1,750.",
+    "bear": "A daily close below 1,450 (floor of the 1,450–1,521 support, 5 methods) hands control to sellers; next minor levels (1–2 methods): swing low 1,243 (1D, 1-year low); fib 0.786 at 1,125 (1M); no qualified support below them.",
+    "bull_level": 1669.551085904128,
+    "bull_zone": [
+     1598.508914095872,
+     1669.551085904128
+    ],
+    "bear_level": 1449.7988499679298,
+    "bear_zone": [
+     1449.7988499679298,
+     1520.841021776186
+    ]
+   },
+   "SOL": {
+    "spot": 59.5,
+    "bull": "A daily close above 64.5 (top of the 61.7–64.5 resistance, 4 methods) hands control to buyers; next stop 69.5–72.3.",
+    "bear": "A daily close below 56.7 (floor of the 56.7–58.7 support, 5 methods) hands control to sellers; next minor levels (1–2 methods): equal lows 54.6–54.7 + price gap 54.6–54.7 (4H); swing low 52.0 (1D, 1-year low); no qualified support below them.",
+    "bull_level": 64.54728103012147,
+    "bull_zone": [
+     61.72271896987854,
+     64.54728103012147
+    ],
+    "bear_level": 56.72553685774396,
+    "bear_zone": [
+     56.72553685774396,
+     58.71
+    ]
+   },
+   "BNB": {
+    "spot": 451.3,
+    "bull": "Nearest minor levels (1–2 methods): price gap 468.8–500.0 (4H+1D). Qualified resistance: a daily close above 512.2 (top of the 495.3–512.2 resistance, 4 methods) hands control to buyers; next stop 520.8–537.6.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal lows 416.1–417.6 (4H); EMA100 356.6 (1M); volume node 311.6 (1W).",
+    "bull_level": 512.1754284436616,
+    "bull_zone": [
+     495.3245715563383,
+     512.1754284436616
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   }
   }
  },
  "log": [
@@ -227,5 +283,5 @@
    "at": "2026-12-11T14:57:56.000Z"
   }
  ],
- "checked": "2026-12-19"
+ "checked": "2026-12-20"
 }
