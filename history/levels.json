@@ -175,6 +175,59 @@
     "bear_level": null,
     "bear_zone": null
    }
+  },
+  "2026-12-21": {
+   "BTC": {
+    "spot": 45047.52,
+    "bull": "A daily close above 49,174 (top of the 47,184–49,174 resistance, 3 methods) hands control to buyers; next stop 51,119–53,019.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal lows 43,675–43,818 (4H); swing low 40,833 (1D+1W, 1-year low); swing high 31,862 (1M).",
+    "bull_level": 49174.39813797175,
+    "bull_zone": [
+     47184.41005562578,
+     49174.39813797175
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "ETH": {
+    "spot": 1487.46,
+    "bull": "A daily close above 1,669 (top of the 1,599–1,669 resistance, 5 methods) hands control to buyers; next stop 1,681–1,751.",
+    "bear": "A daily close below 1,452 (floor of the 1,452–1,522 support, 4 methods) hands control to sellers; next support 1,382–1,452.",
+    "bull_level": 1669.1236154824037,
+    "bull_zone": [
+     1598.9363845175963,
+     1669.1236154824037
+    ],
+    "bear_level": 1452.2476359322893,
+    "bear_zone": [
+     1452.2476359322893,
+     1522.4348668970968
+    ]
+   },
+   "SOL": {
+    "spot": 58.03,
+    "bull": "A daily close above 58.9 (top of the 57.3–58.9 resistance, 5 methods) hands control to buyers; next stop 62.6–65.4.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): equal lows 54.6–54.7 + price gap 54.6–54.7 (4H).",
+    "bull_level": 58.91,
+    "bull_zone": [
+     57.31784618631584,
+     58.91
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   },
+   "BNB": {
+    "spot": 441.4,
+    "bull": "A daily close above 533.8 (top of the 517.4–533.8 resistance, 4 methods) hands control to buyers; next stop 547.4–563.8.",
+    "bear": "No qualified support (3+ methods) below. Nearest minor levels (1–2 methods): price gap 434.8–435.1 (4H); equal lows 416.1–417.6 (4H); swing low 398.6 (1D+1W+1M, 1-year low); EMA100 356.4 (1M).",
+    "bull_level": 533.8371321262572,
+    "bull_zone": [
+     517.3649078737427,
+     533.8371321262572
+    ],
+    "bear_level": null,
+    "bear_zone": null
+   }
   }
  },
  "log": [
@@ -283,5 +336,5 @@
    "at": "2026-12-11T14:57:56.000Z"
   }
  ],
- "checked": "2026-12-20"
+ "checked": "2026-12-21"
 }
