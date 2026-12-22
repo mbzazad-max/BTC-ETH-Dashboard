@@ -809,14 +809,14 @@
    ]
   },
   "spxcycle.json": {
-   "price": 7301.33,
-   "day": "2026-12-18",
+   "price": 7349.16,
+   "day": "2026-12-21",
    "week": "2026-12-14",
    "up": [
     {
      "id": "bottom_swing:c200",
      "label": "Daily close above the 200D",
-     "level": 7379.4142,
+     "level": 7382.4599,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -825,7 +825,7 @@
     {
      "id": "bottom_swing:c50",
      "label": "Daily close above the 50D",
-     "level": 7439.0226,
+     "level": 7429.775,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -862,20 +862,10 @@
    ]
   },
   "usdtd.json": {
-   "price": 9.9843,
-   "day": "2026-12-20",
+   "price": 10.2445,
+   "day": "2026-12-21",
    "week": "2026-12-14",
-   "up": [
-    {
-     "id": "bottom_swing:c20",
-     "label": "Daily close above the 20D",
-     "level": 10.0014,
-     "dir": "up",
-     "tf": "D",
-     "kind": "bottom_swing",
-     "ep": "2026-12-09"
-    }
-   ],
+   "up": [],
    "down": [
     {
      "id": "top_fast:swing",
@@ -906,8 +896,8 @@
    ]
   },
   "total2es.json": {
-   "price": 506159990230,
-   "day": "2026-12-20",
+   "price": 490775428291,
+   "day": "2026-12-21",
    "week": "2026-12-14",
    "up": [
     {
@@ -922,7 +912,7 @@
     {
      "id": "bottom_swing:c50",
      "label": "Daily close above the 50D",
-     "level": 581007683033.3,
+     "level": 575821556175.06,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -931,7 +921,7 @@
     {
      "id": "bottom_swing:c200",
      "label": "Daily close above the 200D",
-     "level": 671000378423.435,
+     "level": 670365115962.995,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -977,8 +967,8 @@
    ]
   },
   "stabled.json": {
-   "price": 14.055,
-   "day": "2026-12-20",
+   "price": 14.4104,
+   "day": "2026-12-21",
    "week": "2026-12-14",
    "up": [],
    "down": [
@@ -1794,6 +1784,15 @@
    "level": 13.9245,
    "day": "2026-12-20",
    "close": 14.055
+  },
+  {
+   "at": "2026-12-22T00:19Z",
+   "asset": "USDT.D",
+   "id": "bottom_swing:c20",
+   "label": "Daily close above the 20D",
+   "level": 10.0014,
+   "day": "2026-12-21",
+   "close": 10.2445
   }
  ]
 }
