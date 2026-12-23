@@ -3,63 +3,66 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 1,
+   "score": 2,
    "of": 5,
    "green": [
-    "Leverage steady"
+    "Leverage steady",
+    "Price confirms"
    ],
-   "at": "2026-12-23T00:09:24.884Z"
+   "at": "2026-12-23T00:11:17.661Z"
   },
   "BTC|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-23T00:09:24.884Z"
+   "at": "2026-12-23T00:11:17.661Z"
   },
   "ETH|buy": {
-   "score": 1,
+   "score": 3,
    "of": 5,
    "green": [
-    "Flush over"
+    "Flush over",
+    "Price confirms",
+    "Structure shift"
    ],
-   "at": "2026-12-23T00:09:24.884Z"
+   "at": "2026-12-23T00:11:17.661Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-23T00:09:24.884Z"
+   "at": "2026-12-23T00:11:17.661Z"
   },
   "SOL|buy": {
+   "score": 3,
+   "of": 5,
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "at": "2026-12-23T00:11:17.661Z"
+  },
+  "SOL|sell": {
+   "score": 0,
+   "of": 5,
+   "green": [],
+   "at": "2026-12-23T00:11:17.661Z"
+  },
+  "BNB|buy": {
    "score": 2,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady"
+    "Price confirms"
    ],
-   "at": "2026-12-23T00:09:24.884Z"
-  },
-  "SOL|sell": {
-   "score": 1,
-   "of": 5,
-   "green": [
-    "Structure breaks"
-   ],
-   "at": "2026-12-23T00:09:24.884Z"
-  },
-  "BNB|buy": {
-   "score": 1,
-   "of": 5,
-   "green": [
-    "Flush over"
-   ],
-   "at": "2026-12-23T00:09:24.884Z"
+   "at": "2026-12-23T00:11:17.661Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-23T00:09:24.884Z"
+   "at": "2026-12-23T00:11:17.661Z"
   }
  },
  "log": [
@@ -1763,6 +1766,42 @@
    "price": 1467.65,
    "candle": "2026-12-22T08:00 UTC",
    "kind": "end"
+  },
+  {
+   "at": "2026-12-23T00:11:17.661Z",
+   "coin": "ETH",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 1,
+   "prev_of": 5,
+   "verdict": "Starter buy at the MSS entry",
+   "green": [
+    "Flush over",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "price": 1546.79,
+   "candle": "2026-12-22T20:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-23T00:11:17.661Z",
+   "coin": "SOL",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 60.41,
+   "candle": "2026-12-22T20:00 UTC",
+   "kind": "up"
   }
  ],
  "from": "2026-11-13"
