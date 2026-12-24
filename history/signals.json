@@ -3,35 +3,37 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 2,
+   "score": 3,
    "of": 5,
    "green": [
+    "Flush over",
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "BTC|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "ETH|buy": {
-   "score": 3,
+   "score": 4,
    "of": 5,
    "green": [
     "Flush over",
+    "Leverage steady",
     "Price confirms",
     "Structure shift"
    ],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "SOL|buy": {
    "score": 3,
@@ -41,27 +43,28 @@
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "BNB|buy": {
-   "score": 1,
+   "score": 2,
    "of": 5,
    "green": [
-    "Flush over"
+    "Flush over",
+    "Leverage steady"
    ],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-24T05:09:19.021Z"
+   "at": "2026-12-24T05:56:46.013Z"
   }
  },
  "log": [
@@ -1870,6 +1873,43 @@
    ],
    "price": 59.4,
    "candle": "2026-12-23T16:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-24T05:56:46.013Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 3,
+   "of": 5,
+   "prev": 2,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms"
+   ],
+   "price": 47168.4,
+   "candle": "2026-12-24T00:00 UTC",
+   "kind": "up"
+  },
+  {
+   "at": "2026-12-24T05:56:46.013Z",
+   "coin": "ETH",
+   "list": "buy",
+   "score": 4,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Starter buy at the MSS entry",
+   "green": [
+    "Flush over",
+    "Leverage steady",
+    "Price confirms",
+    "Structure shift"
+   ],
+   "price": 1529.91,
+   "candle": "2026-12-24T00:00 UTC",
    "kind": "up"
   }
  ],
