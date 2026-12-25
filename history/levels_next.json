@@ -773,28 +773,10 @@
    ]
   },
   "spxcycle.json": {
-   "price": 7378.44,
-   "day": "2026-12-23",
+   "price": 7430.93,
+   "day": "2026-12-24",
    "week": "2026-12-14",
    "up": [
-    {
-     "id": "bottom_swing:c200",
-     "label": "Daily close above the 200D",
-     "level": 7388.0551,
-     "dir": "up",
-     "tf": "D",
-     "kind": "bottom_swing",
-     "ep": "2026-12-15"
-    },
-    {
-     "id": "bottom_swing:c50",
-     "label": "Daily close above the 50D",
-     "level": 7411.4514,
-     "dir": "up",
-     "tf": "D",
-     "kind": "bottom_swing",
-     "ep": "2026-12-15"
-    },
     {
      "id": "bottom_swing:w20",
      "label": "Weekly close above the 20W",
@@ -826,10 +808,20 @@
    ]
   },
   "usdtd.json": {
-   "price": 9.9093,
-   "day": "2026-12-23",
+   "price": 9.5938,
+   "day": "2026-12-24",
    "week": "2026-12-14",
-   "up": [],
+   "up": [
+    {
+     "id": "bottom_swing:c20",
+     "label": "Daily close above the 20D",
+     "level": 10.1373,
+     "dir": "up",
+     "tf": "D",
+     "kind": "bottom_swing",
+     "ep": "2026-12-24"
+    }
+   ],
    "down": [
     {
      "id": "top_fast:swing",
@@ -860,14 +852,14 @@
    ]
   },
   "total2es.json": {
-   "price": 504232708790,
-   "day": "2026-12-23",
+   "price": 518039283767,
+   "day": "2026-12-24",
    "week": "2026-12-14",
    "up": [
     {
      "id": "bottom_swing:c50",
      "label": "Daily close above the 50D",
-     "level": 566508441607.12,
+     "level": 561370965135.98,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -885,7 +877,7 @@
     {
      "id": "bottom_swing:c200",
      "label": "Daily close above the 200D",
-     "level": 669763676247.075,
+     "level": 669347140289.565,
      "dir": "up",
      "tf": "D",
      "kind": "bottom_swing",
@@ -931,10 +923,20 @@
    ]
   },
   "stabled.json": {
-   "price": 13.9122,
-   "day": "2026-12-23",
+   "price": 13.4732,
+   "day": "2026-12-24",
    "week": "2026-12-14",
-   "up": [],
+   "up": [
+    {
+     "id": "bottom_swing:c20",
+     "label": "Daily close above the 20D",
+     "level": 14.238,
+     "dir": "up",
+     "tf": "D",
+     "kind": "bottom_swing",
+     "ep": "2026-12-24"
+    }
+   ],
    "down": [
     {
      "id": "top_fast:swing",
@@ -1793,6 +1795,24 @@
    "level": 0.78064,
    "day": "2026-12-22",
    "close": 0.7795
+  },
+  {
+   "at": "2026-12-25T00:19Z",
+   "asset": "S&P 500",
+   "id": "bottom_swing:c200",
+   "label": "Daily close above the 200D",
+   "level": 7388.0551,
+   "day": "2026-12-24",
+   "close": 7430.93
+  },
+  {
+   "at": "2026-12-25T00:19Z",
+   "asset": "S&P 500",
+   "id": "bottom_swing:c50",
+   "label": "Daily close above the 50D",
+   "level": 7411.4514,
+   "day": "2026-12-24",
+   "close": 7430.93
   }
  ]
 }
