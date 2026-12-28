@@ -3,20 +3,18 @@
  "level": 3,
  "last": {
   "BTC|buy": {
-   "score": 3,
+   "score": 1,
    "of": 5,
    "green": [
-    "Flush over",
-    "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "BTC|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "ETH|buy": {
    "score": 4,
@@ -27,29 +25,28 @@
     "Price confirms",
     "Structure shift"
    ],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "SOL|buy": {
-   "score": 3,
+   "score": 2,
    "of": 5,
    "green": [
     "Flush over",
-    "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "BNB|buy": {
    "score": 3,
@@ -59,13 +56,13 @@
     "Leverage steady",
     "Price confirms"
    ],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2026-12-27T23:23:09.737Z"
+   "at": "2026-12-28T00:09:30.119Z"
   }
  },
  "log": [
@@ -2072,6 +2069,39 @@
    "price": 49504.36,
    "candle": "2026-12-26T16:00 UTC",
    "kind": "up"
+  },
+  {
+   "at": "2026-12-28T00:09:30.119Z",
+   "coin": "BTC",
+   "list": "buy",
+   "score": 1,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Price confirms"
+   ],
+   "price": 50198.7,
+   "candle": "2026-12-27T16:00 UTC",
+   "kind": "end"
+  },
+  {
+   "at": "2026-12-28T00:09:30.119Z",
+   "coin": "SOL",
+   "list": "buy",
+   "score": 2,
+   "of": 5,
+   "prev": 3,
+   "prev_of": 5,
+   "verdict": "Wait: no structure shift yet",
+   "green": [
+    "Flush over",
+    "Price confirms"
+   ],
+   "price": 61.1,
+   "candle": "2026-12-27T16:00 UTC",
+   "kind": "end"
   }
  ],
  "from": "2026-11-13"
