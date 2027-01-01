@@ -780,6 +780,68 @@
      436.75
     ]
    }
+  },
+  "2026-12-31": {
+   "BTC": {
+    "spot": 49382.95,
+    "bull": "A daily close above 51,146 (top of the 50,151–51,146 resistance, 4 methods) hands control to buyers; next stop 53,700–55,473.",
+    "bear": "A daily close below 47,287 (floor of the 47,287–49,060 support, 7 methods) hands control to sellers; next support 45,185–46,958.",
+    "bull_level": 51145.5,
+    "bull_zone": [
+     50150.80088486415,
+     51145.5
+    ],
+    "bear_level": 47287.093444794096,
+    "bear_zone": [
+     47287.093444794096,
+     49059.88586134136
+    ]
+   },
+   "ETH": {
+    "spot": 1599.62,
+    "bull": "A daily close above 1,664 (top of the 1,604–1,664 resistance, 5 methods) hands control to buyers; next stop 1,692–1,752.",
+    "bear": "A daily close below 1,505 (floor of the 1,505–1,565 support, 4 methods) hands control to sellers; next support 1,410–1,470.",
+    "bull_level": 1663.7557424598042,
+    "bull_zone": [
+     1604.3042575401957,
+     1663.7557424598042
+    ],
+    "bear_level": 1505.4842575401958,
+    "bear_zone": [
+     1505.4842575401958,
+     1564.9357424598043
+    ]
+   },
+   "SOL": {
+    "spot": 59.81,
+    "bull": "A daily close above 64.8 (top of the 62.5–64.8 resistance, 5 methods) hands control to buyers; next stop 65.3–67.7.",
+    "bear": "A daily close below 58.1 (floor of the 58.1–60.5 support, 4 methods) hands control to sellers; next minor levels (1–2 methods): equal lows 56.0–56.3 (4H); equal lows 52.0–53.0 (1D+1W, 1-year low); no qualified support below them.",
+    "bull_level": 64.82400704852002,
+    "bull_zone": [
+     62.47599295148,
+     64.82400704852002
+    ],
+    "bear_level": 58.13642582091823,
+    "bear_zone": [
+     58.13642582091823,
+     60.484439917958234
+    ]
+   },
+   "BNB": {
+    "spot": 463.6,
+    "bull": "A daily close above 471.3 (top of the 458.7–471.3 resistance, 4 methods) hands control to buyers; next stop 472.3–482.8.",
+    "bear": "A daily close below 448.1 (floor of the 448.1–458.8 support, 3 methods) hands control to sellers; next support 426.3–436.8.",
+    "bull_level": 471.3,
+    "bull_zone": [
+     458.6652452589293,
+     471.3
+    ],
+    "bear_level": 448.1069000271647,
+    "bear_zone": [
+     448.1069000271647,
+     458.84414391381983
+    ]
+   }
   }
  },
  "log": [
@@ -927,5 +989,5 @@
    "at": "2026-12-31T00:11:41.000Z"
   }
  ],
- "checked": "2026-12-30"
+ "checked": "2026-12-31"
 }
