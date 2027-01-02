@@ -10,13 +10,13 @@
     "Funding reset",
     "Price confirms"
    ],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "BTC|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "ETH|buy": {
    "score": 3,
@@ -26,28 +26,27 @@
     "Funding reset",
     "Price confirms"
    ],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "ETH|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "SOL|buy": {
-   "score": 2,
+   "score": 1,
    "of": 5,
    "green": [
-    "Leverage steady",
-    "Price confirms"
+    "Leverage steady"
    ],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "SOL|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "BNB|buy": {
    "score": 1,
@@ -55,13 +54,13 @@
    "green": [
     "Price confirms"
    ],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   },
   "BNB|sell": {
    "score": 0,
    "of": 5,
    "green": [],
-   "at": "2027-01-02T00:08:55.539Z"
+   "at": "2027-01-02T00:10:14.360Z"
   }
  },
  "log": [
